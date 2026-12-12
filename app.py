@@ -3,8 +3,8 @@
 Serve a página em static/ e expõe POST /api/gerar.
 
 Por enquanto /api/gerar devolve uma saída falsa de exemplos/: por padrão
-saida-falsa-ok.json; com ?mock=erro-profundidade (ou erro-sem-producao,
-erro-sintaxe) devolve o arquivo saida-falsa-<mock>.json, para testar a tela.
+saida-falsa-ok.json; com ?mock=erro-profundidade (ou erro-passos,
+erro-sem-producao, erro-sintaxe, erro-vazia) devolve o arquivo saida-falsa-<mock>.json, para testar a tela.
 Quando o motor existir, troque o corpo de `gerar_rota` por uma chamada a
 `gerar(gramatica, semente, max_profundidade, max_passos)`.
 """
@@ -32,6 +32,8 @@ MOCKS = {
     "erro-profundidade": "saida-falsa-erro-profundidade.json",
     "erro-sem-producao": "saida-falsa-erro-sem-producao.json",
     "erro-sintaxe": "saida-falsa-erro-sintaxe.json",
+    "erro-vazia": "saida-falsa-erro-vazia.json",
+    "erro-passos": "saida-falsa-erro-passos.json",
 }
 
 

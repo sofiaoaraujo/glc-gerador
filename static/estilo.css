@@ -163,6 +163,26 @@ pre.parcial-saida mark{background:var(--am);color:var(--ink);outline:2px solid v
 .legenda li{display:flex;align-items:center;gap:8px}
 .legenda .amostra{font-size:.8rem}
 
+/* ---------- telas de erro (tarefa 13) ---------- */
+.tela-erro{display:grid;gap:16px;padding:18px 20px}
+.tela-erro>h3{font:400 clamp(1.25rem,2.6vw,1.6rem)/1.15 var(--slab);letter-spacing:0;margin:0}
+.tela-erro .erro-msg{margin:0}
+.tela-erro .erro-dados{margin:0}
+.tela-erro .erro-dados dd{overflow-wrap:anywhere}
+.tela-erro .erro-dados dd.texto{font:700 1.05rem/1.4 var(--mono);padding-top:4px}
+.trecho{margin:0;display:grid;gap:6px}
+.trecho figcaption,.dicas h4,.usos h4{color:var(--soft);margin:0}
+.trecho pre{font:.95rem/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;border:2px solid var(--ink);padding:10px 12px;margin:0}
+.dicas,.usos{display:grid;gap:6px}
+.dicas ul{margin:0;padding-left:1.2em}
+.dicas li+li{margin-top:4px}
+.usos ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.erro-acoes{display:flex;flex-wrap:wrap;gap:12px;padding-top:4px}
+.erro-editor{position:relative;z-index:1;background:var(--pg);color:var(--ink);border:2px solid var(--red);border-left-width:8px;padding:8px 12px;margin:0 0 14px}
+.editor[aria-invalid=true]{border-color:var(--red)}
+.campo input.mudou{animation:mudou 1.2s ease-out}
+@keyframes mudou{from{background:var(--am)}to{background:var(--pg)}}
+
 footer{text-align:center;padding:0 16px 48px;color:var(--soft);--cv:var(--banca)}
 footer svg{width:56px;height:56px;display:block;margin:0 auto 8px}
 

@@ -403,15 +403,16 @@ window.Derivacao = (() => {
     res = resposta;
     passos = Array.isArray(res?.passos) ? res.passos : [];
     regras = new Map((res?.regras ?? []).map((r) => [r.id, r]));
+    // Erro antes da geração (gramática recusada): não há passos para mostrar,
+    // então o folheto some e o erro fica só no folheto do cordel.
+    if (!passos.length && res?.ok === false) return esconder();
     sec.hidden = false;
     el.div.hidden = false;
 
     el.vazio.hidden = passos.length > 0;
     el.corpo.hidden = passos.length === 0;
     if (!passos.length) {
-      el.vazioMsg.textContent = res?.ok === false
-        ? "O motor não chegou a dar nenhum passo: a gramática foi recusada antes da geração. Veja o erro no folheto do cordel."
-        : "O motor não devolveu passos.";
+      el.vazioMsg.textContent = "O motor não devolveu passos.";
       return;
     }
     lista = [];
@@ -420,5 +421,15 @@ window.Derivacao = (() => {
     desenhar();
   }
 
-  return { mostrar, esconder };
+  // Leva ao último passo (onde uma geração parcial parou) e rola até o folheto.
+  function verUltimo() {
+    if (!passos.length) return;
+    parar();
+    irPara(lista.length - 1);
+    const suave = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sec.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "start" });
+    el.slider.focus({ preventScroll: true });
+  }
+
+  return { mostrar, esconder, verUltimo };
 })();

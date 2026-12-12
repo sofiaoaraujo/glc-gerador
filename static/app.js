@@ -18,6 +18,8 @@ const maxPassos = $("max-passos");
 const erroForm = $("erro-form");
 const botaoGerar = $("gerar");
 
+const erroEditor = $("erro-editor");
+
 const saida = {
   vazio: $("vazio"),
   cabeca: $("cabeca-resultado"),
@@ -82,6 +84,70 @@ function lerPedido() {
   return { pedido, erros };
 }
 
+// ---------- ações das telas de erro ----------
+
+const suave = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+
+// Seleciona a linha no editor e rola até ela. Só localiza a linha no texto
+// digitado; a posição (linha, coluna) vem de erro.detalhes.
+function irParaLinha(linha, coluna) {
+  const linhas = glc.value.split("\n");
+  const n = Math.min(Math.max(1, Number(linha) || 1), linhas.length);
+  let ini = 0;
+  for (let i = 0; i < n - 1; i++) ini += linhas[i].length + 1;
+  $("gramatica").scrollIntoView({ behavior: suave(), block: "start" });
+  glc.focus({ preventScroll: true });
+  glc.setSelectionRange(ini, ini + linhas[n - 1].length);
+  const altura = parseFloat(getComputedStyle(glc).lineHeight) || 21;
+  glc.scrollTop = Math.max(0, (n - 1) * altura - glc.clientHeight / 3);
+  glc.scrollLeft = 0;
+}
+
+function irParaGerar(campo) {
+  $("parametros").scrollIntoView({ behavior: suave(), block: "center" });
+  if (campo) {
+    campo.classList.remove("mudou");
+    void campo.offsetWidth; // reinicia a animação
+    campo.classList.add("mudou");
+  }
+  botaoGerar.focus({ preventScroll: true });
+}
+
+const acoesErro = {
+  irParaLinha,
+  verOndeParou: () => window.Derivacao?.verUltimo(),
+  mudarLimite(nome, valor) {
+    const campo = nome === "max_passos" ? maxPassos : maxProf;
+    campo.value = valor;
+    campo.setAttribute("aria-invalid", "false");
+    irParaGerar(campo);
+  },
+  novaSemente() {
+    semente.value = "";
+    semente.setAttribute("aria-invalid", "false");
+    form.requestSubmit();
+  },
+  async usarExemplo() {
+    await carregarExemplo();
+    irParaGerar(null);
+  },
+};
+
+// Aviso em cima do editor quando o erro aponta uma linha da gramática.
+function marcarEditor(res) {
+  const codigo = res.ok ? null : res.erro?.codigo;
+  const comLinha = codigo === "GRAMATICA_INVALIDA" || codigo === "NAO_TERMINAL_SEM_PRODUCAO";
+  erroEditor.hidden = !comLinha;
+  erroEditor.textContent = comLinha ? res.erro.mensagem ?? "" : "";
+  if (comLinha) {
+    glc.setAttribute("aria-invalid", "true");
+    glc.setAttribute("aria-describedby", "erro-editor");
+  } else {
+    glc.removeAttribute("aria-invalid");
+    glc.removeAttribute("aria-describedby");
+  }
+}
+
 // ---------- resultado ----------
 
 function selo(texto, ok) {
@@ -107,7 +173,7 @@ function limparResultado() {
   saida.numeros.hidden = true;
   saida.numeros.replaceChildren();
   saida.notaMock.hidden = true;
-  saida.cabeca.parentElement.querySelector(".falha")?.remove();
+  saida.cabeca.parentElement.querySelectorAll(".falha").forEach((f) => f.remove());
 }
 
 function mostrarFalha(titulo, mensagem) {
@@ -126,6 +192,7 @@ function mostrarResposta(res, mockArquivo) {
   saida.notaMock.hidden = !mockArquivo;
   if (mockArquivo) document.getElementById("mock-arquivo").textContent = "exemplos/" + mockArquivo;
   window.Derivacao?.mostrar(res);
+  marcarEditor(res);
 
   if (res.ok) {
     saida.cabeca.append(selo("Certo ✓", true));
@@ -135,11 +202,11 @@ function mostrarResposta(res, mockArquivo) {
     saida.texto.textContent = res.texto ?? "";
     saida.texto.hidden = false;
   } else {
-    // Tela simples; as telas próprias de cada código são a tarefa 13.
     saida.cabeca.append(selo("Revisar", false));
-    const codigo = res.erro?.codigo ?? "ERRO";
-    saida.cabeca.append(rotulo(codigo));
-    mostrarFalha("A geração não terminou", res.erro?.mensagem ?? "O motor devolveu ok: false sem mensagem.");
+    saida.cabeca.append(rotulo(res.erro?.codigo ?? "ERRO"));
+    if (res.semente !== null && res.semente !== undefined) saida.cabeca.append(rotulo("Semente " + res.semente));
+    if (res.parcial) saida.cabeca.append(rotulo("Saída parcial"));
+    saida.cabeca.after(window.Erros.desenhar(res, acoesErro));
   }
 
   const est = res.estatisticas;

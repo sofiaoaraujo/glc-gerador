@@ -1,0 +1,22 @@
+{
+  "versao": "1.0",
+  "ok": false,
+  "parcial": false,
+  "semente": null,
+  "simbolo_inicial": null,
+  "parametros": {
+    "max_profundidade": 50,
+    "max_passos": 10000
+  },
+  "texto": null,
+  "regras": null,
+  "passos": null,
+  "arvore": null,
+  "estatisticas": null,
+  "avisos": [],
+  "erro": {
+    "codigo": "GRAMATICA_VAZIA",
+    "mensagem": "A gramática não tem nenhuma regra: o texto está vazio ou só tem comentários. Escreva pelo menos uma regra, como '<Inicio> -> texto'.",
+    "detalhes": {}
+  }
+}

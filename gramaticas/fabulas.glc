@@ -1,0 +1,87 @@
+# Gerador de fábulas — gramática principal
+#
+# Estrutura geral (sugestão do enunciado):  F -> I C A R
+# A parte aninhada fica em <Encontro>: um personagem encontrado no caminho
+# conta uma <Historia> completa, que por sua vez pode ter outro encontro
+# com outra história dentro, e assim por diante (como nas Mil e Uma Noites).
+#
+# Por que termina: <Historia> só reaparece numa das 3 alternativas de
+# <Encontro>, e cada história tem um único encontro. Logo, cada nível gera
+# em média 1/3 de história filha (< 1), e a recursão termina com
+# probabilidade 1.
+#
+# Limite de GLC: a gramática não "lembra" qual personagem foi sorteado na
+# introdução (isso exigiria dependência de contexto). Por isso o
+# protagonista é retomado de forma neutra: "a criatura".
+
+Fabula -> <Historia> <Moral>
+
+Historia -> <Introducao> <Conflito> <Aventura> <Resolucao>
+
+# ---------- Introdução ----------
+Introducao -> Era uma vez <Personagem>, que vivia em <Lugar>. <Traco>
+
+Personagem -> um rato | uma topeira | um avião 747-300
+            | uma coruja insone | um caracol apressado | uma chaleira falante
+
+Lugar -> uma floresta | um restaurante | um hangar subterrâneo
+       | uma biblioteca abandonada | o fundo de um poço
+       | uma ilha que mudava de lugar toda terça-feira
+
+Traco -> Todos diziam que a criatura era <Qualidade>.
+
+Qualidade -> corajosa demais | teimosa como ninguém | curiosa sobre tudo
+           | educada até com as pedras | incapaz de ficar calada
+
+# ---------- Conflito ----------
+Conflito -> Certo dia, <Problema>.
+
+Problema -> uma tempestade levou embora <Objeto>
+          | <Antagonista> roubou <Objeto>
+          | <Antagonista> espalhou que a criatura nunca tinha visto o mar
+          | todos os relógios do lugar pararam ao mesmo tempo
+
+Antagonista -> um gato ambicioso | uma raposa de chapéu
+             | um fiscal da prefeitura | a própria sombra da criatura
+
+Objeto -> o último pedaço de queijo | o mapa da avó
+        | a única chave do lugar | a receita secreta da família
+
+# ---------- Aventura ----------
+Aventura -> <Partida> <Encontro> <Desafio>
+
+Partida -> Disposta a resolver o problema, a criatura partiu levando apenas <Item>.
+
+Item -> uma lanterna | um sanduíche | um guarda-chuva furado
+      | uma lista de perguntas importantes
+
+# O ponto de recursão: a história dentro da história.
+Encontro -> No caminho, encontrou <Personagem>, que lhe deu um conselho: “<Licao>”.
+          | No caminho, encontrou <Personagem>, que só queria conversar sobre o tempo.
+          | No caminho, encontrou <Personagem>, que só aceitou ajudar depois de contar uma história: « <Historia> » <ReacaoHistoria>
+
+ReacaoHistoria -> Ninguém entendeu o que aquilo tinha a ver com nada, mas a viagem continuou.
+                | A criatura ficou pensativa e seguiu em frente.
+                | Comovidas, as duas seguiram juntas.
+
+Desafio -> Então precisou <Obstaculo>, e conseguiu graças a <Recurso>.
+
+Obstaculo -> atravessar um rio de sopa | decifrar um enigma escrito em migalhas
+           | convencer uma ponte a não desabar | vencer uma discussão com um eco
+
+Recurso -> um truque que aprendeu com a avó | um pouco de sorte | muita paciência
+         | uma ajuda inesperada
+
+# ---------- Resolução ----------
+Resolucao -> No fim, <Desfecho>.
+
+Desfecho -> tudo voltou ao normal, mas a criatura nunca mais foi a mesma
+          | a criatura descobriu que o problema nunca tinha existido
+          | a criatura resolveu tudo com uma conversa franca
+          | todos fizeram uma festa que durou três dias
+
+# ---------- Moral (só na fábula de fora) ----------
+Moral -> Moral da história: <Licao>.
+
+Licao -> quem espera sempre alcança | nem tudo que reluz é ouro
+       | devagar se vai ao longe | quem conta um conto aumenta um ponto

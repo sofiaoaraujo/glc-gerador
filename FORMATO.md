@@ -25,67 +25,67 @@ Conflito   -> Certo dia, tudo mudou. | ε
 | Símbolo inicial | lado esquerdo da **primeira** regra do arquivo | |
 | Não-terminal no corpo | `<Nome>` | o nome usa letras, dígitos e `_` (acentos são permitidos) e não pode começar com dígito |
 | Terminal | qualquer outro texto | é copiado do jeito que está, com espaços e pontuação |
-| Alternativas | separadas por `\|` | |
+| Alternativas | separadas por `\|` | espaços no começo e no fim de cada alternativa são ignorados |
 | Continuação | linha que começa com `\|` | acrescenta alternativas à regra anterior |
 | Mesma variável repetida | `A -> x` e depois `A -> y` | equivale a `A -> x \| y` |
 | Produção vazia | `ε` sozinho como alternativa | |
+| Peso (opcional) | `{n}` no **começo** de uma alternativa | `n` é um número positivo, inteiro ou decimal; sem peso, vale 1 |
 | Comentário | `#` até o fim da linha | |
-| Escapes | `\<` `\>` `\|` `\#` `\\` | para usar esses caracteres como texto |
+| Escapes | `\<` `\>` `\|` `\#` `\{` `\\` | para usar esses caracteres como texto |
 
-## Como o motor monta o texto
+### Pesos
 
-1. Começa pelo símbolo inicial.
-2. Para cada `<Nome>`, sorteia uma das alternativas de `Nome` com
-   **probabilidade uniforme** e substitui.
+```
+Encontro -> {3} No caminho, não encontrou ninguém.
+          | {1} No caminho, encontrou alguém que contou uma história: « <Historia> »
+```
+
+A chance de uma alternativa ser sorteada é o peso dela dividido pela soma dos
+pesos de todas as alternativas do mesmo não-terminal. No exemplo acima, as
+chances são 3/4 e 1/4. Se nenhuma alternativa tiver peso, o sorteio é uniforme.
+O peso pode vir antes de `ε`: `{2} ε`. Uma `{` que não esteja no começo da
+alternativa é só texto.
+
+## Como o texto final é montado
+
+1. A geração começa pelo símbolo inicial.
+2. Cada `<Nome>` é trocado por uma alternativa de `Nome`, sorteada de acordo
+   com os pesos.
 3. Os terminais são concatenados como estão. No resultado final, qualquer
    sequência de espaços ou quebras de linha vira **um espaço só**, e os
    espaços antes de `. , ; : ! ?` e de `»` (e depois de `«`) são removidos.
 
-### Recursão e profundidade máxima
+Como a geração usa pilha explícita, o limite de profundidade e o formato da
+saída (passos da derivação e árvore) ficam com o motor e não fazem parte deste
+formato. O formato da saída será combinado entre o Pierre e a Luciana.
 
-A gramática é recursiva (uma história pode conter outra história). Ela foi
-escrita para que, no sorteio uniforme, a recursão termine com probabilidade 1.
-Mesmo assim, o motor deve aceitar uma **profundidade máxima**: passado esse
-limite, ele escolhe só alternativas que não voltam a aumentar a recursão.
-Para saber quais são essas alternativas, basta calcular a menor altura de
-derivação de cada não-terminal. O `validar.py` mostra como fazer isso.
+## O que o parser deve rejeitar
 
-## Representação em JSON (para o motor e a interface)
+Esta lista é o contrato entre o formato, o parser (Pierre) e os testes
+(Gustavo). Cada erro deve indicar a linha.
 
-`python3 ferramentas/validar.py gramatica.glc --json` converte o arquivo
-para esta estrutura, para quem preferir não escrever o próprio parser:
+**Erros** (a gramática não é carregada):
 
-```json
-{
-  "inicio": "Fabula",
-  "regras": {
-    "Personagem": [
-      [{"t": "um rato"}],
-      [{"t": "uma topeira"}]
-    ],
-    "Introducao": [
-      [{"t": "Era uma vez "}, {"n": "Personagem"}, {"t": ", que vivia em "}, {"n": "Lugar"}, {"t": "."}]
-    ]
-  }
-}
-```
+- uma linha que não é `Nome -> ...`, nem continuação com `|`, nem
+  comentário ou linha em branco;
+- uma continuação `|` antes de qualquer regra;
+- uma alternativa vazia, como em `A -> x | | y` (para vazio, use `ε`);
+- um `<` sem `>`, um nome inválido dentro de `< >` ou um `>` solto;
+- um escape desconhecido, como `\q`;
+- um peso que não é um número positivo, como `{0}`, `{-1}` ou `{abc}`;
+- um `<Nome>` usado no corpo sem nenhuma regra `Nome -> ...`;
+- um não-terminal **improdutivo**, que nunca chega a um texto só de
+  terminais. Exemplo: `A -> <A> x` sem outra alternativa (recursão sem caso
+  base).
 
-Cada regra é uma lista de alternativas. Cada alternativa é uma lista de
-símbolos: `{"t": texto}` para terminal e `{"n": nome}` para não-terminal. A
-alternativa vazia (ε) é `[]`.
+**Avisos** (a gramática carrega mesmo assim):
 
-## Validador
+- um não-terminal que nunca é alcançado a partir do símbolo inicial.
 
-```
-python3 ferramentas/validar.py gramaticas/fabulas.glc              # só verifica
-python3 ferramentas/validar.py gramaticas/fabulas.glc -n 3         # verifica e gera 3 textos
-python3 ferramentas/validar.py gramaticas/fabulas.glc -n 3 -s 42   # com semente fixa
-```
+### Recursão e terminação
 
-Ele verifica:
-
-- **erros:** sintaxe inválida; `<Nome>` usado sem regra; não-terminal
-  **improdutivo**, ou seja, que nunca termina em texto (por exemplo, uma
-  recursão sem caso base);
-- **avisos:** não-terminal definido mas inalcançável a partir do símbolo
-  inicial.
+Uma gramática recursiva pode ser produtiva e mesmo assim gerar textos muito
+longos. Na `fabulas.glc`, `<Historia>` só reaparece em uma das 3 alternativas
+de `<Encontro>`. Por isso, cada história gera em média 1/3 de história dentro
+dela, e a recursão termina com probabilidade 1. Mesmo assim, o motor deve ter
+um limite de profundidade para garantir que a geração termina.

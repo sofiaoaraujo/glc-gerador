@@ -1,20 +1,23 @@
 # Formato do arquivo de gramática (`.glc`)
 
 Este é o formato que o motor lê e que a interface carrega. Ele foi feito para
-escrever **texto**: os terminais são trechos de frase (com espaços e
-pontuação), e não símbolos isolados.
+escrever **texto em verso** (o tema do projeto é cordel): os terminais são
+trechos de verso, com espaços e pontuação, e não símbolos isolados.
 
 ## Exemplo mínimo
 
 ```
 # Comentários começam com #
-Fabula     -> <Introducao> <Conflito>
-Introducao -> Era uma vez <Personagem>, que vivia em <Lugar>.
-Personagem -> um rato | uma topeira | um avião 747-300
-Lugar      -> uma floresta
-            | um restaurante
-            | um hangar subterrâneo
-Conflito   -> Certo dia, tudo mudou. | ε
+Cordel   -> <Estrofe> <Fim>
+Estrofe  -> No sertão do Cariri /
+            Morava uma criatura /
+            Por nome de <Nome>, /
+            De valentia e ternura, /
+            Que sonhava ver o mundo /
+            Atrás de grande aventura. //
+Nome     -> Zé Firmino | Chica Lima
+          | Bento Lira
+Fim      -> E aqui termina o causo. | ε
 ```
 
 ## Regras do formato
@@ -25,19 +28,26 @@ Conflito   -> Certo dia, tudo mudou. | ε
 | Símbolo inicial | lado esquerdo da **primeira** regra do arquivo | |
 | Não-terminal no corpo | `<Nome>` | o nome usa letras, dígitos e `_` (acentos são permitidos) e não pode começar com dígito |
 | Terminal | qualquer outro texto | é copiado do jeito que está, com espaços e pontuação |
+| Quebra de verso | `/` | vira uma quebra de linha no texto final |
+| Quebra de estrofe | `//` | vira uma linha em branco no texto final |
 | Alternativas | separadas por `\|` | espaços no começo e no fim de cada alternativa são ignorados |
-| Continuação | linha que começa com `\|` | acrescenta alternativas à regra anterior |
+| Nova alternativa em outra linha | linha que começa com `\|` | acrescenta uma alternativa à regra anterior |
+| Continuação | linha que começa com espaço ou tab (e não com `\|`) | continua a alternativa atual, como se estivesse na mesma linha separada por um espaço |
 | Mesma variável repetida | `A -> x` e depois `A -> y` | equivale a `A -> x \| y` |
 | Produção vazia | `ε` sozinho como alternativa | |
 | Peso (opcional) | `{n}` no **começo** de uma alternativa | `n` é um número positivo, inteiro ou decimal; sem peso, vale 1 |
-| Comentário | `#` até o fim da linha | |
-| Escapes | `\<` `\>` `\|` `\#` `\{` `\\` | para usar esses caracteres como texto |
+| Comentário | `#` até o fim da linha | linhas em branco são ignoradas |
+| Escapes | `\<` `\>` `\|` `\#` `\{` `\/` `\\` | para usar esses caracteres como texto |
+
+Na prática, uma linha que não começa com espaço precisa ser `Nome -> ...`, a
+não ser que seja comentário ou esteja em branco. Qualquer linha com recuo
+pertence à regra de cima.
 
 ### Pesos
 
 ```
-Encontro -> {3} No caminho, não encontrou ninguém.
-          | {1} No caminho, encontrou alguém que contou uma história: « <Historia> »
+Nome -> {3} Zé Firmino
+      | {1} Chica Lima
 ```
 
 A chance de uma alternativa ser sorteada é o peso dela dividido pela soma dos
@@ -51,9 +61,13 @@ alternativa é só texto.
 1. A geração começa pelo símbolo inicial.
 2. Cada `<Nome>` é trocado por uma alternativa de `Nome`, sorteada de acordo
    com os pesos.
-3. Os terminais são concatenados como estão. No resultado final, qualquer
-   sequência de espaços ou quebras de linha vira **um espaço só**, e os
-   espaços antes de `. , ; : ! ?` e de `»` (e depois de `«`) são removidos.
+3. Os terminais são concatenados como estão, e depois o texto é limpo:
+   - qualquer sequência de espaços vira **um espaço só**;
+   - `/` vira quebra de linha e `//` vira linha em branco; os espaços em volta
+     das quebras são removidos, e nunca sobra mais de uma linha em branco
+     seguida;
+   - os espaços antes de `. , ; : ! ?` e de `»` (e depois de `«`) são
+     removidos.
 
 Como a geração usa pilha explícita, o limite de profundidade e o formato da
 saída (passos da derivação e árvore) ficam com o motor e não fazem parte deste
@@ -66,9 +80,9 @@ Esta lista é o contrato entre o formato, o parser (Pierre) e os testes
 
 **Erros** (a gramática não é carregada):
 
-- uma linha que não é `Nome -> ...`, nem continuação com `|`, nem
-  comentário ou linha em branco;
-- uma continuação `|` antes de qualquer regra;
+- uma linha sem recuo que não é `Nome -> ...`, nem comentário, nem linha
+  em branco;
+- uma linha com `|` ou com recuo antes de qualquer regra;
 - uma alternativa vazia, como em `A -> x | | y` (para vazio, use `ε`);
 - um `<` sem `>`, um nome inválido dentro de `< >` ou um `>` solto;
 - um escape desconhecido, como `\q`;
@@ -85,7 +99,8 @@ Esta lista é o contrato entre o formato, o parser (Pierre) e os testes
 ### Recursão e terminação
 
 Uma gramática recursiva pode ser produtiva e mesmo assim gerar textos muito
-longos. Na `fabulas.glc`, `<Historia>` só reaparece em uma das 3 alternativas
-de `<Encontro>`. Por isso, cada história gera em média 1/3 de história dentro
-dela, e a recursão termina com probabilidade 1. Mesmo assim, o motor deve ter
-um limite de profundidade para garantir que a geração termina.
+longos. Na `cordel.glc`, `<Historia>` só reaparece em uma das 3 alternativas
+de `<Encontro>` (o velho cantador que conta um causo). Por isso, cada
+história gera em média 1/3 de história dentro dela, e a recursão termina com
+probabilidade 1. Mesmo assim, o motor deve ter um limite de profundidade
+para garantir que a geração termina.

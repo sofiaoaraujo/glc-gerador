@@ -3,6 +3,9 @@
 // a página nunca recalcula nada a partir da gramática.
 
 const EXEMPLO = "/exemplos/cordel.glc";
+// Só para desenvolvimento: /?mock=erro-profundidade faz o mock do servidor
+// devolver exemplos/saida-falsa-erro-profundidade.json (ver app.py).
+const MOCK = new URLSearchParams(location.search).get("mock");
 
 const $ = (id) => document.getElementById(id);
 const form = $("form");
@@ -118,9 +121,11 @@ function mostrarFalha(titulo, mensagem) {
   saida.cabeca.after(box);
 }
 
-function mostrarResposta(res, ehMock) {
+function mostrarResposta(res, mockArquivo) {
   limparResultado();
-  saida.notaMock.hidden = !ehMock;
+  saida.notaMock.hidden = !mockArquivo;
+  if (mockArquivo) document.getElementById("mock-arquivo").textContent = "exemplos/" + mockArquivo;
+  window.Derivacao?.mostrar(res);
 
   if (res.ok) {
     saida.cabeca.append(selo("Certo ✓", true));
@@ -172,7 +177,8 @@ form.addEventListener("submit", async (ev) => {
   botaoGerar.textContent = "Gerando…";
   form.setAttribute("aria-busy", "true");
   try {
-    const r = await fetch("/api/gerar", {
+    const url = "/api/gerar" + (MOCK ? "?mock=" + encodeURIComponent(MOCK) : "");
+    const r = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(pedido),
@@ -183,9 +189,11 @@ form.addEventListener("submit", async (ev) => {
       try { detalhe += ": " + JSON.stringify((await r.json()).detail); } catch (_) {}
       throw new Error(detalhe);
     }
-    mostrarResposta(await r.json(), r.headers.get("X-Motor") === "mock");
+    const ehMock = r.headers.get("X-Motor") === "mock";
+    mostrarResposta(await r.json(), ehMock ? (r.headers.get("X-Mock-Arquivo") ?? "saida-falsa-ok.json") : null);
   } catch (e) {
     limparResultado();
+    window.Derivacao?.esconder();
     saida.cabeca.append(selo("Revisar", false));
     mostrarFalha("Não deu para falar com o servidor", e.message);
   } finally {

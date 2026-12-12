@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/estilo.css">
+<script src="/static/derivacao.js" defer></script>
 <script src="/static/app.js" defer></script>
 </head>
 <body>
@@ -94,7 +95,77 @@
 <div id="cabeca-resultado" class="cabeca-resultado" hidden></div>
 <pre class="verso" id="texto" hidden></pre>
 <dl class="numeros" id="numeros" hidden></dl>
-<p class="nota" id="nota-mock" hidden>Saída falsa: o motor ainda não está ligado, então o servidor devolve sempre <code>exemplos/saida-falsa-ok.json</code>.</p>
+<p class="nota" id="nota-mock" hidden>Saída falsa: o motor ainda não está ligado, então o servidor devolve <code id="mock-arquivo">exemplos/saida-falsa-ok.json</code>.</p>
+</div>
+</section>
+
+<div class="div" id="der-div" aria-hidden="true" hidden><svg class="x"><use href="#x-estrela"/></svg><svg class="x"><use href="#x-estrela"/></svg><svg class="x"><use href="#x-estrela"/></svg></div>
+
+<section class="fol" id="derivacao" style="--r:.6deg;--cv:var(--ve)" aria-labelledby="titulo-derivacao" hidden>
+<div class="lab tag">Folheto nº 4 · a derivação</div>
+<h2 id="titulo-derivacao">Passo a passo</h2>
+
+<div class="der-vazio miolo" id="der-vazio" hidden>
+<p id="der-vazio-msg">O motor não devolveu passos.</p>
+</div>
+
+<div id="der-corpo">
+<div class="controles" role="group" aria-label="Navegar pelos passos">
+<button type="button" id="der-inicio" title="Primeiro passo (Home)">◀◀ Início</button>
+<button type="button" id="der-ant" title="Passo anterior (←)">◀ Anterior</button>
+<button type="button" id="der-tocar" aria-pressed="false" class="tocar">▶ Tocar</button>
+<button type="button" id="der-prox" title="Próximo passo (→)">Próximo ▶</button>
+<button type="button" id="der-fim" title="Último passo (End)">Fim ▶▶</button>
+<label class="lab velocidade">Velocidade
+<select id="der-vel">
+<option value="1400">devagar</option>
+<option value="750" selected>normal</option>
+<option value="300">ligeiro</option>
+</select>
+</label>
+<button type="button" id="der-livro" class="filtro" aria-pressed="false" aria-describedby="der-livro-ajuda">Derivação de livro</button>
+</div>
+<p class="ajuda-livro" id="der-livro-ajuda">Derivação de livro: mostra só os passos <code>expandir</code>, a derivação mais à esquerda.</p>
+<div class="trilho">
+<label class="lab" for="der-slider" id="der-contador">Passo 0 de 0</label>
+<input type="range" id="der-slider" min="0" max="0" value="0" step="1">
+</div>
+
+<div class="miolo der-miolo">
+<div class="passo-cabeca">
+<p class="passo-num" id="der-num">Passo 0</p>
+<p class="acao" id="der-acao">inicio</p>
+<p class="passo-desc" id="der-desc"></p>
+</div>
+<p class="status-leitor" id="der-status" aria-live="polite"></p>
+<div class="passo-detalhe" id="der-detalhe"></div>
+<div class="falha parcial" id="der-parcial" hidden></div>
+
+<h3 class="sub">Forma sentencial</h3>
+<div class="fs">
+<div class="fs-linha"><span class="lab">antes</span><div class="fs-simbolos" id="der-fs-antes"></div></div>
+<div class="fs-linha"><span class="lab">depois</span><div class="fs-simbolos" id="der-fs-depois"></div></div>
+</div>
+
+<h3 class="sub">Pilha do autômato <small>(topo em cima)</small></h3>
+<div class="pilhas">
+<div class="pilha-col"><span class="lab">antes</span><ol class="pilha" id="der-pilha-antes"></ol></div>
+<div class="seta" aria-hidden="true">→</div>
+<div class="pilha-col"><span class="lab">depois</span><ol class="pilha" id="der-pilha-depois"></ol></div>
+</div>
+
+<h3 class="sub">Saída até aqui <small>(sem normalizar)</small></h3>
+<pre class="verso parcial-saida" id="der-saida"></pre>
+
+<ul class="legenda">
+<li><span class="sim nt amostra" style="--cs:var(--am)">&lt;A&gt;</span> <span>não-terminal</span></li>
+<li><span class="sim t amostra">“texto”</span> <span>terminal</span></li>
+<li><span class="sim fundo amostra">$</span> <span>fundo da pilha</span></li>
+<li><span class="sim t amostra alvo">nó</span> <span>símbolo do passo (campo <code>no</code>)</span></li>
+<li><span class="sim t amostra novo">novo</span> <span>acabou de entrar na pilha</span></li>
+<li><span class="sim t amostra emitido">já saiu</span> <span>terminal já emitido</span></li>
+</ul>
+</div>
 </div>
 </section>
 

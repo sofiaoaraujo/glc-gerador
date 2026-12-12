@@ -2,7 +2,9 @@
 
 Serve a página em static/ e expõe POST /api/gerar.
 
-Por enquanto /api/gerar devolve a saída falsa exemplos/saida-falsa-ok.json.
+Por enquanto /api/gerar devolve uma saída falsa de exemplos/: por padrão
+saida-falsa-ok.json; com ?mock=erro-profundidade (ou erro-sem-producao,
+erro-sintaxe) devolve o arquivo saida-falsa-<mock>.json, para testar a tela.
 Quando o motor existir, troque o corpo de `gerar_rota` por uma chamada a
 `gerar(gramatica, semente, max_profundidade, max_passos)`.
 """
@@ -23,6 +25,16 @@ EXEMPLOS = RAIZ / "exemplos"
 app = FastAPI(title="Gerador de cordel com GLC")
 
 
+# Saídas falsas que o mock pode devolver (?mock=<nome>). Lista fechada:
+# o nome vira caminho de arquivo, então nada fora daqui é aceito.
+MOCKS = {
+    "ok": "saida-falsa-ok.json",
+    "erro-profundidade": "saida-falsa-erro-profundidade.json",
+    "erro-sem-producao": "saida-falsa-erro-sem-producao.json",
+    "erro-sintaxe": "saida-falsa-erro-sintaxe.json",
+}
+
+
 class PedidoGerar(BaseModel):
     gramatica: str
     semente: Optional[int] = None
@@ -31,14 +43,16 @@ class PedidoGerar(BaseModel):
 
 
 @app.post("/api/gerar")
-def gerar_rota(pedido: PedidoGerar, response: Response) -> dict:
+def gerar_rota(pedido: PedidoGerar, response: Response, mock: Optional[str] = None) -> dict:
     # TODO(Pierre): trocar o mock pelo motor real, algo como:
     #   from motor import gerar
     #   return gerar(pedido.gramatica, pedido.semente,
     #                pedido.max_profundidade, pedido.max_passos)
     # A resposta é sempre o objeto do contrato, com HTTP 200 mesmo quando ok=false.
+    arquivo = MOCKS.get(mock or "ok", MOCKS["ok"])
     response.headers["X-Motor"] = "mock"
-    with open(EXEMPLOS / "saida-falsa-ok.json", encoding="utf-8") as f:
+    response.headers["X-Mock-Arquivo"] = arquivo
+    with open(EXEMPLOS / arquivo, encoding="utf-8") as f:
         return json.load(f)
 
 

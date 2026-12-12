@@ -1,0 +1,30 @@
+{
+  "versao": "1.0",
+  "ok": false,
+  "parcial": false,
+  "semente": 1907,
+  "simbolo_inicial": "Cordel",
+  "parametros": {
+    "max_profundidade": 50,
+    "max_passos": 10000
+  },
+  "texto": null,
+  "regras": null,
+  "passos": null,
+  "arvore": null,
+  "estatisticas": null,
+  "avisos": [],
+  "erro": {
+    "codigo": "NAO_TERMINAL_SEM_PRODUCAO",
+    "mensagem": "O não-terminal <Vaqueiro> é usado mas não tem nenhuma regra. Defina uma linha '<Vaqueiro> -> ...' ou corrija o nome.",
+    "detalhes": {
+      "nao_terminal": "Vaqueiro",
+      "usos": [
+        {
+          "linha": 26,
+          "coluna": 18
+        }
+      ]
+    }
+  }
+}

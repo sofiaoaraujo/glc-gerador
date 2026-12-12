@@ -1,0 +1,26 @@
+{
+  "versao": "1.0",
+  "ok": false,
+  "parcial": false,
+  "semente": null,
+  "simbolo_inicial": null,
+  "parametros": {
+    "max_profundidade": 50,
+    "max_passos": 10000
+  },
+  "texto": null,
+  "regras": null,
+  "passos": null,
+  "arvore": null,
+  "estatisticas": null,
+  "avisos": [],
+  "erro": {
+    "codigo": "GRAMATICA_INVALIDA",
+    "mensagem": "Linha 31, coluna 1: '<' sem '>' correspondente em '<Verso_ÃO_2  -> ventava'.",
+    "detalhes": {
+      "linha": 31,
+      "coluna": 1,
+      "trecho": "<Verso_ÃO_2  -> ventava"
+    }
+  }
+}

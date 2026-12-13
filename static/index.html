@@ -8,9 +8,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/estilo.css">
+<link rel="stylesheet" href="/static/banca.css">
 <script src="/static/derivacao.js" defer></script>
 <script src="/static/arvore.js" defer></script>
 <script src="/static/erros.js" defer></script>
+<script src="/static/banca.js" defer></script>
 <script src="/static/app.js" defer></script>
 </head>
 <body>
@@ -25,23 +27,35 @@
 <symbol id="x-livro" viewBox="0 0 100 100"><g fill="currentColor"><path d="M8 20c14-6 28-6 40 4v66c-12-10-26-10-40-4z"/><path d="M92 20c-14-6-28-6-40 4v66c12-10 26-10 40-4z"/></g><g stroke="var(--cv,#f3ec78)" stroke-width="2.4"><path d="M16 34c8-3 16-3 24 2M16 46c8-3 16-3 24 2M16 58c8-3 16-3 24 2M60 36c8-5 16-5 24-2M60 48c8-5 16-5 24-2M60 60c8-5 16-5 24-2"/></g></symbol>
 <symbol id="x-sol" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4"/><path fill="currentColor" d="M50 12l7 16 16-7-7 16 16 7-16 7 7 16-16-7-7 16-7-16-16 7 7-16-16-7 16-7-7-16 16 7z"/><circle cx="50" cy="50" r="14" fill="currentColor"/><g fill="var(--cv,#f3ec78)"><circle cx="45" cy="47" r="2.4"/><circle cx="55" cy="47" r="2.4"/><path d="M43 55c4 4 10 4 14 0l-1.5-1.5c-3.5 3-7.5 3-11 0z"/></g></symbol>
 <symbol id="x-arvore" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="5" fill="none"><path d="M50 20L26 48M50 20l24 28M26 48L14 76M26 48l12 28M74 48v28"/></g><g fill="currentColor"><circle cx="50" cy="16" r="11"/><circle cx="26" cy="48" r="10"/><circle cx="74" cy="48" r="10"/><rect x="5" y="72" width="18" height="16"/><rect x="29" y="72" width="18" height="16"/><rect x="65" y="72" width="18" height="16"/></g></symbol>
+<symbol id="x-lua" viewBox="0 0 100 100"><g fill="currentColor"><path d="M58 10C34 12 18 32 20 54s22 38 44 36c-16-8-26-24-24-42 1-16 8-30 18-38z"/><path d="M76 22l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/></g><g fill="var(--cv,#f3ec78)"><circle cx="34" cy="44" r="2.5"/><circle cx="32" cy="62" r="2"/><path d="M40 76l8 2-1 2-8-2z"/></g></symbol>
+<symbol id="x-bode" viewBox="0 0 100 100"><g fill="currentColor"><path d="M20 52c0-10 10-14 30-14h18l6-10c2-4 8-4 10 0l4 8-6 8 2 14c0 6-4 8-8 6l-4-6-6 4v22h-7V64H34v20h-7V66c-5-2-7-8-7-14z"/><path d="M76 28c4-8 12-12 18-10-6 2-10 6-12 12zM72 26c0-8 4-14 10-16-4 4-4 10-4 16z"/><path d="M86 56l-2 12 6-8z"/><path d="M20 52l-10-8 6 12z"/></g><circle cx="80" cy="36" r="2.4" fill="var(--cv,#f3ec78)"/><g stroke="var(--cv,#f3ec78)" stroke-width="1.6"><path d="M34 46l8 10M44 44l8 12M54 44l6 10"/></g></symbol>
+<!-- gravura da capa do folheto aberto: cena do sertão montada com as xilogravuras -->
+<symbol id="g-capa" viewBox="0 0 120 100"><use href="#x-sol" x="70" y="2" width="44" height="44"/><use href="#x-cacto" x="2" y="30" width="46" height="66"/><use href="#x-bode" x="34" y="38" width="62" height="58"/><rect x="0" y="94" width="120" height="6" fill="currentColor"/><use href="#x-passaro" x="40" y="6" width="26" height="26"/></symbol>
 </defs></svg>
 
-<header class="wrap capa">
-<div>
-<div class="lab sobre">Projeto 2 · Linguagens Formais e Computabilidade</div>
-<h1>Gerador de <span class="tarja">cordel</span> com GLC</h1>
-<p>Cole ou carregue uma gramática <code>.glc</code>, escolha a semente e os limites, e aperte Gerar. O motor sorteia uma derivação e devolve o cordel.</p>
+<header class="banca" id="banca">
+<div class="banca-texto" id="banca-texto">
+<div class="placa"><h1><small>Banca de</small>Cordel<span class="so-leitor">: gerador de cordel com gramática livre de contexto</span></h1></div>
+<div class="dialogo esperando" id="dialogo" title="Clique para mostrar a fala inteira"></div>
+<div class="acoes-banca" id="acoes-banca">
+<button type="submit" form="form" id="pedir" class="cartoon-btn">Quero um cordel</button>
+<button type="button" id="ler" class="cartoon-btn pequeno rosa" hidden>Ler o folheto</button>
 </div>
-<div class="sol" aria-hidden="true"><svg class="x"><use href="#x-sol"/></svg></div>
+</div>
+<button type="button" class="cartoon-btn pequeno pular" id="pular">Pular chegada</button>
 </header>
+
+<div class="beirada"><p class="lab">Por dentro do carrinho: o caderno, o cordel, a pilha e a árvore</p></div>
 
 <main class="wrap">
 <form id="form" novalidate>
 
-<section class="fol" id="gramatica" style="--r:-.6deg;--cv:var(--am)">
-<div class="lab tag">Folheto nº 1 · a gramática</div>
-<h2>A gramática</h2>
+<section class="caderno" id="gramatica" aria-labelledby="titulo-caderno">
+<div class="caderno-topo">
+<p class="lab">O caderno do cordelista</p>
+<h2 id="titulo-caderno">A gramática</h2>
+<p>É daqui que sai o cordel. Cada regra diz como um pedaço pode ser escrito, e o motor sorteia uma regra por vez. Edite à vontade.</p>
+</div>
 <div class="barra-acoes">
 <button type="button" id="carregar">Carregar arquivo .glc</button>
 <input type="file" id="arquivo" accept=".glc,.txt,text/plain" hidden>
@@ -50,15 +64,10 @@
 </div>
 <p class="erro-editor" id="erro-editor" hidden></p>
 <label class="lab rotulo" for="glc">Texto da gramática</label>
-<textarea id="glc" class="miolo editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22" placeholder="&lt;Cordel&gt; -&gt; ..."></textarea>
-</section>
+<textarea id="glc" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22" placeholder="&lt;Cordel&gt; -&gt; ..."></textarea>
 
-<div class="div" aria-hidden="true"><svg class="x"><use href="#x-estrela"/></svg><svg class="x"><use href="#x-estrela"/></svg><svg class="x"><use href="#x-estrela"/></svg></div>
-
-<section class="fol" id="parametros" style="--r:.5deg;--cv:var(--ro)">
-<div class="lab tag">Folheto nº 2 · semente e limites</div>
-<h2>Semente e limites</h2>
-<div class="miolo">
+<div class="ficha" id="parametros">
+<h3 class="lab">Semente e limites</h3>
 <div class="campos">
 <div class="campo">
 <label class="lab" for="semente">Semente</label>
@@ -78,7 +87,7 @@
 </div>
 <p class="erro-form" id="erro-form" role="alert" hidden></p>
 <div class="gerar-linha">
-<button type="submit" id="gerar" class="principal">Gerar</button>
+<button type="submit" id="gerar" class="principal">Gerar cordel</button>
 <svg class="x viola" aria-hidden="true"><use href="#x-viola"/></svg>
 </div>
 </div>
@@ -89,15 +98,19 @@
 <div class="div" aria-hidden="true"><svg class="x"><use href="#x-estrela"/></svg><svg class="x"><use href="#x-estrela"/></svg><svg class="x"><use href="#x-estrela"/></svg></div>
 
 <section class="fol" id="resultado" style="--r:-.4deg;--cv:var(--az)" aria-labelledby="titulo-resultado">
-<div class="lab tag">Folheto nº 3 · o cordel</div>
+<div class="lab tag">Folheto nº 1 · o cordel</div>
 <h2 id="titulo-resultado">O cordel gerado</h2>
 <div class="miolo" id="saida" aria-live="polite">
 <div class="vazio" id="vazio">
 <svg class="x" aria-hidden="true"><use href="#x-cacto"/></svg>
-<p>Ainda não há cordel. Confira a gramática e aperte <strong>Gerar</strong>.</p>
+<p>O varal está vazio. Peça um cordel na banca, lá em cima, ou aperte <strong>Gerar cordel</strong> no caderno: ele aparece pendurado aqui.</p>
 </div>
 <div id="cabeca-resultado" class="cabeca-resultado" hidden></div>
-<pre class="verso" id="texto" hidden></pre>
+<div id="varal" aria-label="Varal dos cordéis gerados"></div>
+<details class="texto-corrido" id="texto-corrido" hidden>
+<summary class="lab">Ver o texto corrido, como o motor devolveu</summary>
+<pre class="verso" id="texto"></pre>
+</details>
 <dl class="numeros" id="numeros" hidden></dl>
 <p class="nota" id="nota-mock" hidden>Saída falsa: o motor ainda não está ligado, então o servidor devolve <code id="mock-arquivo">exemplos/saida-falsa-ok.json</code>.</p>
 </div>
@@ -106,7 +119,7 @@
 <div class="div" id="der-div" aria-hidden="true" hidden><svg class="x"><use href="#x-estrela"/></svg><svg class="x"><use href="#x-estrela"/></svg><svg class="x"><use href="#x-estrela"/></svg></div>
 
 <section class="fol" id="derivacao" style="--r:.6deg;--cv:var(--ve)" aria-labelledby="titulo-derivacao" hidden>
-<div class="lab tag">Folheto nº 4 · a derivação</div>
+<div class="lab tag">Folheto nº 2 · a derivação</div>
 <h2 id="titulo-derivacao">Passo a passo</h2>
 
 <div class="der-vazio miolo" id="der-vazio" hidden>
@@ -176,7 +189,7 @@
 <div class="div" id="arv-div" aria-hidden="true" hidden><svg class="x"><use href="#x-estrela"/></svg><svg class="x"><use href="#x-estrela"/></svg><svg class="x"><use href="#x-estrela"/></svg></div>
 
 <section class="fol" id="arvore" style="--r:-.5deg;--cv:var(--am)" aria-labelledby="titulo-arvore" hidden>
-<div class="lab tag">Folheto nº 5 · a árvore</div>
+<div class="lab tag">Folheto nº 3 · a árvore</div>
 <h2 id="titulo-arvore">Árvore de derivação</h2>
 <div class="arv-topo">
 <div class="controles">
@@ -185,7 +198,7 @@
 </div>
 <svg class="x arv-x" aria-hidden="true"><use href="#x-arvore"/></svg>
 </div>
-<p class="ajuda-livro">A árvore cresce junto com o passo escolhido no folheto nº 4. Clique num nó para ir ao passo em que ele foi expandido ou emitido.</p>
+<p class="ajuda-livro">A árvore cresce junto com o passo escolhido no folheto nº 2. Clique num nó para ir ao passo em que ele foi expandido ou emitido.</p>
 <div class="miolo arv-miolo">
 <p class="arv-status lab" id="arv-status" aria-live="polite"></p>
 <div class="arv-caixa" id="arv-caixa" tabindex="0" role="region" aria-label="Árvore de derivação (role para ver tudo)">

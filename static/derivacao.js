@@ -1,4 +1,4 @@
-// Folheto nº 4: a derivação passo a passo (tarefa 12).
+// Folheto nº 2: a derivação passo a passo (tarefa 12).
 //
 // Tudo vem de res.passos (e de res.regras, para mostrar a regra de um
 // "expandir"). A página não lê a gramática nem simula o autômato: cada passo
@@ -314,7 +314,7 @@ window.Derivacao = (() => {
     el.inicio.disabled = el.ant.disabled = pos === 0;
     el.fim.disabled = el.prox.disabled = ultimo;
 
-    // Avisa a árvore (folheto nº 5) qual passo está na tela.
+    // Avisa a árvore (folheto nº 3) qual passo está na tela.
     document.dispatchEvent(new CustomEvent("derivacao:passo", { detail: { n: p.n, no: p.no ?? null, acao: p.acao } }));
   }
 

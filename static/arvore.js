@@ -1,7 +1,7 @@
-// Folheto nº 5: a árvore de derivação (tarefa 14).
+// Folheto nº 3: a árvore de derivação (tarefa 14).
 //
 // Desenha res.arvore como listas aninhadas e acompanha o passo escolhido no
-// folheto nº 4 (evento "derivacao:passo"). Tudo vem do JSON: cada nó traz
+// folheto nº 2 (evento "derivacao:passo"). Tudo vem do JSON: cada nó traz
 // "passo" (o expandir ou emitir que o tratou) e os filhos de um nó nascem no
 // passo em que ele foi expandido. Assim, no passo n:
 //   - nó ainda não criado (pai expandido depois de n): oculto;

@@ -183,6 +183,46 @@ pre.parcial-saida mark{background:var(--am);color:var(--ink);outline:2px solid v
 .campo input.mudou{animation:mudou 1.2s ease-out}
 @keyframes mudou{from{background:var(--am)}to{background:var(--pg)}}
 
+/* ---------- árvore de derivação (folheto nº 5) ---------- */
+.arv-topo{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:1}
+.arv-x{width:64px;height:64px;flex:none;--cv:var(--am)}
+.arv-status{color:var(--soft);margin:0 0 12px}
+.arv-caixa{overflow:auto;max-height:min(70vh,40em);border:2px solid var(--ink);padding:18px 14px;overscroll-behavior:contain}
+.arvore,.arvore ul{list-style:none;margin:0;padding:0}
+/* nó: um botão sem cara de botão; o folhetinho (.sim) é o desenho */
+.no-arv{background:none;border:0;box-shadow:none;padding:2px;min-height:36px;font:inherit;text-transform:none;letter-spacing:0;color:inherit;cursor:pointer;display:inline-flex;align-items:center}
+.no-arv:active{transform:none;box-shadow:none}
+.no-arv[aria-disabled=true]{cursor:default}
+.no-arv .sim{white-space:nowrap}
+.sim.pendente::before{border-style:dashed}
+.sim.estourou{outline:3px dashed var(--red);outline-offset:3px}
+.sim.estourou.alvo{outline-style:solid}
+
+/* em pé: de cima para baixo, com os traços do organograma */
+.arvore.em-pe{display:flex;justify-content:center;min-width:max-content}
+.arvore.em-pe ul{display:flex;justify-content:center;padding-top:16px;position:relative}
+.arvore.em-pe li{display:flex;flex-direction:column;align-items:center;position:relative;padding:16px 3px 0}
+.arvore.em-pe>li{padding-top:0}
+.arvore.em-pe li::before,.arvore.em-pe li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:16px;border-top:2px solid var(--ink)}
+.arvore.em-pe li::after{right:auto;left:50%;border-left:2px solid var(--ink)}
+.arvore.em-pe>li::before,.arvore.em-pe>li::after{display:none}
+.arvore.em-pe li:only-child::before{display:none}
+.arvore.em-pe li:only-child::after{border-top:0}
+.arvore.em-pe li:first-child::before,.arvore.em-pe li:last-child::after{border:0}
+.arvore.em-pe li:last-child:not(:only-child)::before{border-right:2px solid var(--ink)}
+.arvore.em-pe ul::before{content:"";position:absolute;top:0;left:50%;height:16px;border-left:2px solid var(--ink)}
+
+/* deitada: indentada, de cima para baixo na página */
+.arvore.deitada li{position:relative;padding:2px 0 2px 22px}
+.arvore.deitada>li{padding-left:0}
+.arvore.deitada li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--ink)}
+.arvore.deitada li::after{content:"";position:absolute;left:0;top:20px;width:18px;border-top:2px solid var(--ink)}
+.arvore.deitada li:last-child::before{bottom:auto;height:20px}
+.arvore.deitada>li::before,.arvore.deitada>li::after{display:none}
+.arvore.deitada ul{margin-left:14px}
+/* nó ainda não criado: some (a árvore cresce com os passos) */
+.arvore li.futuro,.arvore ul.futuro{display:none}
+
 footer{text-align:center;padding:0 16px 48px;color:var(--soft);--cv:var(--banca)}
 footer svg{width:56px;height:56px;display:block;margin:0 auto 8px}
 

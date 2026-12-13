@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/estilo.css">
 <script src="/static/derivacao.js" defer></script>
+<script src="/static/arvore.js" defer></script>
 <script src="/static/erros.js" defer></script>
 <script src="/static/app.js" defer></script>
 </head>
@@ -23,6 +24,7 @@
 <symbol id="x-cacto" viewBox="0 0 100 100"><g fill="currentColor"><path d="M44 96V22c0-8 12-8 12 0v74z"/><path d="M44 62H30c-6 0-8-4-8-8V36c0-6 9-6 9 0v16h13zM56 52h12V30c0-6 9-6 9 0v24c0 4-2 8-8 8H56z"/><rect x="8" y="94" width="84" height="5"/><circle cx="80" cy="14" r="9"/></g><g stroke="var(--cv,#f3ec78)" stroke-width="1.6"><path d="M50 26v66M27 40v12M73 34v18"/></g></symbol>
 <symbol id="x-livro" viewBox="0 0 100 100"><g fill="currentColor"><path d="M8 20c14-6 28-6 40 4v66c-12-10-26-10-40-4z"/><path d="M92 20c-14-6-28-6-40 4v66c12-10 26-10 40-4z"/></g><g stroke="var(--cv,#f3ec78)" stroke-width="2.4"><path d="M16 34c8-3 16-3 24 2M16 46c8-3 16-3 24 2M16 58c8-3 16-3 24 2M60 36c8-5 16-5 24-2M60 48c8-5 16-5 24-2M60 60c8-5 16-5 24-2"/></g></symbol>
 <symbol id="x-sol" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4"/><path fill="currentColor" d="M50 12l7 16 16-7-7 16 16 7-16 7 7 16-16-7-7 16-7-16-16 7 7-16-16-7 16-7-7-16 16 7z"/><circle cx="50" cy="50" r="14" fill="currentColor"/><g fill="var(--cv,#f3ec78)"><circle cx="45" cy="47" r="2.4"/><circle cx="55" cy="47" r="2.4"/><path d="M43 55c4 4 10 4 14 0l-1.5-1.5c-3.5 3-7.5 3-11 0z"/></g></symbol>
+<symbol id="x-arvore" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="5" fill="none"><path d="M50 20L26 48M50 20l24 28M26 48L14 76M26 48l12 28M74 48v28"/></g><g fill="currentColor"><circle cx="50" cy="16" r="11"/><circle cx="26" cy="48" r="10"/><circle cx="74" cy="48" r="10"/><rect x="5" y="72" width="18" height="16"/><rect x="29" y="72" width="18" height="16"/><rect x="65" y="72" width="18" height="16"/></g></symbol>
 </defs></svg>
 
 <header class="wrap capa">
@@ -168,6 +170,33 @@
 <li><span class="sim t amostra emitido">já saiu</span> <span>terminal já emitido</span></li>
 </ul>
 </div>
+</div>
+</section>
+
+<div class="div" id="arv-div" aria-hidden="true" hidden><svg class="x"><use href="#x-estrela"/></svg><svg class="x"><use href="#x-estrela"/></svg><svg class="x"><use href="#x-estrela"/></svg></div>
+
+<section class="fol" id="arvore" style="--r:-.5deg;--cv:var(--am)" aria-labelledby="titulo-arvore" hidden>
+<div class="lab tag">Folheto nº 5 · a árvore</div>
+<h2 id="titulo-arvore">Árvore de derivação</h2>
+<div class="arv-topo">
+<div class="controles">
+<button type="button" id="arv-inteira" class="filtro" aria-pressed="false">Mostrar a árvore inteira</button>
+<button type="button" id="arv-em-pe" class="filtro" aria-pressed="false">Árvore em pé</button>
+</div>
+<svg class="x arv-x" aria-hidden="true"><use href="#x-arvore"/></svg>
+</div>
+<p class="ajuda-livro">A árvore cresce junto com o passo escolhido no folheto nº 4. Clique num nó para ir ao passo em que ele foi expandido ou emitido.</p>
+<div class="miolo arv-miolo">
+<p class="arv-status lab" id="arv-status" aria-live="polite"></p>
+<div class="arv-caixa" id="arv-caixa" tabindex="0" role="region" aria-label="Árvore de derivação (role para ver tudo)">
+<ul class="arvore deitada" id="arv-raiz"></ul>
+</div>
+<ul class="legenda">
+<li><span class="sim t amostra alvo">nó</span> <span>símbolo do passo</span></li>
+<li><span class="sim t amostra novo">novo</span> <span>nasceu neste passo</span></li>
+<li><span class="sim t amostra pendente">pilha</span> <span>criado, ainda na pilha</span></li>
+<li><span class="sim nt amostra estourou" style="--cs:var(--ro)">&lt;A&gt;</span> <span>onde a profundidade estourou</span></li>
+</ul>
 </div>
 </section>
 

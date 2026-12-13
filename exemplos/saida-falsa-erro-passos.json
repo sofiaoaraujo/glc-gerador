@@ -3465,8 +3465,7 @@
     "codigo": "PASSOS_EXCEDIDOS",
     "mensagem": "A geração chegou ao limite de 25 passos sem terminar. A gramática pode ser grande demais para esse limite ou ter uma recursão que demora a acabar; aumente o limite ou tente outra semente.",
     "detalhes": {
-      "limite": 25,
-      "passo": 25
+      "limite": 25
     }
   }
 }

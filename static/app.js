@@ -191,6 +191,8 @@ function mostrarResposta(res, mockArquivo) {
   limparResultado();
   saida.notaMock.hidden = !mockArquivo;
   if (mockArquivo) document.getElementById("mock-arquivo").textContent = "exemplos/" + mockArquivo;
+  // A árvore primeiro: a derivação avisa o passo inicial assim que é montada.
+  window.Arvore?.mostrar(res);
   window.Derivacao?.mostrar(res);
   marcarEditor(res);
 
@@ -261,6 +263,7 @@ form.addEventListener("submit", async (ev) => {
   } catch (e) {
     limparResultado();
     window.Derivacao?.esconder();
+    window.Arvore?.esconder();
     saida.cabeca.append(selo("Revisar", false));
     mostrarFalha("Não deu para falar com o servidor", e.message);
   } finally {

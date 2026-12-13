@@ -77,8 +77,8 @@ window.Derivacao = (() => {
   }
 
   // marca: "alvo" (campo no do passo), "novo" (acabou de entrar) ou "emitido".
-  function simbolo(sim, { marca = null, k = 0, curto = true } = {}) {
-    const max = marca === "emitido" ? 14 : curto ? 28 : Infinity;
+  function simbolo(sim, { marca = null, k = 0, curto = true, max: maxPedido = null } = {}) {
+    const max = maxPedido ?? (marca === "emitido" ? 14 : curto ? 28 : Infinity);
     const c = document.createElement("span");
     c.className = "sim";
     if (sim.fundo) {
@@ -313,6 +313,9 @@ window.Derivacao = (() => {
 
     el.inicio.disabled = el.ant.disabled = pos === 0;
     el.fim.disabled = el.prox.disabled = ultimo;
+
+    // Avisa a árvore (folheto nº 5) qual passo está na tela.
+    document.dispatchEvent(new CustomEvent("derivacao:passo", { detail: { n: p.n, no: p.no ?? null, acao: p.acao } }));
   }
 
   function irPara(nova) {
@@ -381,14 +384,16 @@ window.Derivacao = (() => {
     irPara(mapa[ev.key]);
   });
 
-  // Passar o mouse num símbolo acende todos os que têm o mesmo nó.
+  // Passar o mouse num símbolo acende todos os que têm o mesmo nó,
+  // aqui e na árvore.
   function parear(ev, liga) {
-    const s = ev.target.closest?.("[data-no]");
+    const s = ev.target.closest?.("#derivacao [data-no], #arvore [data-no]");
     if (!s) return;
-    sec.querySelectorAll(`[data-no="${CSS.escape(s.dataset.no)}"]`).forEach((x) => x.classList.toggle("par", liga));
+    document.querySelectorAll(`#derivacao [data-no="${CSS.escape(s.dataset.no)}"], #arvore [data-no="${CSS.escape(s.dataset.no)}"]`)
+      .forEach((x) => x.classList.toggle("par", liga));
   }
-  sec.addEventListener("mouseover", (ev) => parear(ev, true));
-  sec.addEventListener("mouseout", (ev) => parear(ev, false));
+  document.addEventListener("mouseover", (ev) => parear(ev, true));
+  document.addEventListener("mouseout", (ev) => parear(ev, false));
 
   // ---------- API ----------
 
@@ -431,5 +436,20 @@ window.Derivacao = (() => {
     el.slider.focus({ preventScroll: true });
   }
 
-  return { mostrar, esconder, verUltimo };
+  // Vai ao passo de número n (campo "n"). Se ele estiver escondido pelo modo
+  // "derivação de livro" (um emitir, por exemplo), desliga o modo antes.
+  function irParaPasso(n) {
+    const i = passos.findIndex((p) => p.n === n);
+    if (i === -1) return;
+    parar();
+    let k = lista.indexOf(i);
+    if (k === -1) {
+      el.livro.setAttribute("aria-pressed", "false");
+      montarLista();
+      k = lista.indexOf(i);
+    }
+    irPara(k);
+  }
+
+  return { mostrar, esconder, verUltimo, irParaPasso, simbolo };
 })();

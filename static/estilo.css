@@ -19,12 +19,31 @@ code{font:.88em var(--mono);overflow-wrap:anywhere;border:1px solid var(--ink);p
 svg.x{filter:url(#aspera);color:var(--ink)}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 
-/* passagem da banca para a bancada: a tábua do carrinho */
-.beirada{position:relative;z-index:1;background:#8e3b2b;border-block:4px solid #2b1d14;padding:14px 16px;text-align:center;box-shadow:0 8px 0 rgba(20,18,16,.35)}
-.beirada p{margin:0;color:#f3ec78}
+/* abas: a tábua vermelha do carrinho, presa no topo, com um folheto por aba */
+.abas{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;padding:8px max(2vw,12px);background:#8e3b2b;border-bottom:4px solid #2b1d14;box-shadow:0 4px 0 rgba(20,18,16,.3)}
+.abas-marca{color:#f3ec78;text-decoration:none;white-space:nowrap}
+.abas ul{list-style:none;margin:0 auto;padding:0 6px 4px 0;display:flex;gap:10px;overflow-x:auto}
+.abas ul a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;font:400 .95rem/1 var(--slab);text-transform:uppercase;letter-spacing:.03em;color:#141210;background:var(--c);border:3px solid #141210;box-shadow:3px 3px 0 #141210;text-decoration:none;white-space:nowrap;transition:transform 120ms cubic-bezier(.23,1,.32,1),box-shadow 120ms cubic-bezier(.23,1,.32,1)}
+.abas ul a:active{transform:translate(3px,3px);box-shadow:none}
+.abas ul a[aria-current=page]{background:#141210;color:#f3ec78;transform:translate(3px,3px);box-shadow:none}
+.so-estreito{display:none}
+.abas a:focus-visible{outline:3px solid #f3ec78;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.abas ul a:not([aria-current]):hover{transform:translate(1px,1px);box-shadow:2px 2px 0 #141210}}
+.aba-corpo{display:grid;gap:clamp(36px,5vw,56px);padding-block:clamp(36px,5vw,56px) 72px}
+.aba .div{display:none!important}
+/* aba sem resultado ainda: um aviso no lugar do folheto escondido */
+.aba-vazia{display:none}
+section[hidden]~.aba-vazia{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:center}
+.aba-vazia svg{width:72px;height:72px}
+.aba-vazia p{margin:0}
+.aba-vazia a{color:var(--ink);font-weight:700}
+/* a árvore ganha a aba inteira */
+.aba-larga .aba-corpo{padding-inline:max(2vw,12px)}
+#aba-arvore .arv-caixa{max-height:max(420px,calc(100vh - 110px))}
+.barra-passos{margin-top:14px}
+.barra-passos .lab{margin-left:4px}
 
 /* folhetos */
-main.wrap{display:grid;gap:clamp(36px,5vw,56px);padding-block:clamp(40px,6vw,64px) 72px}
 form{display:grid;gap:clamp(36px,5vw,56px)}
 /* Só o papel inclina (pseudo-elementos); o texto do folheto fica sempre reto. */
 .fol{position:relative;isolation:isolate;padding:clamp(22px,3.4vw,44px)}
@@ -243,5 +262,5 @@ pre.parcial-saida mark{background:var(--am);color:var(--ink);outline:2px solid v
 footer{text-align:center;padding:0 16px 48px;color:var(--soft);--cv:var(--banca)}
 footer svg{width:56px;height:56px;display:block;margin:0 auto 8px}
 
-@media(max-width:820px){.fol::before,.fol::after,.sim::before{transform:none}.pilhas{grid-template-columns:1fr}.seta{transform:rotate(90deg);justify-self:center}.fs-linha{grid-template-columns:1fr;gap:2px}.trilho{grid-template-columns:1fr}.campos{grid-template-columns:1fr}}
+@media(max-width:820px){.abas .abas-marca{display:none}.abas ul{margin:0}.abas ul{gap:6px}.abas ul a{font-size:.8rem;padding:6px 8px}.so-largo{display:none}.so-estreito{display:inline}.fol::before,.fol::after,.sim::before{transform:none}.pilhas{grid-template-columns:1fr}.seta{transform:rotate(90deg);justify-self:center}.fs-linha{grid-template-columns:1fr;gap:2px}.trilho{grid-template-columns:1fr}.campos{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

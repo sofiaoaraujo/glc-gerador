@@ -90,6 +90,13 @@ function lerPedido() {
 
 const suave = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
 
+// Vai para uma aba e rola até `alvo`. Se a aba acabou de mudar, pula direto
+// (sem rolagem suave desde o topo).
+function irPara(aba, alvo, block = "start") {
+  const mudou = window.Abas ? window.Abas.ir(aba) : false;
+  alvo?.scrollIntoView({ behavior: mudou ? "auto" : suave(), block });
+}
+
 // Seleciona a linha no editor e rola até ela. Só localiza a linha no texto
 // digitado; a posição (linha, coluna) vem de erro.detalhes.
 function irParaLinha(linha, coluna) {
@@ -97,7 +104,7 @@ function irParaLinha(linha, coluna) {
   const n = Math.min(Math.max(1, Number(linha) || 1), linhas.length);
   let ini = 0;
   for (let i = 0; i < n - 1; i++) ini += linhas[i].length + 1;
-  $("gramatica").scrollIntoView({ behavior: suave(), block: "start" });
+  irPara("caderno", $("gramatica"));
   glc.focus({ preventScroll: true });
   glc.setSelectionRange(ini, ini + linhas[n - 1].length);
   const altura = parseFloat(getComputedStyle(glc).lineHeight) || 21;
@@ -106,7 +113,7 @@ function irParaLinha(linha, coluna) {
 }
 
 function irParaGerar(campo) {
-  $("parametros").scrollIntoView({ behavior: suave(), block: "center" });
+  irPara("caderno", $("parametros"), "center");
   if (campo) {
     campo.classList.remove("mudou");
     void campo.offsetWidth; // reinicia a animação
@@ -117,7 +124,10 @@ function irParaGerar(campo) {
 
 const acoesErro = {
   irParaLinha,
-  verOndeParou: () => window.Derivacao?.verUltimo(),
+  verOndeParou() {
+    window.Abas?.ir("passos");
+    window.Derivacao?.verUltimo();
+  },
   mudarLimite(nome, valor) {
     const campo = nome === "max_passos" ? maxPassos : maxProf;
     campo.value = valor;
@@ -249,7 +259,7 @@ form.addEventListener("submit", async (ev) => {
   erroForm.hidden = erros.length === 0;
   erroForm.textContent = erros.join(" ");
   if (erros.length) {
-    if (daBanca) $("parametros").scrollIntoView({ behavior: suave(), block: "center" });
+    irPara("caderno", $("parametros"), "center");
     return;
   }
 
@@ -287,9 +297,15 @@ form.addEventListener("submit", async (ev) => {
     botaoGerar.textContent = "Gerar cordel";
     form.removeAttribute("aria-busy");
     window.Banca?.ocupado(false);
-    // Pedido feito na banca e cordel pronto: fica na banca para ver o carimbo.
-    // Nos outros casos (caderno, erro) desce até o resultado.
-    if (!(daBanca && res?.ok)) document.getElementById("resultado").scrollIntoView({ behavior: suave(), block: "start" });
+    // Para onde a tela vai depois de gerar:
+    // - pedido na banca e cordel pronto: fica na banca para ver o carimbo;
+    // - erro que aponta uma linha, pedido no caderno: fica no caderno, no aviso;
+    // - nos outros casos: o varal (ou a tela de erro) do folheto nº 1, na banca.
+    const codigo = res && !res.ok ? res.erro?.codigo : null;
+    const comLinha = codigo === "GRAMATICA_INVALIDA" || codigo === "NAO_TERMINAL_SEM_PRODUCAO";
+    if (daBanca && res?.ok) { /* fica onde está */ }
+    else if (!daBanca && comLinha) irPara("caderno", erroEditor, "center");
+    else irPara("banca", $("resultado"));
   }
 });
 

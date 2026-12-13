@@ -155,8 +155,8 @@ window.Arvore = (() => {
     atualizar(ultimoPasso);
   });
 
-  // Deitada (indentada) é o padrão: cabe na tela e lê bem os terminais.
-  // Em pé é o desenho de livro; fica larga e rola para os lados.
+  // Em pé (o desenho de livro) é o padrão: a árvore tem a aba inteira.
+  // Deitada (indentada) ocupa menos largura e lê bem os terminais longos.
   function aplicarForma() {
     const emPe = ligado(el.emPe);
     el.raiz.classList.toggle("em-pe", emPe);
@@ -169,6 +169,20 @@ window.Arvore = (() => {
     if (item) centralizar(item);
   });
   aplicarForma();
+
+  // ---------- barra de passos da aba Árvore ----------
+  // Repete os botões do passo a passo (folheto nº 2): clicar aqui aperta o
+  // botão de lá, e a barra copia o estado de lá (desabilitado, tocando, contador).
+  const espelho = { "arv-ini": "der-inicio", "arv-ant": "der-ant", "arv-tocar": "der-tocar", "arv-prox": "der-prox", "arv-fim": "der-fim" };
+  for (const [daqui, dela] of Object.entries(espelho)) $(daqui)?.addEventListener("click", () => $(dela)?.click());
+  function copiarBarra() {
+    for (const [daqui, dela] of Object.entries(espelho)) if ($(daqui) && $(dela)) $(daqui).disabled = $(dela).disabled;
+    const tocar = $("der-tocar");
+    if (tocar && $("arv-tocar")) { $("arv-tocar").textContent = tocar.textContent; $("arv-tocar").setAttribute("aria-pressed", tocar.getAttribute("aria-pressed") ?? "false"); }
+    if ($("arv-passo")) $("arv-passo").textContent = $("der-contador")?.textContent ?? "";
+  }
+  const corpoDer = $("der-corpo");
+  if (corpoDer) new MutationObserver(copiarBarra).observe(corpoDer, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["disabled", "aria-pressed"] });
 
   // ---------- API ----------
 

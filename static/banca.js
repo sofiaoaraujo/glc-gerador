@@ -236,7 +236,8 @@
     if (estreito) {
       const W = raiz.clientWidth, base = texto.offsetTop + texto.offsetHeight;
       const precisa = Math.ceil((base + 18 + 490 * (W - 24) / 610) * 900 / 774);
-      raiz.style.height = Math.max(innerHeight, 640, precisa) + "px";
+      const nav = document.querySelector(".abas")?.offsetHeight ?? 0;
+      raiz.style.height = Math.max(innerHeight - nav, 600, precisa) + "px";
     }
     const W = raiz.clientWidth, H = raiz.clientHeight;
     const s = Math.max(W / 1600, H / 900), offX = (W - 1600 * s) / 2;
@@ -531,7 +532,8 @@
   // a corda do folheto nº 1 já fica esticada, esperando o primeiro cordel
   const varalPg = document.getElementById("varal");
   if (varalPg) varalDaPagina(varalPg);
-  const ajustar = () => encaixar(raiz, svg, texto);
+  const visivel = () => raiz.offsetParent !== null; // a aba Banca está aberta?
+  const ajustar = () => { if (visivel()) encaixar(raiz, svg, texto); };
   ajustar(); document.fonts?.ready.then(ajustar);
   addEventListener("resize", ajustar);
   vento(raiz, () => [...svg.querySelectorAll(".bandeira,.balanca"), texto.querySelector(".placa")]);
@@ -553,6 +555,13 @@
     }
   };
   pular.addEventListener("click", () => anims.forEach((a) => a.finish()));
+  // Abriu direto noutra aba: o carrinho só chega quando a Banca aparecer.
+  if (!visivel()) anims.forEach((a) => a.pause());
+  addEventListener("abas:mudou", (e) => {
+    if (e.detail !== "banca") return;
+    ajustar();
+    anims.forEach((a) => { if (a.playState === "paused") a.play(); });
+  });
 
   // Depois da segunda fala, Seu Damião sai da caixa de fala e vai para a cabine.
   async function irParaCabine() {

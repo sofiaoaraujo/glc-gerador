@@ -1,13 +1,14 @@
-/* Visual de cordel: folhetos coloridos numa banca de feira (mesmo do guia). */
+/* Visual de cordel: a página é o carrinho de cordel. No topo, a banca desenhada
+   (banca.css); embaixo, a bancada de madeira com o caderno e os folhetos. */
 :root{color-scheme:light dark;
---banca:light-dark(#e6dcc6,#1a1714);
+--banca:light-dark(#dcbf8f,#2a2019);--veio:light-dark(rgba(122,78,45,.32),rgba(0,0,0,.45));
 --am:light-dark(#f3ec78,#4d4a24);--ro:light-dark(#f4b3c8,#4f3440);--az:light-dark(#a9dbe3,#23404a);--ve:light-dark(#bfe6c8,#2a4434);
 --ink:light-dark(#141210,#f2ecdf);--soft:light-dark(#4a443c,#b8b0a2);
---pg:light-dark(#fffdf7,#1c1916);--red:light-dark(#b23a2b,#e8735f);--sh:light-dark(rgba(20,18,16,.9),rgba(0,0,0,.75));
+--pg:light-dark(#fbf4d6,#1c1916);--papel:light-dark(#fffdf7,#1c1916);--red:light-dark(#b23a2b,#e8735f);--sh:light-dark(rgba(20,18,16,.9),rgba(0,0,0,.75));
 --slab:"Alfa Slab One",Rockwell,Georgia,serif;--serif:"Source Serif 4",Georgia,serif;--lab:"Atkinson Hyperlegible",system-ui,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--banca);color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip;position:relative}
+body{margin:0;background:var(--banca) repeating-linear-gradient(180deg,transparent 0 137px,var(--veio) 137px 140px);color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip;position:relative}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.09;z-index:0;
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 main,header,footer{position:relative;z-index:1}
@@ -18,26 +19,22 @@ code{font:.88em var(--mono);overflow-wrap:anywhere;border:1px solid var(--ink);p
 svg.x{filter:url(#aspera);color:var(--ink)}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 
-/* capa */
-.capa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(32px,6vw,72px) clamp(24px,4vw,44px)}
-.sobre{color:var(--red);margin-bottom:14px}
-.capa h1{font-size:clamp(2.4rem,6vw,4.2rem)}
-.tarja{display:inline-block;background:#141210;color:#f3ec78;padding:.04em .2em .1em;transform:rotate(-2deg);margin:.08em 0}
-.capa p{color:var(--soft);max-width:60ch;margin:18px 0 0}
-.capa .sol{--cv:var(--banca)}
-.capa .sol svg{width:clamp(110px,16vw,170px);height:auto;aspect-ratio:1}
+/* passagem da banca para a bancada: a tábua do carrinho */
+.beirada{position:relative;z-index:1;background:#8e3b2b;border-block:4px solid #2b1d14;padding:14px 16px;text-align:center;box-shadow:0 8px 0 rgba(20,18,16,.35)}
+.beirada p{margin:0;color:#f3ec78}
 
 /* folhetos */
-main.wrap{display:grid;gap:clamp(36px,5vw,56px);padding-block:8px 72px}
+main.wrap{display:grid;gap:clamp(36px,5vw,56px);padding-block:clamp(40px,6vw,64px) 72px}
 form{display:grid;gap:clamp(36px,5vw,56px)}
 /* Só o papel inclina (pseudo-elementos); o texto do folheto fica sempre reto. */
 .fol{position:relative;isolation:isolate;padding:clamp(22px,3.4vw,44px)}
 .fol::before,.fol::after{content:"";position:absolute;pointer-events:none;z-index:-1;transform:rotate(var(--r,0deg))}
+.fol{--pg:color-mix(in srgb,var(--cv) 32%,var(--papel))}
 .fol::before{inset:0;background:var(--cv);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--sh)}
 .fol::after{inset:6px;border:1px solid var(--ink)}
 .tag{display:table;margin:0 auto 14px;padding-bottom:3px;border-bottom:2px solid var(--ink)}
 .fol>h2{font-size:clamp(1.7rem,3.6vw,2.6rem);text-align:center;margin-bottom:22px}
-/* miolo: todo texto de leitura fica no papel branco */
+/* miolo: o texto de leitura fica num papel claro da cor do folheto */
 .miolo{background:var(--pg);--cv:var(--pg);border:2px solid var(--ink);padding:clamp(16px,2.6vw,30px);position:relative;z-index:1;color:var(--ink)}
 .miolo>:first-child{margin-top:0}.miolo>:last-child{margin-bottom:0}
 .div{display:flex;align-items:center;gap:10px;margin:-8px 0}
@@ -51,6 +48,22 @@ button[aria-pressed=true]{background:var(--ink);color:var(--banca)}
 button:disabled{cursor:progress;opacity:.7}
 button.principal{font-size:1rem;letter-spacing:.1em;padding:10px 34px;min-height:52px;background:var(--ink);color:var(--pg)}
 button.principal:disabled{transform:translate(3px,3px);box-shadow:none}
+
+/* caderno do cordelista: gramática, semente e limites */
+.caderno{--folha:light-dark(#fbf3cf,#2a2718);--pauta:light-dark(#9fc4d3,#3f5359);--margem:light-dark(#e07a62,#a8473a);--pg:var(--folha);
+  position:relative;background:var(--folha);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--sh);
+  padding:46px clamp(18px,3vw,40px) clamp(22px,3vw,36px) clamp(34px,6vw,72px);margin-top:16px}
+.caderno::before{content:"";position:absolute;left:18px;right:18px;top:-16px;height:30px;pointer-events:none;
+  background:radial-gradient(circle at 50% 60%,transparent 5px,var(--ink) 5.5px 8.5px,transparent 9px) 0 0/28px 30px repeat-x}
+.caderno::after{content:"";position:absolute;top:0;bottom:0;left:clamp(18px,3.6vw,44px);border-left:2px solid var(--margem);pointer-events:none}
+.caderno-topo{margin-bottom:18px}
+.caderno-topo .lab{color:var(--red);margin:0 0 6px}
+.caderno-topo h2{font-size:clamp(1.7rem,3.6vw,2.6rem)}
+.caderno-topo p:last-child{max-width:60ch;margin:10px 0 0}
+.caderno .editor{background:transparent repeating-linear-gradient(180deg,transparent 0 23px,var(--pauta) 23px 24px) 0 10px/100% 24px local;
+  font:14px/24px var(--mono);padding:10px 12px;border:2px solid var(--ink);color:var(--ink)}
+.ficha{margin-top:30px;padding-top:20px;border-top:3px double var(--ink)}
+.ficha h3{margin:0 0 14px}
 
 /* gramática */
 .barra-acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px;position:relative;z-index:1}
@@ -75,6 +88,10 @@ button.principal:disabled{transform:translate(3px,3px);box-shadow:none}
 .cabeca-resultado{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:16px}
 .cabeca-resultado .lab{color:var(--soft)}
 pre.verso{font:17px/1.6 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:18px 20px;border:2px solid var(--ink)}
+.texto-corrido summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
+.texto-corrido[open] summary{margin-bottom:10px}
+.texto-corrido summary{list-style:none}.texto-corrido summary::-webkit-details-marker{display:none}
+.texto-corrido summary::before{content:"▸";font-size:1.1em}.texto-corrido[open] summary::before{content:"▾"}
 .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:18px 0 0}
 .numeros div{border:2px solid var(--ink);padding:8px 12px}
 .numeros dt{font:700 .7rem var(--lab);text-transform:uppercase;letter-spacing:.07em;color:var(--soft)}
@@ -226,5 +243,5 @@ pre.parcial-saida mark{background:var(--am);color:var(--ink);outline:2px solid v
 footer{text-align:center;padding:0 16px 48px;color:var(--soft);--cv:var(--banca)}
 footer svg{width:56px;height:56px;display:block;margin:0 auto 8px}
 
-@media(max-width:820px){.fol::before,.fol::after,.sim::before{transform:none}.pilhas{grid-template-columns:1fr}.seta{transform:rotate(90deg);justify-self:center}.fs-linha{grid-template-columns:1fr;gap:2px}.trilho{grid-template-columns:1fr}.campos{grid-template-columns:1fr}.capa{grid-template-columns:1fr}.capa .sol{display:none}}
+@media(max-width:820px){.fol::before,.fol::after,.sim::before{transform:none}.pilhas{grid-template-columns:1fr}.seta{transform:rotate(90deg);justify-self:center}.fs-linha{grid-template-columns:1fr;gap:2px}.trilho{grid-template-columns:1fr}.campos{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

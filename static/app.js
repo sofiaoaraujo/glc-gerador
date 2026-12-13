@@ -24,6 +24,8 @@ const saida = {
   vazio: $("vazio"),
   cabeca: $("cabeca-resultado"),
   texto: $("texto"),
+  varal: $("varal"),
+  corrido: $("texto-corrido"),
   numeros: $("numeros"),
   notaMock: $("nota-mock"),
 };
@@ -168,8 +170,8 @@ function limparResultado() {
   saida.vazio.hidden = true;
   saida.cabeca.hidden = false;
   saida.cabeca.replaceChildren();
-  saida.texto.hidden = true;
   saida.texto.textContent = "";
+  saida.corrido.hidden = true;
   saida.numeros.hidden = true;
   saida.numeros.replaceChildren();
   saida.notaMock.hidden = true;
@@ -200,9 +202,13 @@ function mostrarResposta(res, mockArquivo) {
     saida.cabeca.append(selo("Certo ✓", true));
     if (res.semente !== null && res.semente !== undefined) saida.cabeca.append(rotulo("Semente " + res.semente));
     if (res.simbolo_inicial) saida.cabeca.append(rotulo("Início <" + res.simbolo_inicial + ">"));
-    // textContent + white-space: pre-wrap preservam as quebras de linha.
+    // O cordel fica pendurado no varal do folheto (banca.js); clicar abre o
+    // livreto. O texto exato do motor fica logo abaixo: textContent +
+    // white-space: pre-wrap preservam as quebras de linha.
     saida.texto.textContent = res.texto ?? "";
-    saida.texto.hidden = false;
+    saida.corrido.hidden = false;
+    if (window.Banca) window.Banca.pendurar(res, saida.varal);
+    else saida.corrido.open = true;
   } else {
     saida.cabeca.append(selo("Revisar", false));
     saida.cabeca.append(rotulo(res.erro?.codigo ?? "ERRO"));
@@ -237,13 +243,20 @@ function mostrarResposta(res, mockArquivo) {
 
 form.addEventListener("submit", async (ev) => {
   ev.preventDefault();
+  // O botão "Quero um cordel" da banca (lá no topo) também envia este formulário.
+  const daBanca = ev.submitter?.id === "pedir";
   const { pedido, erros } = lerPedido();
   erroForm.hidden = erros.length === 0;
   erroForm.textContent = erros.join(" ");
-  if (erros.length) return;
+  if (erros.length) {
+    if (daBanca) $("parametros").scrollIntoView({ behavior: suave(), block: "center" });
+    return;
+  }
 
+  let res = null;
   botaoGerar.disabled = true;
   botaoGerar.textContent = "Gerando…";
+  window.Banca?.ocupado(true);
   form.setAttribute("aria-busy", "true");
   try {
     const url = "/api/gerar" + (MOCK ? "?mock=" + encodeURIComponent(MOCK) : "");
@@ -259,7 +272,10 @@ form.addEventListener("submit", async (ev) => {
       throw new Error(detalhe);
     }
     const ehMock = r.headers.get("X-Motor") === "mock";
-    mostrarResposta(await r.json(), ehMock ? (r.headers.get("X-Mock-Arquivo") ?? "saida-falsa-ok.json") : null);
+    res = await r.json();
+    mostrarResposta(res, ehMock ? (r.headers.get("X-Mock-Arquivo") ?? "saida-falsa-ok.json") : null);
+    // Cordel pronto: a banca carimba o folheto no varal do carrinho.
+    window.Banca?.resposta(res);
   } catch (e) {
     limparResultado();
     window.Derivacao?.esconder();
@@ -268,9 +284,12 @@ form.addEventListener("submit", async (ev) => {
     mostrarFalha("Não deu para falar com o servidor", e.message);
   } finally {
     botaoGerar.disabled = false;
-    botaoGerar.textContent = "Gerar";
+    botaoGerar.textContent = "Gerar cordel";
     form.removeAttribute("aria-busy");
-    document.getElementById("resultado").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    window.Banca?.ocupado(false);
+    // Pedido feito na banca e cordel pronto: fica na banca para ver o carimbo.
+    // Nos outros casos (caderno, erro) desce até o resultado.
+    if (!(daBanca && res?.ok)) document.getElementById("resultado").scrollIntoView({ behavior: suave(), block: "start" });
   }
 });
 

@@ -1,0 +1,154 @@
+/* A banca: o carrinho de cordel desenhado (abertura) e o folheto aberto. */
+.banca{--traco:#2b1d14;--amarelo:#f2b51d;--fala:#fdf3c4;--terra:#8e3b2b;position:relative;z-index:1;height:max(100vh,620px);overflow:hidden;background:#d4f0f7;color:var(--traco)}
+.banca svg.cena{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 0}
+.banca-texto{position:absolute;left:max(4vw,18px);top:clamp(28px,8vh,110px);width:min(470px,42vw);z-index:4}
+
+/* botões de desenho animado (só na cena) */
+.cartoon-btn{font:400 1.05rem/1 var(--slab);text-transform:uppercase;letter-spacing:.04em;color:#2b1d14;background:#f2b51d;border:4px solid #2b1d14;border-radius:14px;padding:15px 22px;min-height:54px;box-shadow:0 6px 0 #2b1d14;transition:transform 120ms cubic-bezier(.23,1,.32,1),box-shadow 120ms cubic-bezier(.23,1,.32,1)}
+.cartoon-btn:active{transform:translateY(6px);box-shadow:0 0 0 #2b1d14}
+.cartoon-btn:disabled{cursor:progress;transform:translateY(6px);box-shadow:none;opacity:.85}
+.cartoon-btn:focus-visible{outline:3px solid #b23a2b;outline-offset:3px}
+.cartoon-btn.pequeno{font:700 .85rem/1 var(--lab);letter-spacing:.06em;padding:10px 14px;min-height:44px;border-width:3px;box-shadow:0 4px 0 #2b1d14;border-radius:12px}
+.cartoon-btn.pequeno:active{transform:translateY(4px);box-shadow:none}
+.cartoon-btn.verde{background:#bfe6c8}
+.cartoon-btn.rosa{background:#f4b3c8}
+.acoes-banca{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+
+/* placa de madeira pendurada */
+.placa{position:relative;display:inline-block;padding:12px 20px 14px;border:4px solid #2b1d14;border-radius:10px;background:repeating-linear-gradient(180deg,#9a4430 0 20px,#86382a 20px 23px);box-shadow:0 6px 0 rgba(43,29,20,.35);transform-origin:50% -60px;animation:placa 5s ease-in-out infinite alternate}
+.placa::before,.placa::after{content:"";position:absolute;bottom:calc(100% + 4px);width:5px;height:600px;background:#2b1d14;border-radius:3px}
+.placa::before{left:16%}.placa::after{right:16%}
+.placa h1{margin:0;font:400 clamp(2rem,4.4vw,3.5rem)/.95 var(--slab);text-transform:uppercase;color:#f2b51d;-webkit-text-stroke:2.5px #2b1d14;paint-order:stroke fill;text-shadow:0 4px 0 #2b1d14}
+.placa h1 small{display:block;font-size:.5em;color:#fdf3c4;letter-spacing:.04em;margin-bottom:.12em}
+@keyframes placa{from{rotate:-1.2deg}to{rotate:.8deg}}
+
+/* fala do Seu Damião: duas falas e ele vai para o carrinho */
+.dialogo{position:relative;display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:start;background:#fdf3c4;border:4px solid #2b1d14;border-radius:16px;padding:12px 16px 14px 12px;box-shadow:0 6px 0 #2b1d14;margin-top:22px;cursor:pointer}
+.dialogo[hidden]{display:none}
+/* antes do carrinho chegar a caixa já ocupa o lugar, invisível: nada pula */
+.dialogo.esperando{visibility:hidden}
+.retrato{width:76px;height:76px;border:3px solid #2b1d14;border-radius:12px;overflow:hidden;background:#a9dbe3}
+.retrato svg{display:block;width:100%;height:100%}
+.quem{font:700 .74rem/1 var(--lab);letter-spacing:.1em;text-transform:uppercase;color:#8e3b2b;margin:4px 0 6px}
+.fala{display:grid;margin:0;font:600 1.04rem/1.5 var(--serif);color:#2b1d14}
+.fala>span{grid-area:1/1}
+.fala .molde{visibility:hidden}
+.dica-fala{grid-column:2;margin:0;font:700 .7rem var(--lab);letter-spacing:.06em;text-transform:uppercase;color:#6b5a44}
+.boca{transform-box:fill-box;transform-origin:50% 50%}
+.falando .boca{animation:boca 200ms steps(2) infinite}
+@keyframes boca{50%{transform:scaleY(2.4)}}
+.banca .pular{position:absolute;right:16px;bottom:16px;z-index:4}
+
+/* a cena: vento, bandeirinhas, nuvens, sol */
+.bandeira{transform-box:fill-box;transform-origin:50% 0;animation:tremula 1.7s ease-in-out infinite alternate}
+@keyframes tremula{from{rotate:-6deg}to{rotate:6deg}}
+.nuvem{animation:deriva 26s ease-in-out infinite alternate}
+@keyframes deriva{to{translate:110px 0}}
+.raios{transform-box:fill-box;transform-origin:50% 50%;animation:gira-sol 50s linear infinite}
+@keyframes gira-sol{to{rotate:360deg}}
+.balanca{transform-box:fill-box;transform-origin:50% 0;animation:balanca var(--t,3s) ease-in-out var(--dl,0s) infinite alternate}
+.chegando .balanca{animation-play-state:paused}
+@keyframes balanca{from{rotate:-2.4deg}to{rotate:2.4deg}}
+.roda{transform-box:fill-box;transform-origin:50% 50%}
+.f-alvo{cursor:pointer}
+.f-alvo:focus-visible{outline:none}
+.f-alvo:focus-visible .f-papel{stroke:#b23a2b;stroke-width:4}
+.f-cai{transform-box:fill-box;transform-origin:50% 0}
+.f-respingo{transform-box:fill-box;transform-origin:50% 50%}
+.f-brilho{fill:none;stroke:#fffdf7;stroke-width:4;stroke-dasharray:6 6;animation:gira 1.4s linear infinite}
+@keyframes gira{to{stroke-dashoffset:-24}}
+.seta-f{transform-box:fill-box;animation:quica .6s ease-in-out infinite alternate}
+@keyframes quica{to{translate:0 -6px}}
+.mao{transform-box:fill-box;transform-origin:50% 100%}
+.vento{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.vento .risco{position:absolute;left:0;top:0;width:240px;height:34px;overflow:visible;filter:none}
+.vento .voa{position:absolute;left:0;top:0;width:20px;height:13px;border:2.5px solid #2b1d14}
+.voa.folha{background:#8ab17d;border-radius:0 100% 0 100%}
+.voa.papel{background:#f4b3c8;border-radius:2px;width:16px;height:20px}
+.voa.papel.am{background:#f3ec78}
+
+/* ===== o folheto aberto: xilogravura em papel colorido ===== */
+.capa-xilo{position:absolute;inset:0;background:var(--cor,#f3ec78);display:flex;flex-direction:column;align-items:center;padding:9% 8% 7%;text-align:center;color:#141210;--cv:var(--cor,#f3ec78)}
+.capa-xilo::after{content:"";position:absolute;inset:5px;border:1.5px solid #141210;pointer-events:none}
+.capa-xilo .c-topo{font:700 calc(var(--W)*.032) var(--lab);letter-spacing:.12em;text-transform:uppercase}
+.capa-xilo h3{font:400 calc(var(--W)*.085)/1 var(--slab);text-transform:uppercase;margin:4% 0 5%}
+.capa-xilo .gravura{flex:1 1 0;min-height:0;width:100%;border:3px solid #141210;display:grid;place-items:center}
+.capa-xilo .gravura svg{width:92%;height:92%;max-height:100%;filter:url(#aspera);color:#141210}
+.capa-xilo .c-pe{font:700 calc(var(--W)*.03) var(--lab);letter-spacing:.08em;text-transform:uppercase;margin-top:5%}
+.capa-cartoon{position:absolute;inset:0;background:var(--cor);border:4px solid #2b1d14;border-radius:6px;display:flex;flex-direction:column;align-items:center;padding:12% 8% 8%;gap:6%;--cv:var(--cor)}
+.capa-cartoon i{display:block;width:70%;height:7%;background:#2b1d14;border-radius:4px}
+.capa-cartoon span{flex:1;width:100%;border:3px solid #2b1d14;border-radius:4px;display:grid;place-items:center}
+.capa-cartoon span svg{width:70%;height:70%;color:#2b1d14}
+
+.leitor{position:fixed;inset:0;z-index:100;display:grid;grid-template-rows:1fr auto;place-items:center;padding:24px 12px 20px;background:rgba(20,18,16,.9)}
+.leitor::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.palco{--W:min(40vw,350px,calc((100vh - 170px)/1.45));--H:calc(var(--W)*1.45);perspective:2000px;position:relative}
+.leitor.estreito .palco{--W:min(84vw,360px,calc((100vh - 170px)/1.45));overflow:visible}
+.livro{position:relative;width:calc(var(--W)*2);height:var(--H);transition:transform 600ms cubic-bezier(.65,0,.35,1)}
+.livro.fechado,.leitor.estreito .livro{transform:translateX(calc(var(--W)*-.5))}
+.folha{position:absolute;left:50%;top:0;width:var(--W);height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform 640ms cubic-bezier(.65,0,.35,1)}
+.folha.virada{transform:rotateY(-180deg)}
+.leitor.estreito .folha.virada.fora{visibility:hidden}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--pf);box-shadow:inset 10px 0 18px -12px rgba(0,0,0,.35)}
+.face.verso{transform:rotateY(180deg);box-shadow:inset -10px 0 18px -12px rgba(0,0,0,.35)}
+.livro::after{content:"";position:absolute;left:50%;top:6px;bottom:-10px;width:calc(var(--W)*.98);background:rgba(0,0,0,.45);filter:blur(8px);z-index:-1}
+.pagina{position:absolute;inset:0;padding:10% 11% 12%;display:flex;flex-direction:column;color:#141210;font:calc(var(--W)*.05)/1.55 var(--serif);--cv:var(--pf)}
+.pagina .orn{display:flex;justify-content:center;gap:8px;margin-bottom:8%}
+.pagina .orn svg{width:calc(var(--W)*.045);height:calc(var(--W)*.045);filter:url(#aspera);color:#141210}
+.pagina .estrofe{margin:auto 0;white-space:pre-line}
+.pagina .num{position:absolute;bottom:5%;left:0;right:0;text-align:center;font:700 calc(var(--W)*.03) var(--lab);letter-spacing:.1em}
+/* o causo de dentro sai impresso noutro papel, encartado na página */
+.pagina .dentro{margin:auto 0;border:3px double #141210;padding:5% 8% 8%;background:var(--pd);box-shadow:3px 3px 0 #141210;rotate:-.6deg}
+.pagina .dentro .dentro{background:var(--pd2);margin-top:5%;rotate:.8deg}
+.pagina .dentro .estrofe{margin:0;rotate:.6deg}
+.pagina .dentro .dentro .estrofe{rotate:-.2deg}
+.pagina .rotulo{display:block;text-align:center;font:700 calc(var(--W)*.028) var(--lab);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4%}
+.pagina.rosto{align-items:center;text-align:center;justify-content:center;gap:5%}
+.pagina.rosto .lab{font-size:calc(var(--W)*.032)}
+.pagina.rosto h4{font:400 calc(var(--W)*.07)/1.05 var(--slab);text-transform:uppercase;margin:0}
+.pagina.rosto svg{width:38%;height:auto;aspect-ratio:1;filter:url(#aspera);color:#141210}
+.pagina.rosto p{margin:0;font-size:calc(var(--W)*.042)}
+.pagina.fim h4{font-size:calc(var(--W)*.16)}
+.pagina.contra{background:var(--cor,#f3ec78);--cv:var(--cor,#f3ec78);align-items:center;justify-content:center}
+.pagina.contra svg{width:40%;filter:url(#aspera);color:#141210}
+.controles-leitor{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;margin-top:18px;position:relative;z-index:2;--ink:#f2ecdf;--sh:rgba(0,0,0,.6);--banca:#141210;color:#f2ecdf}
+.controles-leitor .lab{min-width:11em;text-align:center}
+/* varal do folheto nº 1: os cordéis gerados ficam pendurados */
+.varal-pagina{--fw:clamp(88px,12vw,118px);position:relative;height:calc(var(--fw) * 16 / 11 + 66px);margin:10px 8px 22px;color:var(--ink)}
+.vp-corda{position:absolute;left:0;top:0;width:100%;height:60px;overflow:visible;filter:none}
+.vp-poste{position:absolute;top:-4px;width:12px;height:20px;background:#7a4e2d;border:3px solid var(--ink);border-radius:3px}
+.vp-poste.e{left:-8px}.vp-poste.d{right:-8px}
+.vp-lista{list-style:none;margin:0;padding:0}
+.vp-item{position:absolute;left:50%;top:40px;width:var(--fw);aspect-ratio:11/16}
+.vp-item.posto{transition:left 480ms cubic-bezier(.23,1,.32,1),top 480ms cubic-bezier(.23,1,.32,1)}
+.vp-folheto{position:absolute;inset:0;padding:0;border:0;background:none;box-shadow:none;min-height:0;cursor:pointer;text-transform:none;letter-spacing:0;transform-origin:50% -18px;animation:balanca 3.2s ease-in-out infinite alternate;transition:translate 160ms cubic-bezier(.23,1,.32,1)}
+.vp-item:nth-child(2n) .vp-folheto{animation-duration:2.7s;animation-delay:-1.2s}
+.vp-folheto:active{transform:none;box-shadow:none;translate:0 4px}
+@media (hover:hover) and (pointer:fine){.vp-folheto:hover{translate:0 5px}}
+.vp-folheto:focus-visible{outline:none}
+.vp-folheto:focus-visible .vp-papel{outline:3px solid var(--red);outline-offset:4px}
+.vp-pregador{position:absolute;top:-20px;left:50%;width:14px;height:30px;margin-left:-7px;background:#c99a5b;border:3px solid #2b1d14;border-radius:4px;z-index:2}
+.vp-papel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:5%;padding:13% 8% 9%;background:var(--cor);border:3px solid #2b1d14;border-radius:4px;box-shadow:4px 5px 0 rgba(20,18,16,.35);color:#2b1d14;--cv:var(--cor);text-align:center}
+.vp-papel b{font:400 .85rem/1 var(--slab)}
+.vp-desenho{flex:1;width:100%;border:2px solid #2b1d14;display:grid;place-items:center}
+.vp-desenho svg{width:80%;height:80%;color:#2b1d14;filter:url(#aspera)}
+.vp-papel small{font:700 .62rem var(--lab);letter-spacing:.1em;text-transform:uppercase}
+.em-branco .vp-papel b,.em-branco .vp-papel small,.em-branco .vp-desenho svg{visibility:hidden}
+.em-branco .vp-desenho{border-color:transparent}
+.vp-matriz{position:absolute;inset:-6px;z-index:3;border:3px solid #2b1d14;border-radius:4px;background:repeating-linear-gradient(180deg,#7a4e2d 0 12px,#5b3a29 12px 15px)}
+.vp-matriz::before{content:"";position:absolute;left:50%;top:-26px;width:30%;height:24px;transform:translateX(-50%);background:#5b3a29;border:3px solid #2b1d14;border-radius:6px 6px 0 0}
+.voadora{position:fixed;z-index:110;transform-origin:0 0;pointer-events:none}
+.voadora .capa-xilo,.voadora .capa-cartoon{position:absolute;inset:0}
+
+@media(max-width:760px){
+  .banca-texto{left:12px;right:12px;width:auto;top:22px}
+  .placa{animation:none}
+  .placa h1{font-size:1.85rem}
+  .dialogo{grid-template-columns:54px 1fr;gap:8px 10px;padding:10px 12px 12px 10px;margin-top:16px}
+  .retrato{width:54px;height:54px;border-radius:10px}
+  .fala{font-size:.95rem;line-height:1.45}
+  .cartoon-btn{font-size:.92rem;padding:12px 16px;min-height:48px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bandeira,.nuvem,.raios,.balanca,.placa,.seta-f,.f-brilho,.vp-folheto{animation:none}
+}

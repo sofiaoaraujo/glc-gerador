@@ -64,6 +64,12 @@ def pagina() -> FileResponse:
     return FileResponse(STATIC / "index.html")
 
 
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon() -> FileResponse:
+    # Navegadores pedem /favicon.ico mesmo com o <link rel="icon">; devolve o SVG.
+    return FileResponse(STATIC / "favicon.svg", media_type="image/svg+xml")
+
+
 # Gramáticas de exemplo (a página carrega exemplos/cordel.glc ao abrir).
 app.mount("/exemplos", StaticFiles(directory=EXEMPLOS), name="exemplos")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")

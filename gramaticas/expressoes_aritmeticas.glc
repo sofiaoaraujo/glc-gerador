@@ -1,0 +1,12 @@
+# A operação externa pode aparecer com ou sem parênteses.
+Expression -> <Operand> | <Operation>
+
+# Cada operação tem dois operandos e um operador entre eles.
+Operation -> <Operand> <Operator> <Operand>
+
+# Um dígito encerra o ramo. O peso 3 favorece expressões curtas.
+# Uma operação usada como operando sempre fica entre parênteses.
+Operand -> {3} <Digit> | (<Operation>)
+
+Operator -> + | - | *
+Digit -> 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9

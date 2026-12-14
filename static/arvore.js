@@ -123,11 +123,32 @@ window.Arvore = (() => {
       if (pendente) pendentes++;
     }
 
-    el.status.textContent = detalhe
-      ? `Passo ${detalhe.n}: ${visiveis} de ${nos.length} nós já existem; ${pendentes} ainda estão na pilha.`
-      : `${nos.length} nós.`;
+    el.status.textContent = textoStatus(detalhe, tudo, visiveis, pendentes);
 
     if (alvo !== null) centralizar(porId.get(alvo));
+  }
+
+  // Cabeçalho da árvore. Com a árvore inteira à vista, não faz sentido dizer
+  // quantos nós "já existem": diz o total e qual passo está destacado.
+  function textoStatus(detalhe, tudo, visiveis, pendentes) {
+    const total = `${nos.length} ${nos.length === 1 ? "nó" : "nós"}`;
+    if (!detalhe) return `${total}.`;
+    if (tudo) return `Árvore inteira, com ${total}. Em destaque, o símbolo do passo ${detalhe.n}.`;
+    const existem = visiveis === 1 ? "já existe" : "já existem";
+    const pilha = pendentes === 0
+      ? "nenhum está na pilha"
+      : `${pendentes} ainda ${pendentes === 1 ? "está" : "estão"} na pilha`;
+    return `Passo ${detalhe.n}: ${visiveis} de ${total} ${existem}; ${pilha}.`;
+  }
+
+  // Leva a raiz para o meio da caixa, no topo (ao mostrar a árvore inteira).
+  function mostrarRaiz() {
+    const raiz = nos[0];
+    if (!raiz || sec.hidden) return;
+    const caixa = el.caixa.getBoundingClientRect();
+    const b = raiz.chip.getBoundingClientRect();
+    const left = el.caixa.scrollLeft + (b.left + b.width / 2) - (caixa.left + caixa.width / 2);
+    el.caixa.scrollTo({ left: Math.max(0, left), top: 0 });
   }
 
   // Rola só a caixa da árvore (nunca a página) para o nó ficar à vista.
@@ -153,6 +174,7 @@ window.Arvore = (() => {
   el.inteira.addEventListener("click", () => {
     el.inteira.setAttribute("aria-pressed", String(!ligado(el.inteira)));
     atualizar(ultimoPasso);
+    if (ligado(el.inteira)) mostrarRaiz();
   });
 
   // Em pé (o desenho de livro) é o padrão: a árvore tem a aba inteira.

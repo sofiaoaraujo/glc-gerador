@@ -132,6 +132,10 @@ const acoesErro = {
     window.Abas?.ir("passos");
     window.Derivacao?.verUltimo();
   },
+  // Teto de cada limite: o max do campo, que acompanha o do servidor (app.py).
+  teto(nome) {
+    return Number((nome === "max_passos" ? maxPassos : maxProf).max) || Infinity;
+  },
   mudarLimite(nome, valor) {
     const campo = nome === "max_passos" ? maxPassos : maxProf;
     campo.value = Math.min(valor, Number(campo.max));
@@ -333,6 +337,7 @@ form.addEventListener("submit", async (ev) => {
     window.Banca?.resposta(res);
   } catch (e) {
     limparResultado();
+    marcarEditor({ ok: true }); // tira o aviso de erro de uma geração anterior
     window.Derivacao?.esconder();
     window.Arvore?.esconder();
     saida.cabeca.append(selo("Revisar", false));

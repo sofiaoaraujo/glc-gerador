@@ -3,6 +3,8 @@
 // a página nunca recalcula nada a partir da gramática.
 
 const EXEMPLO = "/gramaticas/cordel.glc";
+// Segunda gramática (do Gustavo), para mostrar que o motor não é só de cordel.
+const EXEMPLO_EXPRESSOES = "/gramaticas/expressoes_aritmeticas.glc";
 // Só para desenvolvimento: /?mock=erro-profundidade faz o mock do servidor
 // devolver exemplos/saida-falsa-erro-profundidade.json (ver app.py).
 const MOCK = new URLSearchParams(location.search).get("mock");
@@ -32,18 +34,20 @@ const saida = {
 
 // ---------- gramática ----------
 
-async function carregarExemplo() {
+async function carregarExemplo(url = EXEMPLO) {
+  const nome = url.split("/").pop();
   try {
-    const r = await fetch(EXEMPLO);
+    const r = await fetch(url);
     if (!r.ok) throw new Error(r.status + " " + r.statusText);
     glc.value = await r.text();
-    nomeArquivo.textContent = "cordel.glc (exemplo)";
+    nomeArquivo.textContent = nome + " (exemplo)";
   } catch (e) {
     nomeArquivo.textContent = "Não deu para carregar o exemplo (" + e.message + ").";
   }
 }
 
-$("exemplo").addEventListener("click", carregarExemplo);
+$("exemplo").addEventListener("click", () => carregarExemplo(EXEMPLO));
+$("exemplo-expr").addEventListener("click", () => carregarExemplo(EXEMPLO_EXPRESSOES));
 $("carregar").addEventListener("click", () => arquivo.click());
 arquivo.addEventListener("change", async () => {
   const f = arquivo.files[0];
@@ -188,7 +192,42 @@ function limparResultado() {
   saida.numeros.hidden = true;
   saida.numeros.replaceChildren();
   saida.notaMock.hidden = true;
-  saida.cabeca.parentElement.querySelectorAll(".falha").forEach((f) => f.remove());
+  saida.cabeca.parentElement.querySelectorAll(".falha, .avisos").forEach((f) => f.remove());
+}
+
+// Avisos do motor (res.avisos): a gramática carregou, mas tem algo estranho,
+// como um não-terminal que nunca é usado. Cada aviso pode apontar uma linha.
+function mostrarAvisos(res) {
+  const avisos = Array.isArray(res.avisos) ? res.avisos : [];
+  if (!avisos.length) return null;
+  const box = document.createElement("section");
+  box.className = "avisos";
+  box.setAttribute("aria-label", "Avisos da gramática");
+  const h = document.createElement("h3");
+  h.textContent = avisos.length === 1 ? "1 aviso da gramática" : avisos.length + " avisos da gramática";
+  const p = document.createElement("p");
+  p.className = "nota";
+  p.textContent = "A gramática funcionou mesmo assim, mas vale dar uma olhada.";
+  const ul = document.createElement("ul");
+  for (const a of avisos) {
+    const li = document.createElement("li");
+    if (a.codigo) {
+      const c = document.createElement("code");
+      c.textContent = a.codigo;
+      li.append(c, " ");
+    }
+    li.append(a.mensagem ?? "");
+    if (a.linha) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = "Ver linha " + a.linha;
+      b.addEventListener("click", () => irParaLinha(a.linha, a.coluna));
+      li.append(" ", b);
+    }
+    ul.append(li);
+  }
+  box.append(h, p, ul);
+  return box;
 }
 
 function mostrarFalha(titulo, mensagem) {
@@ -229,6 +268,9 @@ function mostrarResposta(res, mockArquivo) {
     if (res.parcial) saida.cabeca.append(rotulo("Saída parcial"));
     saida.cabeca.after(window.Erros.desenhar(res, acoesErro));
   }
+
+  const avisos = mostrarAvisos(res);
+  if (avisos) saida.numeros.before(avisos);
 
   const est = res.estatisticas;
   if (est) {

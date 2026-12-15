@@ -37,8 +37,10 @@ window.Erros = (() => {
       const d = criar("div");
       d.append(criar("dt", null, nome));
       // Números no tipo grande; nomes (como <Apresenta>) na fonte de código.
-      const dd = criar("dd", typeof valor === "number" ? null : "texto");
-      dd.append(valor instanceof Node ? valor : String(valor));
+      // { numero: "20 MB" }: texto que deve aparecer no tipo grande dos números.
+      const ehNumero = typeof valor === "number" || (valor && typeof valor === "object" && "numero" in valor);
+      const dd = criar("dd", ehNumero ? null : "texto");
+      dd.append(valor instanceof Node ? valor : String(valor?.numero ?? valor));
       d.append(dd);
       dl.append(d);
     }
@@ -218,7 +220,42 @@ window.Erros = (() => {
         ],
       };
     },
+
+    // A resposta ia passar do teto de tamanho (motor.gerador.MAX_TAMANHO):
+    // o motor parou no último passo que coube. Os detalhes vêm em bytes.
+    TAMANHO_EXCEDIDO(res, d, acoes) {
+      return {
+        titulo: "O folheto ficou grande demais",
+        corpo: [
+          dados([
+            ["Limite da resposta", tamanhoLegivel(d.limite)],
+            ["Já ocupado", tamanhoLegivel(d.tamanho)],
+            ["O passo seguinte pedia", tamanhoLegivel(d.tamanho_passo)],
+            ["Parou antes do passo", d.passo],
+          ]),
+          dicas([
+            "Cada passo guarda a saída e a pilha inteiras, por isso a resposta cresce depressa.",
+            "Encurte os terminais muito longos ou divida as alternativas com muitos símbolos.",
+            "Ou diminua os passos máximos: a derivação para antes e a tela mostra até onde chegou.",
+          ]),
+        ],
+        botoes: [
+          temPassos(res) ? botao("Ver onde parou", acoes.verOndeParou) : null,
+          botao("Sortear outra semente", acoes.novaSemente),
+        ],
+      };
+    },
   };
+
+  // Bytes em KB/MB, no formato brasileiro (20 MB, 1,5 MB, 830 KB).
+  function tamanhoLegivel(bytes) {
+    const n = Number(bytes);
+    if (!Number.isFinite(n)) return undefined;
+    const fmt = (v) => new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 }).format(v);
+    if (n >= 1e6) return { numero: fmt(n / 1e6) + " MB" };
+    if (n >= 1e3) return { numero: fmt(n / 1e3) + " KB" };
+    return { numero: fmt(n) + " bytes" };
+  }
 
   function generica(res, d, acoes) {
     return {

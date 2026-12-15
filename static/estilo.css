@@ -207,6 +207,7 @@ h3.sub small{font-weight:400;text-transform:none;letter-spacing:0;color:var(--so
 .pilha .sim.fundo{justify-content:center;font:1.15rem var(--slab);letter-spacing:.1em}
 .pilha .topo{order:-1;align-self:flex-start;font:700 .72rem var(--lab);letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin:0 0 6px}
 .pilha .topo::after{content:" ↓"}
+.pilha li.pilha-resumo{display:block;text-align:center;font:italic .9rem var(--serif);color:var(--soft);padding:10px 4px;margin:4px 0;border-block:2px dashed var(--ink)}
 /* novo (acabou de entrar): em vez do tracejado, uma tarja preta na lateral */
 .pilha .sim.novo{outline:none}
 .pilha .sim.novo::after{content:"";position:absolute;left:-11px;top:2px;bottom:2px;width:5px;background:var(--ink)}

@@ -2,7 +2,7 @@
   "versao": "1.0",
   "ok": false,
   "parcial": false,
-  "semente": 13,
+  "semente": 6,
   "simbolo_inicial": null,
   "parametros": {
     "max_profundidade": 50,

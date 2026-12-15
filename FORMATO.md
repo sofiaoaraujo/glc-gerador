@@ -144,10 +144,10 @@ Esta lista é o contrato entre o formato, o parser (Pierre) e os testes
 ### Recursão e terminação
 
 Uma gramática recursiva pode ser produtiva e mesmo assim gerar textos muito
-longos. Na `cordel.glc`, `<Causo>` só reaparece em uma das 3 alternativas
-de `<Encontro>` (o velho cantador que conta um causo, entre « »). Por isso,
-cada causo gera em média 1/3 de causo dentro dele, e a recursão termina com
-probabilidade 1. Mesmo assim, o motor para com `PROFUNDIDADE_EXCEDIDA` ou
+longos. Na `cordel.glc`, `<Causo>` só reaparece se `<Encontro>` sortear o
+velho cantador (1 em 3) e ele contar um causo inteiro em vez de um causo de
+bicho (1 em 3), entre « ». Por isso, cada causo gera em média 1/9 de causo
+dentro dele, e a recursão termina com probabilidade 1. Mesmo assim, o motor para com `PROFUNDIDADE_EXCEDIDA` ou
 `PASSOS_EXCEDIDOS` se passar de `max_profundidade` ou `max_passos`.
 
 ## O que mudou

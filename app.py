@@ -73,7 +73,8 @@ def favicon() -> FileResponse:
     return FileResponse(STATIC / "favicon.svg", media_type="image/svg+xml")
 
 
-# A página carrega gramaticas/cordel.glc ao abrir; exemplos/ tem as saídas falsas.
+# A página carrega gramaticas/cordel.glc ao abrir (e a de expressões aritméticas
+# pelo botão do Caderno); exemplos/ tem as saídas falsas.
 app.mount("/gramaticas", StaticFiles(directory=GRAMATICAS), name="gramaticas")
 app.mount("/exemplos", StaticFiles(directory=EXEMPLOS), name="exemplos")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")

@@ -24,8 +24,9 @@ uvicorn app:app --reload
 ```
 
 Depois, abra http://127.0.0.1:8000. A página já abre com a gramática de
-cordel no caderno; o botão "Quero um cordel" gera um. Dá para colar ou
-carregar outra gramática no caderno.
+cordel no caderno; o botão "Quero um cordel" gera um. No caderno dá para
+colar ou carregar outra gramática, ou usar o exemplo de expressões
+aritméticas.
 
 Para ver uma tela de erro sem precisar de uma gramática com erro, abra a
 página com `?mock=<nome>`, por exemplo `/?mock=erro-profundidade`. Os nomes
@@ -74,6 +75,28 @@ Não há recursão no código: a derivação inteira vive na pilha. Os passos
 recursiva pode demorar para terminar, então o motor para com erro se a árvore
 passar de `max_profundidade` ou a geração passar de `max_passos`.
 
+## Bônus: enumeração sistemática (BFS)
+
+Além de sortear, o motor enumera as cadeias da gramática em ordem, sem pesos:
+uma busca em largura que expande sempre o não-terminal mais à esquerda e
+tenta todas as alternativas.
+
+```
+python enumerar.py gramaticas/expressoes_aritmeticas.glc -n 12
+```
+
+```python
+from motor import enumerar
+
+enumerar("S -> a<S>b | ε", max_resultados=4)["cadeias"]
+# ['', 'ab', 'aabb', 'aaabbb']
+```
+
+O resultado diz se a busca acabou ou qual limite a interrompeu
+(`max_resultados`, `max_expansoes`, `max_fila` ou `max_simbolos`). Como o
+número de derivações pode crescer exponencialmente, os limites são
+obrigatórios. Os detalhes estão no [ENUMERACAO.md](ENUMERACAO.md).
+
 ## Arquivos
 
 | Caminho | O que é |
@@ -83,6 +106,9 @@ passar de `max_profundidade` ou a geração passar de `max_passos`.
 | `gramaticas/expressoes_aritmeticas.glc` | a segunda gramática: expressões com `+ - *` e parênteses aninhados |
 | `motor/parser.py` | lê e valida o `.glc` |
 | `motor/gerador.py` | o gerador com pilha explícita |
+| `motor/enumerador.py` | a enumeração por busca em largura (bônus) |
+| `enumerar.py` | roda a enumeração pelo terminal |
+| `ENUMERACAO.md` | como a enumeração funciona, seus limites e custo |
 | `app.py` | o servidor (FastAPI): serve a página e expõe `POST /api/gerar` |
 | `static/` | a página: folheto, caderno, passo a passo e árvore |
 | `exemplos/` | saídas de exemplo do motor, uma para cada tela |
@@ -106,6 +132,10 @@ Fim      -> E aqui termina o causo. | ε
 
 `<Nome>` é um não-terminal, `/` quebra o verso, `//` separa estrofes,
 `{3}` dá peso 3 a uma alternativa e `ε` é a produção vazia.
+
+O FORMATO.md descreve a versão 1.1, que acrescenta `@inicio <Nome>` e `eps`.
+O parser ainda não aceita esses dois: por enquanto, o símbolo inicial é o da
+primeira regra e a produção vazia se escreve `ε`.
 
 ## Equipe
 

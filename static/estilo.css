@@ -119,6 +119,12 @@ pre.verso{font:17px/1.6 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere
 .falha{border:2px solid var(--red);padding:14px 16px}
 .falha h3{font:700 .85rem var(--lab);text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin:0 0 6px}
 .falha p{margin:0}
+.avisos{border:2px dashed var(--ink);padding:14px 16px;margin:18px 0 0}
+.avisos h3{font:700 .85rem var(--lab);text-transform:uppercase;letter-spacing:.08em;margin:0}
+.avisos .nota{margin:2px 0 10px}
+.avisos ul{margin:0;padding-left:1.2em;display:grid;gap:10px}
+.avisos li code{font-size:.78rem}
+.avisos li button{min-height:36px;padding:4px 10px;font-size:.72rem;margin-left:4px;vertical-align:middle}
 
 /* selo */
 .selo{display:inline-block;font:700 .8rem var(--lab);text-transform:uppercase;letter-spacing:.1em;color:var(--red);border:3px double var(--red);padding:4px 10px;transform:rotate(-9deg);filter:url(#tinta);animation:bate .35s ease-out both}

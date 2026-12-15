@@ -233,14 +233,35 @@ def test_tamanho_excedido_para_com_derivacao_parcial():
 
 def test_tamanho_vale_para_o_passo_fim():
     # Revisão do Gustavo (P1): o passo "fim" entrava sem conferir o teto.
-    r = gerar("S -> x", semente=0)
-    cheio = _bytes_resposta(r)
-    for limite in (cheio - 1, 600):
-        r = gerar("S -> x", semente=0, max_tamanho=limite)
-        assert not r["ok"] and r["erro"]["codigo"] == "TAMANHO_EXCEDIDO"
-        assert r["passos"] == [] or r["passos"][-1]["acao"] != "fim"
+    g = "S -> " + "x" * 20_000
+    cheio = _bytes_resposta(gerar(g, semente=0))
+    r = gerar(g, semente=0, max_tamanho=cheio - 1)
+    assert not r["ok"] and r["erro"]["codigo"] == "TAMANHO_EXCEDIDO"
+    assert r["passos"][-1]["acao"] != "fim"
+    assert _bytes_resposta(r) <= cheio - 1
+    _arvore_coerente(r)
+    assert gerar(g, semente=0, max_tamanho=cheio + 3000)["ok"]
+
+
+def test_resposta_minima_maior_que_o_teto():
+    # Revisão (R2): se nem as regras cabem, para no passo 0 com esse mínimo.
+    r = gerar("S -> " + "<A>" * 5000 + "\nA -> x", semente=0, max_tamanho=10_000)
+    assert r["erro"]["codigo"] == "TAMANHO_EXCEDIDO" and r["passos"] == []
+    with pytest.raises(ValueError):
+        gerar("S -> x", semente=0, max_tamanho=600)
+
+
+def test_erro_de_profundidade_com_nome_longo_cabe_no_teto():
+    # Revisão (R1): a mensagem repete o nome do não-terminal; com um nome de
+    # milhares de caracteres, ela passava da reserva fixa.
+    nome = "Z" * 5000
+    g = ("S -> " + "<E>" * 300 + "<A>\nE -> eps\nA -> <" + nome + ">\n" + nome + " -> x")
+    cheio = _bytes_resposta(gerar(g, semente=0, max_profundidade=1))
+    for limite in range(cheio - 30_000, cheio + 30_000, 997):
+        r = gerar(g, semente=0, max_profundidade=1, max_tamanho=limite)
+        assert r["erro"]["codigo"] in ("PROFUNDIDADE_EXCEDIDA", "TAMANHO_EXCEDIDO")
+        assert _bytes_resposta(r) <= limite, limite
         _arvore_coerente(r)
-    assert gerar("S -> x", semente=0, max_tamanho=cheio + 2048)["ok"]
 
 
 @pytest.mark.parametrize("caractere", ["a", "é", "😀"])

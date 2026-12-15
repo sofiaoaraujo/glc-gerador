@@ -61,9 +61,9 @@ class PedidoGerar(BaseModel):
     # pilha, a saída e a forma sentencial inteiras, então o JSON cresce com o
     # QUADRADO do número de passos e com o tamanho dos terminais. Os passos
     # limitam o número; o motor ainda para com TAMANHO_EXCEDIDO antes de a
-    # resposta inteira passar de 50 MB em UTF-8 (motor.gerador.MAX_TAMANHO),
+    # resposta inteira passar de 20 MB em UTF-8 (motor.gerador.MAX_TAMANHO),
     # o que cobre terminais longos e alternativas largas. Pico de RAM medido
-    # no pior caso: ~140 MiB; ~390 MiB com texto ASCII misturado a emoji, que
+    # no pior caso: ~100 MiB; ~150 MiB com texto ASCII misturado a emoji, que
     # o Python guarda com 4 bytes por caractere. O cordel.glc usa no máximo
     # 236 passos e 2 MB em 2000 sementes.
     max_profundidade: int = Field(50, ge=1, le=500)

@@ -1,26 +1,28 @@
 """Servidor FastAPI do gerador de cordel.
 
-Serve a página em static/ e expõe POST /api/gerar.
+Serve a página em static/ e expõe POST /api/gerar, que chama o motor
+(`motor.gerar`) e devolve o objeto do contrato.
 
-Por enquanto /api/gerar devolve uma saída falsa de exemplos/: por padrão
-saida-falsa-ok.json; com ?mock=erro-profundidade (ou erro-passos,
-erro-sem-producao, erro-sintaxe, erro-improdutivo, erro-vazia) devolve o arquivo saida-falsa-<mock>.json, para testar a tela.
-Quando o motor existir, troque o corpo de `gerar_rota` por uma chamada a
-`gerar(gramatica, semente, max_profundidade, max_passos)`.
+Para testar as telas sem depender da gramática, ?mock=<nome> devolve uma
+saída falsa de exemplos/: ok, erro-profundidade, erro-passos,
+erro-sem-producao, erro-sintaxe, erro-improdutivo ou erro-vazia.
 """
 
 import json
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, Response
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from motor import gerar
+
 RAIZ = Path(__file__).resolve().parent
 STATIC = RAIZ / "static"
 EXEMPLOS = RAIZ / "exemplos"
+GRAMATICAS = RAIZ / "gramaticas"
 
 app = FastAPI(title="Gerador de cordel com GLC")
 
@@ -40,23 +42,31 @@ MOCKS = {
 
 class PedidoGerar(BaseModel):
     gramatica: str
-    semente: Optional[int] = None
-    max_profundidade: int = Field(50, ge=1)
-    max_passos: int = Field(10000, ge=1)
+    # Inteiro que o JavaScript representa sem perder precisão.
+    semente: Optional[int] = Field(None, ge=-(2**53 - 1), le=2**53 - 1)
+    # Tetos para o servidor não ficar sem memória. Cada passo do JSON guarda a
+    # pilha e a forma sentencial inteiras, e a forma sentencial cresce a cada
+    # terminal emitido: o JSON cresce com o QUADRADO do número de passos.
+    # Medido com uma gramática larga: 5000 passos = 100 MB, 10000 = 400 MB,
+    # 20000 = 1,6 GB. Com 2000 passos o pior caso fica perto de 16 MB, e o
+    # cordel.glc usa no máximo 236 passos em 2000 sementes.
+    max_profundidade: int = Field(50, ge=1, le=500)
+    max_passos: int = Field(1000, ge=1, le=2000)
 
 
 @app.post("/api/gerar")
 def gerar_rota(pedido: PedidoGerar, response: Response, mock: Optional[str] = None) -> dict:
-    # TODO(Pierre): trocar o mock pelo motor real, algo como:
-    #   from motor import gerar
-    #   return gerar(pedido.gramatica, pedido.semente,
-    #                pedido.max_profundidade, pedido.max_passos)
     # A resposta é sempre o objeto do contrato, com HTTP 200 mesmo quando ok=false.
-    arquivo = MOCKS.get(mock or "ok", MOCKS["ok"])
-    response.headers["X-Motor"] = "mock"
-    response.headers["X-Mock-Arquivo"] = arquivo
-    with open(EXEMPLOS / arquivo, encoding="utf-8") as f:
-        return json.load(f)
+    if mock is not None:
+        if mock not in MOCKS:
+            raise HTTPException(404, f"Mock desconhecido: {mock!r}. Use um de: {', '.join(MOCKS)}.")
+        arquivo = MOCKS[mock]
+        response.headers["X-Motor"] = "mock"
+        response.headers["X-Mock-Arquivo"] = arquivo
+        with open(EXEMPLOS / arquivo, encoding="utf-8") as f:
+            return json.load(f)
+    response.headers["X-Motor"] = "real"
+    return gerar(pedido.gramatica, pedido.semente, pedido.max_profundidade, pedido.max_passos)
 
 
 @app.get("/", include_in_schema=False)
@@ -70,8 +80,8 @@ def favicon() -> FileResponse:
     return FileResponse(STATIC / "favicon.svg", media_type="image/svg+xml")
 
 
-# Gramáticas de exemplo (a página carrega exemplos/cordel.glc ao abrir).
+# A página carrega gramaticas/cordel.glc ao abrir (e o Caderno, a de expressões);
+# exemplos/ tem as saídas falsas.
+app.mount("/gramaticas", StaticFiles(directory=GRAMATICAS), name="gramaticas")
 app.mount("/exemplos", StaticFiles(directory=EXEMPLOS), name="exemplos")
-# Gramáticas do projeto (o Caderno carrega a de expressões aritméticas daqui).
-app.mount("/gramaticas", StaticFiles(directory=RAIZ / "gramaticas"), name="gramaticas")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")

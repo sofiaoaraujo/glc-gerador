@@ -1,36 +1,54 @@
 # Gerador de cordel — gramática principal
 #
+# Junta a gramática da Sofia (a história em sete partes, com rezadeira,
+# cantador e acróstico) com a da Luciana (estrofes sorteadas verso a verso
+# dentro de uma família de rima, e o causo de bicho).
+#
 # Estrofes em sextilha: 6 versos de 7 sílabas poéticas, rimando o 2º, o 4º
 # e o 6º verso (esquema ABCBDB).
 #
-#   Cordel -> Abertura  Causo  Despedida
+#   Cordel -> Titulo Abertura  Causo  Despedida
 #   Causo  -> Apresentacao Conflito Partida Encontro Enfrentamento Final
 #
 # Causo dentro do causo: numa das alternativas de <Encontro>, um velho
-# cantador conta um causo, entre « », que é um <Causo> inteiro. Esse causo
-# pode ter outro encontro com outro causo dentro, e assim por diante. Os « »
+# cantador conta um causo, entre « ». Na maioria das vezes é um causo curto
+# de bicho (<CausoDeBicho>); às vezes é um <Causo> inteiro, que pode ter
+# outro cantador com outro causo dentro, e assim por diante. Os « »
 # aninhados mostram por que isto precisa de GLC e não de expressão regular.
 #
-# Por que termina: <Causo> só reaparece em 1 das 3 alternativas de
-# <Encontro>, e cada causo tem um só encontro. Então cada causo gera, em
-# média, 1/3 de causo dentro dele (< 1), e a recursão termina com
+# Por que termina: <Causo> só reaparece se <Encontro> sortear o cantador
+# (1 em 3) e o cantador sortear um causo inteiro (1 em 3). Então cada causo
+# gera, em média, 1/9 de causo dentro dele (< 1), e a recursão termina com
 # probabilidade 1.
 #
-# As estrofes não terminam em //: quem junta estrofes põe // entre elas.
-# O « e o » do causo aninhado ficam sozinhos numa linha: é assim que a
-# interface acha o causo de dentro.
-#
-# Rima e GLC: só se podem trocar livremente os versos que não rimam (como
-# <LugarVerso>, que é o 1º verso). Um trecho que cai em verso rimado precisa
-# vir de uma "família de rima" própria (como <Conselho>, que sempre termina
-# em -eira). A restrição é finita, então dá para expressar com GLC, mas
-# exige um não-terminal para cada família.
+# Rima e GLC: a GLC não confere rima nem métrica. Há dois jeitos de garantir
+# a rima aqui:
+#  - estrofe inteira escrita à mão (como as de <Abertura>), onde só variam
+#    os versos que não rimam (como <LugarVerso>, o 1º verso) ou um trecho
+#    que vem de uma família de rima (como <Conselho>, sempre em -eira);
+#  - estrofe montada verso a verso (como <Partida> e <CausoDeBicho>): cada
+#    verso par sai de uma lista que só tem versos da mesma rima e daquela
+#    posição (<Partida_ÃO_2>, <Verso_ADO_4>...). Uma estrofe usa uma família
+#    só, então os versos 2, 4 e 6 sempre rimam.
+# A restrição é finita, então dá para expressar com GLC, mas exige um
+# não-terminal para cada família e posição. A métrica vem dos versos, que já
+# são escritos com 7 sílabas poéticas.
 #
 # Limite de GLC: a gramática não "lembra" o nome sorteado na apresentação
 # (isso dependeria de contexto). Por isso, depois da primeira estrofe, quem
 # protagoniza o causo é chamado de "a criatura", como se diz no sertão.
+#
+# As estrofes não terminam em //: quem junta estrofes põe // entre elas.
+# O « e o » do causo aninhado ficam sozinhos numa linha: é assim que a
+# interface acha o causo de dentro.
 
-Cordel -> <Abertura> // <Causo> // <Despedida>
+Cordel -> <Titulo> <Abertura> // <Causo> // <Despedida>
+
+# Sem título, a interface usa o primeiro verso como título.
+Titulo -> {3} ε
+        | O CAUSO DA CRIATURA //
+        | A PELEJA DO SERTÃO //
+        | O CANTADOR DO JUAZEIRO //
 
 Causo -> <Apresentacao> // <Conflito> // <Partida> // <Encontro> //
          <Enfrentamento> // <Final>
@@ -54,6 +72,12 @@ Abertura -> Peço licença ao leitor /
             Aconteceu por inteiro; /
             Quem duvidar, que pergunte /
             Pro padre e pro boiadeiro.
+          | Peço licença ao leitor /
+            E ao povo lá do sertão, /
+            Pois agora vou contar /
+            Um causo de assombração /
+            Que eu ouvi de um cantador /
+            Na noite de São João.
 
 # ---------- Apresentação ----------
 # Todos os nomes têm 3 sílabas poéticas e terminam em vogal átona, para
@@ -103,20 +127,25 @@ Conflito -> Certo dia apareceu /
             Que alguém tinha que ajudar.
 
 # ---------- Partida ----------
-Partida -> Botou no bornal farinha, /
-           Rapadura e seu facão, /
-           Pôs na cabeça o chapéu, /
-           Com Deus no seu coração, /
-           E saiu de madrugada /
-           Caindo pelo sertão.
-         | Despediu-se da família, /
-           Da cachorra e do jumento, /
-           Subiu na estrada de terra /
-           De cara virada ao vento, /
-           Sem saber que lá adiante /
-           Ia ter muito tormento.
+# A primeira é montada verso a verso, na família -ÃO: 2 opções por verso,
+# 64 estrofes diferentes que sempre rimam.
+Partida -> {2} <Partida_1> / <Partida_ÃO_2> / <Partida_3> / <Partida_ÃO_4> /
+               <Partida_5> / <Partida_ÃO_6>
+         | {1} Despediu-se da família, /
+               Da cachorra e do jumento, /
+               Subiu na estrada de terra /
+               De cara virada ao vento, /
+               Sem saber que lá adiante /
+               Ia ter muito tormento.
 
-# ---------- Encontro: aqui fica a história dentro da história ----------
+Partida_1    -> Botou no bornal farinha, | Arrumou sua sacola,
+Partida_ÃO_2 -> Rapadura e seu facão, | Rapadura e requeijão,
+Partida_3    -> Pôs na cabeça o chapéu, | Calçou a sua alpercata,
+Partida_ÃO_4 -> Com Deus no seu coração, | Rezou a sua oração,
+Partida_5    -> E saiu de madrugada | E pegou a estrada velha
+Partida_ÃO_6 -> Caindo pelo sertão. | Sem olhar pro casarão.
+
+# ---------- Encontro: aqui fica o causo dentro do causo ----------
 Encontro -> Na encruzilhada encontrou /
             Uma velha rezadeira /
             Que lhe disse bem baixinho /
@@ -128,19 +157,31 @@ Encontro -> Na encruzilhada encontrou /
             E ganhou tudo o que havia; /
             O cego, muito contente, /
             Cantou-lhe até meio-dia.
-          | Debaixo de um juazeiro /
-            Cochilava um cantador, /
-            Que lhe disse: — Antes de ir, /
-            Escute, por seu favor, /
-            Um causo que eu aprendi, /
-            De verdade e de valor. //
-            « / <Causo> / » //
+          | <Cantador> //
+            « / <CausoContado> / » //
             <FimCauso>
 
 # Família de rima -eira: os dois últimos versos da estrofe da rezadeira.
 Conselho -> — Quem tem pressa come cru, / Devagar se vai à feira.
           | — Não confie em quem promete / Ouro e prata na algibeira.
           | — Cuidado com a palavra, / Que fere mais que peixeira.
+
+Cantador -> Debaixo de um juazeiro /
+            Cochilava um cantador, /
+            Que lhe disse: — Antes de ir, /
+            Escute, por seu favor, /
+            Um causo que eu aprendi, /
+            De verdade e de valor.
+          | Foi então que um cantador /
+            Puxou a sua canção, /
+            Afinou sua viola /
+            E falou com emoção: /
+            — Escute bem, minha gente, /
+            Este causo do sertão:
+
+# O cantador conta um causo curto de bicho ou, mais raramente, um causo
+# inteiro (é aqui que a recursão acontece).
+CausoContado -> {2} <CausoDeBicho> | {1} <Causo>
 
 FimCauso -> E quando o velho acabou /
             Toda aquela cantoria, /
@@ -154,6 +195,41 @@ FimCauso -> E quando o velho acabou /
             Só ficou um som perdido; /
             A criatura benzeu-se /
             E seguiu sem um ruído.
+          | Quando o cantador parou, /
+            O povo bateu a mão, /
+            E quem estava escutando /
+            Guardou no seu coração. /
+            E agora eu volto ao meu causo, /
+            Que ficou sem conclusão.
+
+# ---------- Causo de bicho: estrofe montada verso a verso ----------
+# Uma família de rima por estrofe: os versos pares saem todos dela.
+CausoDeBicho -> <Sextilha_ÃO> | <Sextilha_ADO> | <Sextilha_IA>
+
+Sextilha_ÃO  -> <Verso_1> / <Verso_ÃO_2> / <Verso_3> / <Verso_ÃO_4> / <Verso_5> / <Verso_ÃO_6>
+Sextilha_ADO -> <Verso_1> / <Verso_ADO_2> / <Verso_3> / <Verso_ADO_4> / <Verso_5> / <Verso_ADO_6>
+Sextilha_IA  -> <Verso_1> / <Verso_IA_2> / <Verso_3> / <Verso_IA_4> / <Verso_5> / <Verso_IA_6>
+
+# Versos ímpares (sem rima obrigatória)
+Verso_1 -> Certa vez, no fim do dia, | Quando a lua apareceu,
+Verso_3 -> <Bicho> saiu da toca | <Bicho> subiu na serra
+Verso_5 -> E sem medo de ninguém | E correndo feito doido
+Bicho   -> O bode | O gato | O galo | O sapo     # todos com 3 sílabas
+
+# Família -ÃO
+Verso_ÃO_2 -> Ventava forte no chão, | Trovejava no sertão,
+Verso_ÃO_4 -> Com fome de requeijão, | Atrás de um pé de feijão,
+Verso_ÃO_6 -> Foi parar no Maranhão. | Voltou sem nenhum tostão.
+
+# Família -ADO
+Verso_ADO_2 -> Debaixo de um sol danado, | E o céu escuro e fechado,
+Verso_ADO_4 -> Procurando seu roçado, | Muito sujo e assustado,
+Verso_ADO_6 -> Foi bater num descampado. | Foi dormir desconsolado.
+
+# Família -IA
+Verso_IA_2 -> No meio da ventania, | Cantando uma cantoria,
+Verso_IA_4 -> Procurando companhia, | Pedindo a Santa Maria,
+Verso_IA_6 -> Sumiu na noite sombria. | Foi dormir na estrebaria.
 
 # ---------- Enfrentamento ----------
 Enfrentamento -> Chegou no fim da jornada /
@@ -203,3 +279,12 @@ Despedida -> Contei o que me contaram, /
              Por apenas um tostão; /
              Se não gostou, paciência: /
              Dê de presente a um irmão.
+           | Aqui termino os meus versos /
+             Do jeito que foi contado: /
+             Quem gostou, que diga amém, /
+             Quem não gostou, perdoado. /
+             E a moral desta peleja: /
+             <Moral>
+
+# Família -ADO: o último verso da despedida acima.
+Moral -> Não perde quem tem cuidado. | Quem corre fica cansado.

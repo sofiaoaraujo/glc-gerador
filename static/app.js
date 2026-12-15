@@ -8,6 +8,9 @@ const EXEMPLO_EXPRESSOES = "/gramaticas/expressoes_aritmeticas.glc";
 // Só para desenvolvimento: /?mock=erro-profundidade faz o mock do servidor
 // devolver exemplos/saida-falsa-erro-profundidade.json (ver app.py).
 const MOCK = new URLSearchParams(location.search).get("mock");
+// Tamanho máximo da gramática que o servidor aceita (app.py).
+const MAX_GRAMATICA = 100_000;
+const fmtInt = new Intl.NumberFormat("pt-BR");
 
 const $ = (id) => document.getElementById(id);
 const form = $("form");
@@ -87,6 +90,13 @@ function lerPedido() {
     max_passos: marcar(maxPassos, inteiro(maxPassos, { minimo: 1, maximo: Number(maxPassos.max) }), `Os passos máximos precisam ser um inteiro de 1 a ${maxPassos.max}.`),
   };
   if (!pedido.gramatica.trim()) erros.unshift("Cole ou carregue uma gramática antes de gerar.");
+  // Mesmo teto do servidor (app.py, max_length da gramática). Conta caracteres
+  // como o Python, e não unidades UTF-16 como o .length.
+  const tamanho = [...pedido.gramatica].length;
+  if (tamanho > MAX_GRAMATICA) {
+    erros.unshift(`A gramática tem ${fmtInt.format(tamanho)} caracteres, e o servidor aceita até ${fmtInt.format(MAX_GRAMATICA)}. Tire comentários ou regras que não são usadas.`);
+    glc.setAttribute("aria-invalid", "true");
+  }
   return { pedido, erros };
 }
 
@@ -327,7 +337,11 @@ form.addEventListener("submit", async (ev) => {
     if (!r.ok) {
       // O contrato responde 200 até com ok: false; outro status é problema no servidor.
       let detalhe = r.status + " " + r.statusText;
-      try { detalhe += ": " + JSON.stringify((await r.json()).detail); } catch (_) {}
+      try {
+        const d = (await r.json()).detail;
+        // 422 do FastAPI: uma lista de {loc, msg}; mostra campo e motivo.
+        detalhe += ": " + (Array.isArray(d) ? d.map((x) => `${(x.loc ?? []).slice(1).join(".")}: ${x.msg}`).join("; ") : JSON.stringify(d));
+      } catch (_) {}
       throw new Error(detalhe);
     }
     const ehMock = r.headers.get("X-Motor") === "mock";

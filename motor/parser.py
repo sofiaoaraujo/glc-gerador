@@ -11,6 +11,7 @@ original, com o recuo incluído.
 
 from __future__ import annotations
 
+import itertools
 import math
 import re
 from dataclasses import dataclass, field
@@ -20,6 +21,7 @@ from typing import Optional
 NOME_RE = re.compile(r"[^\W\d]\w*")
 ESCAPAVEIS = set("<>|#{/\\")
 EPSILON = "ε"
+VAZIOS = (EPSILON, "eps")  # as duas formas de escrever a produção vazia
 
 
 class ErroGramatica(Exception):
@@ -103,15 +105,52 @@ def _acha_seta(cars: list) -> int:
     return -1
 
 
-def _ler_linhas(linhas: list) -> list:
-    """Agrupa as linhas em regras brutas (cabeça + corpo com continuações)."""
+@dataclass
+class _Inicio:
+    nome: str
+    linha: int
+    coluna: int  # coluna do '<' do nome
+
+
+def _le_diretiva(cars: list, numero: int, linhas: list) -> _Inicio:
+    """Lê uma linha sem recuo que começa com '@'. Só existe '@inicio <Nome>'."""
+    primeiro = cars[0]
+    palavra = "".join(c.c for c in itertools.takewhile(lambda c: not c.c.isspace(), cars))
+    if palavra != "@inicio":
+        raise _erro_sintaxe(f"diretiva desconhecida '{palavra}'. A única diretiva é "
+                            "'@inicio <Nome>'.", numero, primeiro.coluna, linhas)
+    resto = _apara(cars[len(palavra):])
+    nome = "".join(c.c for c in resto[1:-1])
+    if (len(resto) < 2 or resto[0].c != "<" or resto[-1].c != ">"
+            or not NOME_RE.fullmatch(nome)):
+        coluna = resto[0].coluna if resto else primeiro.coluna
+        raise _erro_sintaxe("'@inicio' precisa de um nome entre '< >', como em "
+                            "'@inicio <Cordel>'.", numero, coluna, linhas)
+    return _Inicio(nome, numero, resto[0].coluna)
+
+
+def _ler_linhas(linhas: list):
+    """Agrupa as linhas em regras brutas (cabeça + corpo com continuações).
+
+    Devolve (regras, inicio), em que `inicio` é o `@inicio` do arquivo ou None.
+    """
     regras: list = []
+    inicio: Optional[_Inicio] = None
     for numero, texto in enumerate(linhas, start=1):
         cars = _sem_comentario(texto, numero)
         if not cars or all(c.c.isspace() for c in cars):
             continue
         recuada = texto[0] in " \t"
         primeiro = next(c for c in cars if not c.c.isspace())
+
+        if not recuada and primeiro.c == "@":
+            diretiva = _le_diretiva(cars, numero, linhas)
+            if inicio is not None:
+                raise _erro_sintaxe(f"'@inicio' repetido: o símbolo inicial já foi escolhido "
+                                    f"na linha {inicio.linha}. Deixe um '@inicio' só.",
+                                    numero, primeiro.coluna, linhas)
+            inicio = diretiva
+            continue
 
         if recuada or primeiro.c == "|":
             if not regras:
@@ -121,6 +160,12 @@ def _ler_linhas(linhas: list) -> list:
                     msg = ("linha com recuo antes de qualquer regra. Uma linha recuada "
                            "continua a regra de cima, mas ainda não há regra.")
                 raise _erro_sintaxe(msg, numero, primeiro.coluna, linhas)
+            seta = _acha_seta(cars) if recuada else -1
+            if seta >= 0:
+                raise _erro_sintaxe(
+                    "linha com recuo tem '->'. Uma linha recuada continua a regra de cima; "
+                    "se é uma regra nova, tire o recuo. Para escrever '->' como texto, "
+                    "use '-\\>'.", numero, cars[seta].coluna, linhas)
             # Continua a regra anterior, como se estivesse na mesma linha
             # separada por um espaço. Um '|' no começo abre nova alternativa.
             regras[-1].corpo.append(_Car(" ", numero, primeiro.coluna))
@@ -131,7 +176,7 @@ def _ler_linhas(linhas: list) -> list:
         if seta < 0:
             raise _erro_sintaxe(
                 "falta '->'. Uma linha sem recuo precisa ser uma regra 'Nome -> ...' "
-                "(ou comentário, ou estar em branco).",
+                "ou '@inicio <Nome>' (ou comentário, ou estar em branco).",
                 numero, primeiro.coluna, linhas)
         cabeca = "".join(c.c for c in cars[:seta]).strip()
         if not NOME_RE.fullmatch(cabeca):
@@ -142,7 +187,7 @@ def _ler_linhas(linhas: list) -> list:
             raise _erro_sintaxe(f"nome inválido no lado esquerdo: '{cabeca}'.{dica}",
                                 numero, primeiro.coluna, linhas)
         regras.append(_RegraBruta(cabeca, numero, cars[seta + 2:]))
-    return regras
+    return regras, inicio
 
 
 def _separa_alternativas(corpo: list, linha_regra: int) -> list:
@@ -252,30 +297,55 @@ def _le_simbolos(cars: list, linhas: list, usos: list) -> list:
     return corpo
 
 
+def _palavras(cars: list):
+    """(palavra, primeiro caractere) de cada trecho separado por espaço."""
+    palavra: list = []
+    for c in cars + [_Car(" ", 0, 0)]:
+        if c.c.isspace():
+            if palavra:
+                yield "".join(x.c for x in palavra), palavra[0]
+                palavra = []
+        else:
+            palavra.append(c)
+
+
 def _produtivos(regras: list) -> set:
-    """Não-terminais que derivam algum texto só de terminais (ponto fixo)."""
+    """Não-terminais que derivam algum texto só de terminais.
+
+    Cada regra conta quantos não-terminais do corpo ainda não se sabe se são
+    produtivos; quando a conta zera, a cabeça é produtiva. Tempo linear no
+    tamanho da gramática (o ponto fixo ingênuo é quadrático numa cadeia longa).
+    """
+    faltam = []
+    usado_em: dict = {}  # nome -> índices das regras que o usam, um por ocorrência
+    pendentes = []
+    for i, r in enumerate(regras):
+        nts = [s["nt"] for s in r["corpo"] if "nt" in s]
+        faltam.append(len(nts))
+        for nome in nts:
+            usado_em.setdefault(nome, []).append(i)
+        if not nts:
+            pendentes.append(r["cabeca"])
     produtivos: set = set()
-    mudou = True
-    while mudou:
-        mudou = False
-        for r in regras:
-            if r["cabeca"] in produtivos:
-                continue
-            if all("t" in s or s["nt"] in produtivos for s in r["corpo"]):
-                produtivos.add(r["cabeca"])
-                mudou = True
+    while pendentes:
+        nome = pendentes.pop()
+        if nome in produtivos:
+            continue
+        produtivos.add(nome)
+        for i in usado_em.get(nome, ()):
+            faltam[i] -= 1
+            if faltam[i] == 0:
+                pendentes.append(regras[i]["cabeca"])
     return produtivos
 
 
-def _alcancaveis(inicio: str, regras: list) -> set:
+def _alcancaveis(inicio: str, regras: list, por_cabeca: dict) -> set:
     vistos = {inicio}
     pendentes = [inicio]
     while pendentes:
         nome = pendentes.pop()
-        for r in regras:
-            if r["cabeca"] != nome:
-                continue
-            for s in r["corpo"]:
+        for i in por_cabeca.get(nome, ()):
+            for s in regras[i]["corpo"]:
                 if "nt" in s and s["nt"] not in vistos:
                     vistos.add(s["nt"])
                     pendentes.append(s["nt"])
@@ -287,37 +357,39 @@ def analisar(texto: str) -> Gramatica:
     texto = texto.lstrip("﻿").replace("\r\n", "\n").replace("\r", "\n")
     linhas = texto.split("\n")
 
-    brutas = _ler_linhas(linhas)
+    brutas, diretiva = _ler_linhas(linhas)
     if not brutas:
         raise ErroGramatica(
             "GRAMATICA_VAZIA",
             "A gramática não tem nenhuma regra: o texto está vazio ou só tem comentários. "
             "Escreva pelo menos uma regra, como 'Inicio -> texto'.")
 
-    inicio = brutas[0].cabeca
+    # Sem @inicio, o símbolo inicial é o lado esquerdo da primeira regra.
+    inicio = diretiva.nome if diretiva else brutas[0].cabeca
     regras: list = []
     por_cabeca: dict = {}
-    usos: list = []  # (nome, linha, coluna) de cada <Nome> no lado direito
+    usos: list = []  # (nome, linha, coluna) de cada <Nome> no lado direito e no @inicio
+    if diretiva:
+        usos.append((diretiva.nome, diretiva.linha, diretiva.coluna))
 
     for bruta in brutas:
         for separador, cars in _separa_alternativas(bruta.corpo, bruta.linha):
             cars = _apara(cars)
             if not cars:
                 coluna = separador.coluna if separador.coluna else 1
-                raise _erro_sintaxe("alternativa vazia. Para a produção vazia, escreva 'ε'.",
-                                    separador.linha, coluna, linhas)
+                raise _erro_sintaxe("alternativa vazia. Para a produção vazia, escreva 'ε' "
+                                    "ou 'eps'.", separador.linha, coluna, linhas)
             linha_alt = cars[0].linha
             peso, cars = _le_peso(cars, linhas)
             if not cars:
                 raise _erro_sintaxe("alternativa vazia depois do peso. Para a produção vazia, "
-                                    "escreva 'ε'.", linha_alt, 1, linhas)
-            bruto = "".join(c.c for c in cars)
-            if bruto == EPSILON:
+                                    "escreva 'ε' ou 'eps'.", linha_alt, 1, linhas)
+            if "".join(c.c for c in cars) in VAZIOS:
                 corpo = []
-            elif EPSILON in bruto.split():
-                eps = next(c for c in cars if c.c == EPSILON)
-                raise _erro_sintaxe("'ε' precisa ficar sozinho na alternativa.",
-                                    eps.linha, eps.coluna, linhas)
+            elif vazio := next(((p, c) for p, c in _palavras(cars) if p in VAZIOS), None):
+                palavra, onde = vazio
+                raise _erro_sintaxe(f"'{palavra}' (produção vazia) precisa ficar sozinho na "
+                                    "alternativa.", onde.linha, onde.coluna, linhas)
             else:
                 corpo = _le_simbolos(cars, linhas, usos)
             ids = por_cabeca.setdefault(bruta.cabeca, [])
@@ -332,13 +404,19 @@ def analisar(texto: str) -> Gramatica:
             ids.append(regra["id"])
             regras.append(regra)
 
-    # <Nome> usado sem nenhuma regra Nome -> ...
+    # <Nome> usado (no corpo ou no @inicio) sem nenhuma regra Nome -> ...
+    usos.sort(key=lambda u: (u[1], u[2]))
     faltando = [nome for nome, _, _ in usos if nome not in por_cabeca]
     if faltando:
         nome = faltando[0]
         outros = sorted(set(faltando) - {nome})
-        mensagem = (f"O não-terminal <{nome}> é usado mas não tem nenhuma regra. "
-                    f"Defina uma linha '{nome} -> ...' ou corrija o nome.")
+        if diretiva and nome == diretiva.nome:
+            mensagem = (f"O símbolo inicial <{nome}>, escolhido no '@inicio' da linha "
+                        f"{diretiva.linha}, não tem nenhuma regra. Defina uma linha "
+                        f"'{nome} -> ...' ou corrija o nome.")
+        else:
+            mensagem = (f"O não-terminal <{nome}> é usado mas não tem nenhuma regra. "
+                        f"Defina uma linha '{nome} -> ...' ou corrija o nome.")
         if outros:
             mensagem += " Também estão sem regra: " + ", ".join(f"<{n}>" for n in outros) + "."
         raise ErroGramatica(
@@ -363,7 +441,7 @@ def analisar(texto: str) -> Gramatica:
             simbolo_inicial=inicio)
 
     avisos = []
-    alcancaveis = _alcancaveis(inicio, regras)
+    alcancaveis = _alcancaveis(inicio, regras, por_cabeca)
     for nome in por_cabeca:
         if nome not in alcancaveis:
             avisos.append({

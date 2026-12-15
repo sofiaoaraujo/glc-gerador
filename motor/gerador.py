@@ -11,6 +11,7 @@ exatamente o que cada passo do JSON mostra.
 
 from __future__ import annotations
 
+import json
 import random
 import re
 from typing import Optional
@@ -19,6 +20,13 @@ from .parser import ErroGramatica, Gramatica, analisar
 
 VERSAO = "1.0"
 FUNDO = {"fundo": True}
+
+# Teto do tamanho dos passos no JSON, em caracteres (cerca de 50 MB). Cada
+# passo guarda a pilha, a saída e a forma sentencial inteiras, então o JSON
+# cresce com o quadrado dos passos e com o tamanho dos terminais: sem este
+# teto, um terminal de 3 mil caracteres em 2000 passos dava 2,2 GB. O
+# cordel.glc fica abaixo de 2 MB em 2000 sementes.
+MAX_TAMANHO = 50_000_000
 
 
 def normalizar(texto: str) -> str:
@@ -29,6 +37,11 @@ def normalizar(texto: str) -> str:
     texto = re.sub(r" +([.,;:!?»])", r"\1", texto)  # sem espaço antes da pontuação
     texto = re.sub(r"« +", "«", texto)              # sem espaço depois de «
     return texto.strip()
+
+
+def _milhar(n: int) -> str:
+    """1234567 -> '1.234.567'."""
+    return f"{n:,}".replace(",", ".")
 
 
 def _resposta(semente, simbolo_inicial, parametros) -> dict:
@@ -79,9 +92,14 @@ def _sorteia(g: Gramatica, nome: str, rng: random.Random):
 
 
 def gerar(gramatica: str, semente: Optional[int] = None,
-          max_profundidade: int = 50, max_passos: int = 10000) -> dict:
-    """Gera um texto a partir da gramática e devolve o objeto do contrato 1.0."""
-    for nome, valor in (("max_profundidade", max_profundidade), ("max_passos", max_passos)):
+          max_profundidade: int = 50, max_passos: int = 10000,
+          max_tamanho: int = MAX_TAMANHO) -> dict:
+    """Gera um texto a partir da gramática e devolve o objeto do contrato 1.0.
+
+    `max_tamanho` limita a soma do tamanho dos passos no JSON, em caracteres.
+    """
+    for nome, valor in (("max_profundidade", max_profundidade), ("max_passos", max_passos),
+                        ("max_tamanho", max_tamanho)):
         if isinstance(valor, bool) or not isinstance(valor, int) or valor < 1:
             raise ValueError(f"{nome} precisa ser um inteiro >= 1, veio {valor!r}")
     parametros = {"max_profundidade": max_profundidade, "max_passos": max_passos}
@@ -113,6 +131,7 @@ def gerar(gramatica: str, semente: Optional[int] = None,
     emitidos: list = []   # terminais já escritos, para a forma sentencial
     saida = ""
     passos: list = []
+    tamanho = 0           # caracteres que os passos ocupam no JSON
     expansoes = 0
 
     def registra(passo: dict) -> None:
@@ -122,6 +141,8 @@ def gerar(gramatica: str, semente: Optional[int] = None,
         # Invariante: forma sentencial = terminais emitidos + pilha sem o $.
         passo["forma_sentencial"] = emitidos + [s for s in topo_primeiro if "fundo" not in s]
         passos.append(passo)
+        nonlocal tamanho
+        tamanho += len(json.dumps(passo, ensure_ascii=False))
 
     pilha.append(FUNDO)
     pilha.append({"nt": g.inicio, "no": raiz["id"]})
@@ -137,6 +158,18 @@ def gerar(gramatica: str, semente: Optional[int] = None,
                             "A gramática pode ser grande demais para esse limite ou ter uma "
                             "recursão que demora a acabar; aumente o limite ou tente outra semente.",
                 "detalhes": {"limite": max_passos, "passo": n},
+            }
+            break
+        if tamanho > max_tamanho:
+            erro = {
+                "codigo": "TAMANHO_EXCEDIDO",
+                "mensagem": f"A derivação ficou grande demais para mostrar passo a passo: no "
+                            f"passo {n}, os passos já ocupam {_milhar(tamanho)} caracteres, mais que o "
+                            f"limite de {_milhar(max_tamanho)}. Cada passo guarda a saída e a pilha "
+                            "inteiras, então terminais muito longos ou alternativas com muitos "
+                            "símbolos enchem a resposta depressa; encurte-os ou diminua o "
+                            "limite de passos.",
+                "detalhes": {"limite": max_tamanho, "tamanho": tamanho, "passo": n},
             }
             break
 

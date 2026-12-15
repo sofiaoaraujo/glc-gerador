@@ -175,7 +175,21 @@ window.Derivacao = (() => {
       alvo.append(li);
       return;
     }
+    // Pilha muito alta (derivações parciais grandes): mostra o topo e o
+    // fundo $, e resume o meio numa linha só, para a tela não virar um rolo.
+    const TOPO_VISIVEL = 12;
+    const corta = pilha.length > TOPO_VISIVEL + 8;
     pilha.forEach((s, i) => {
+      if (corta && i >= TOPO_VISIVEL && i < pilha.length - 1) {
+        if (i === TOPO_VISIVEL) {
+          const li = document.createElement("li");
+          li.className = "pilha-resumo";
+          const escondidos = pilha.length - 1 - TOPO_VISIVEL;
+          li.textContent = `… mais ${escondidos} símbolos até o fundo …`;
+          alvo.append(li);
+        }
+        return;
+      }
       const li = document.createElement("li");
       let marca = null;
       if ((destaque !== null && s.no === destaque) || (fundo && s.fundo)) marca = "alvo";

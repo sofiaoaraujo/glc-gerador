@@ -2,7 +2,7 @@
   "versao": "1.0",
   "ok": false,
   "parcial": false,
-  "semente": 13,
+  "semente": 6,
   "simbolo_inicial": "Cordel",
   "parametros": {
     "max_profundidade": 50,
@@ -21,8 +21,8 @@
       "nao_terminal": "Vaqueiro",
       "usos": [
         {
-          "linha": 33,
-          "coluna": 16
+          "linha": 215,
+          "coluna": 12
         }
       ]
     }

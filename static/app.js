@@ -2,7 +2,7 @@
 // e mostra o texto final. Tudo que aparece vem do JSON do contrato;
 // a página nunca recalcula nada a partir da gramática.
 
-const EXEMPLO = "/exemplos/cordel.glc";
+const EXEMPLO = "/gramaticas/cordel.glc";
 // Só para desenvolvimento: /?mock=erro-profundidade faz o mock do servidor
 // devolver exemplos/saida-falsa-erro-profundidade.json (ver app.py).
 const MOCK = new URLSearchParams(location.search).get("mock");

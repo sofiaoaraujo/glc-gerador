@@ -2,7 +2,7 @@
   "versao": "1.0",
   "ok": false,
   "parcial": true,
-  "semente": 13,
+  "semente": 6,
   "simbolo_inicial": "Cordel",
   "parametros": {
     "max_profundidade": 50,
@@ -38,15 +38,15 @@
         }
       ],
       "peso": 1,
-      "linha": 9
+      "linha": 45
     },
     {
       "id": 1,
       "cabeca": "Titulo",
       "alternativa": 0,
       "corpo": [],
-      "peso": 2,
-      "linha": 11
+      "peso": 3,
+      "linha": 48
     },
     {
       "id": 2,
@@ -54,63 +54,675 @@
       "alternativa": 1,
       "corpo": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n"
+          "t": "O CAUSO DA CRIATURA \n\n"
         }
       ],
       "peso": 1,
-      "linha": 11
+      "linha": 49
     },
     {
       "id": 3,
-      "cabeca": "Abertura",
-      "alternativa": 0,
+      "cabeca": "Titulo",
+      "alternativa": 2,
       "corpo": [
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João."
+          "t": "A PELEJA DO SERTÃO \n\n"
         }
       ],
       "peso": 1,
-      "linha": 13
+      "linha": 50
     },
     {
       "id": 4,
-      "cabeca": "Causo",
-      "alternativa": 0,
+      "cabeca": "Titulo",
+      "alternativa": 3,
       "corpo": [
         {
-          "nt": "Estrofe"
+          "t": "O CANTADOR DO JUAZEIRO \n\n"
         }
       ],
-      "peso": 3,
-      "linha": 22
+      "peso": 1,
+      "linha": 51
     },
     {
       "id": 5,
       "cabeca": "Causo",
-      "alternativa": 1,
+      "alternativa": 0,
       "corpo": [
         {
-          "nt": "Apresenta"
+          "nt": "Apresentacao"
         },
         {
-          "t": " \n « \n "
+          "t": " \n\n "
         },
         {
-          "nt": "Causo"
+          "nt": "Conflito"
         },
         {
-          "t": " \n » \n "
+          "t": " \n\n "
         },
         {
-          "nt": "Fecho"
+          "nt": "Partida"
+        },
+        {
+          "t": " \n\n "
+        },
+        {
+          "nt": "Encontro"
+        },
+        {
+          "t": " \n\n "
+        },
+        {
+          "nt": "Enfrentamento"
+        },
+        {
+          "t": " \n\n "
+        },
+        {
+          "nt": "Final"
         }
       ],
       "peso": 1,
-      "linha": 23
+      "linha": 53
     },
     {
       "id": 6,
-      "cabeca": "Estrofe",
+      "cabeca": "Abertura",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "Peço licença ao leitor \n Pra lhes contar uma história \n Que eu ouvi de um cantador, \n Guardada em minha memória; \n Se a rima sair tortinha, \n Não me tirem a vitória."
+        }
+      ],
+      "peso": 1,
+      "linha": 57
+    },
+    {
+      "id": 7,
+      "cabeca": "Abertura",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão."
+        }
+      ],
+      "peso": 1,
+      "linha": 63
+    },
+    {
+      "id": 8,
+      "cabeca": "Abertura",
+      "alternativa": 2,
+      "corpo": [
+        {
+          "t": "Quem quiser ouvir que chegue \n E se assente no terreiro, \n Pois o causo que hoje conto \n Aconteceu por inteiro; \n Quem duvidar, que pergunte \n Pro padre e pro boiadeiro."
+        }
+      ],
+      "peso": 1,
+      "linha": 69
+    },
+    {
+      "id": 9,
+      "cabeca": "Abertura",
+      "alternativa": 3,
+      "corpo": [
+        {
+          "t": "Peço licença ao leitor \n E ao povo lá do sertão, \n Pois agora vou contar \n Um causo de assombração \n Que eu ouvi de um cantador \n Na noite de São João."
+        }
+      ],
+      "peso": 1,
+      "linha": 75
+    },
+    {
+      "id": 10,
+      "cabeca": "Nome",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "Zé Firmino"
+        }
+      ],
+      "peso": 1,
+      "linha": 85
+    },
+    {
+      "id": 11,
+      "cabeca": "Nome",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Chica Lima"
+        }
+      ],
+      "peso": 1,
+      "linha": 85
+    },
+    {
+      "id": 12,
+      "cabeca": "Nome",
+      "alternativa": 2,
+      "corpo": [
+        {
+          "t": "Bento Lira"
+        }
+      ],
+      "peso": 1,
+      "linha": 85
+    },
+    {
+      "id": 13,
+      "cabeca": "Nome",
+      "alternativa": 3,
+      "corpo": [
+        {
+          "t": "Dora Brito"
+        }
+      ],
+      "peso": 1,
+      "linha": 85
+    },
+    {
+      "id": 14,
+      "cabeca": "LugarVerso",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "No sertão do Cariri"
+        }
+      ],
+      "peso": 1,
+      "linha": 88
+    },
+    {
+      "id": 15,
+      "cabeca": "LugarVerso",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Nas bandas do Seridó"
+        }
+      ],
+      "peso": 1,
+      "linha": 88
+    },
+    {
+      "id": 16,
+      "cabeca": "LugarVerso",
+      "alternativa": 2,
+      "corpo": [
+        {
+          "t": "Na ribeira do Pajeú"
+        }
+      ],
+      "peso": 1,
+      "linha": 88
+    },
+    {
+      "id": 17,
+      "cabeca": "Apresentacao",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "nt": "LugarVerso"
+        },
+        {
+          "t": " \n Morava uma criatura \n Por nome de "
+        },
+        {
+          "nt": "Nome"
+        },
+        {
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura."
+        }
+      ],
+      "peso": 1,
+      "linha": 90
+    },
+    {
+      "id": 18,
+      "cabeca": "Apresentacao",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Lá no alto da Borborema, \n Onde a seca é companheira, \n Vivia então "
+        },
+        {
+          "nt": "Nome"
+        },
+        {
+          "t": ", \n De fala mansa e certeira, \n Que um belo dia jurou \n Sair pela terra inteira."
+        }
+      ],
+      "peso": 1,
+      "linha": 96
+    },
+    {
+      "id": 19,
+      "cabeca": "Apresentacao",
+      "alternativa": 2,
+      "corpo": [
+        {
+          "t": "Numa vila à beira-mar, \n Onde o vento faz cantiga, \n Veio ao mundo "
+        },
+        {
+          "nt": "Nome"
+        },
+        {
+          "t": ", \n Sem ter medo de uma briga; \n Só que tinha um só defeito: \n O olho maior que a barriga."
+        }
+      ],
+      "peso": 1,
+      "linha": 102
+    },
+    {
+      "id": 20,
+      "cabeca": "Conflito",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "Certo dia apareceu \n Um coronel desalmado \n Que cercou o açude todo \n E matou de sede o gado; \n A criatura, zangada, \n Jurou dar fim ao malvado."
+        }
+      ],
+      "peso": 1,
+      "linha": 110
+    },
+    {
+      "id": 21,
+      "cabeca": "Conflito",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Mas numa noite sem lua \n O Cão bateu na porteira \n Trazendo um papel na mão \n E uma proposta matreira: \n Queria levar a sorte \n Do povo da cachoeira."
+        }
+      ],
+      "peso": 1,
+      "linha": 116
+    },
+    {
+      "id": 22,
+      "cabeca": "Conflito",
+      "alternativa": 2,
+      "corpo": [
+        {
+          "t": "Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar."
+        }
+      ],
+      "peso": 1,
+      "linha": 122
+    },
+    {
+      "id": 23,
+      "cabeca": "Partida",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "nt": "Partida_1"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Partida_ÃO_2"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Partida_3"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Partida_ÃO_4"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Partida_5"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Partida_ÃO_6"
+        }
+      ],
+      "peso": 2,
+      "linha": 132
+    },
+    {
+      "id": 24,
+      "cabeca": "Partida",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Despediu-se da família, \n Da cachorra e do jumento, \n Subiu na estrada de terra \n De cara virada ao vento, \n Sem saber que lá adiante \n Ia ter muito tormento."
+        }
+      ],
+      "peso": 1,
+      "linha": 134
+    },
+    {
+      "id": 25,
+      "cabeca": "Partida_1",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "Botou no bornal farinha,"
+        }
+      ],
+      "peso": 1,
+      "linha": 141
+    },
+    {
+      "id": 26,
+      "cabeca": "Partida_1",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Arrumou sua sacola,"
+        }
+      ],
+      "peso": 1,
+      "linha": 141
+    },
+    {
+      "id": 27,
+      "cabeca": "Partida_ÃO_2",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "Rapadura e seu facão,"
+        }
+      ],
+      "peso": 1,
+      "linha": 142
+    },
+    {
+      "id": 28,
+      "cabeca": "Partida_ÃO_2",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Rapadura e requeijão,"
+        }
+      ],
+      "peso": 1,
+      "linha": 142
+    },
+    {
+      "id": 29,
+      "cabeca": "Partida_3",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "Pôs na cabeça o chapéu,"
+        }
+      ],
+      "peso": 1,
+      "linha": 143
+    },
+    {
+      "id": 30,
+      "cabeca": "Partida_3",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Calçou a sua alpercata,"
+        }
+      ],
+      "peso": 1,
+      "linha": 143
+    },
+    {
+      "id": 31,
+      "cabeca": "Partida_ÃO_4",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "Com Deus no seu coração,"
+        }
+      ],
+      "peso": 1,
+      "linha": 144
+    },
+    {
+      "id": 32,
+      "cabeca": "Partida_ÃO_4",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Rezou a sua oração,"
+        }
+      ],
+      "peso": 1,
+      "linha": 144
+    },
+    {
+      "id": 33,
+      "cabeca": "Partida_5",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "E saiu de madrugada"
+        }
+      ],
+      "peso": 1,
+      "linha": 145
+    },
+    {
+      "id": 34,
+      "cabeca": "Partida_5",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "E pegou a estrada velha"
+        }
+      ],
+      "peso": 1,
+      "linha": 145
+    },
+    {
+      "id": 35,
+      "cabeca": "Partida_ÃO_6",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "Caindo pelo sertão."
+        }
+      ],
+      "peso": 1,
+      "linha": 146
+    },
+    {
+      "id": 36,
+      "cabeca": "Partida_ÃO_6",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Sem olhar pro casarão."
+        }
+      ],
+      "peso": 1,
+      "linha": 146
+    },
+    {
+      "id": 37,
+      "cabeca": "Encontro",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "Na encruzilhada encontrou \n Uma velha rezadeira \n Que lhe disse bem baixinho \n Um conselho de primeira: \n "
+        },
+        {
+          "nt": "Conselho"
+        }
+      ],
+      "peso": 1,
+      "linha": 149
+    },
+    {
+      "id": 38,
+      "cabeca": "Encontro",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Encontrou mais adiante \n Um cego na cantoria \n Que lhe pediu um trocadinho, \n E ganhou tudo o que havia; \n O cego, muito contente, \n Cantou-lhe até meio-dia."
+        }
+      ],
+      "peso": 1,
+      "linha": 154
+    },
+    {
+      "id": 39,
+      "cabeca": "Encontro",
+      "alternativa": 2,
+      "corpo": [
+        {
+          "nt": "Cantador"
+        },
+        {
+          "t": " \n\n « \n "
+        },
+        {
+          "nt": "CausoContado"
+        },
+        {
+          "t": " \n » \n\n "
+        },
+        {
+          "nt": "FimCauso"
+        }
+      ],
+      "peso": 1,
+      "linha": 160
+    },
+    {
+      "id": 40,
+      "cabeca": "Conselho",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "— Quem tem pressa come cru, \n Devagar se vai à feira."
+        }
+      ],
+      "peso": 1,
+      "linha": 165
+    },
+    {
+      "id": 41,
+      "cabeca": "Conselho",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "— Não confie em quem promete \n Ouro e prata na algibeira."
+        }
+      ],
+      "peso": 1,
+      "linha": 166
+    },
+    {
+      "id": 42,
+      "cabeca": "Conselho",
+      "alternativa": 2,
+      "corpo": [
+        {
+          "t": "— Cuidado com a palavra, \n Que fere mais que peixeira."
+        }
+      ],
+      "peso": 1,
+      "linha": 167
+    },
+    {
+      "id": 43,
+      "cabeca": "Cantador",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "Debaixo de um juazeiro \n Cochilava um cantador, \n Que lhe disse: — Antes de ir, \n Escute, por seu favor, \n Um causo que eu aprendi, \n De verdade e de valor."
+        }
+      ],
+      "peso": 1,
+      "linha": 169
+    },
+    {
+      "id": 44,
+      "cabeca": "Cantador",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Foi então que um cantador \n Puxou a sua canção, \n Afinou sua viola \n E falou com emoção: \n — Escute bem, minha gente, \n Este causo do sertão:"
+        }
+      ],
+      "peso": 1,
+      "linha": 175
+    },
+    {
+      "id": 45,
+      "cabeca": "CausoContado",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "nt": "CausoDeBicho"
+        }
+      ],
+      "peso": 2,
+      "linha": 184
+    },
+    {
+      "id": 46,
+      "cabeca": "CausoContado",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "nt": "Causo"
+        }
+      ],
+      "peso": 1,
+      "linha": 184
+    },
+    {
+      "id": 47,
+      "cabeca": "FimCauso",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "E quando o velho acabou \n Toda aquela cantoria, \n A criatura pensou \n Em tudo o que ele dizia \n E, se despedindo dele, \n Seguiu pela travessia."
+        }
+      ],
+      "peso": 1,
+      "linha": 186
+    },
+    {
+      "id": 48,
+      "cabeca": "FimCauso",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Quando o causo terminou, \n O velho tinha sumido, \n E onde ele estava sentado \n Só ficou um som perdido; \n A criatura benzeu-se \n E seguiu sem um ruído."
+        }
+      ],
+      "peso": 1,
+      "linha": 192
+    },
+    {
+      "id": 49,
+      "cabeca": "FimCauso",
+      "alternativa": 2,
+      "corpo": [
+        {
+          "t": "Quando o cantador parou, \n O povo bateu a mão, \n E quem estava escutando \n Guardou no seu coração. \n E agora eu volto ao meu causo, \n Que ficou sem conclusão."
+        }
+      ],
+      "peso": 1,
+      "linha": 198
+    },
+    {
+      "id": 50,
+      "cabeca": "CausoDeBicho",
       "alternativa": 0,
       "corpo": [
         {
@@ -118,11 +730,11 @@
         }
       ],
       "peso": 1,
-      "linha": 25
+      "linha": 207
     },
     {
-      "id": 7,
-      "cabeca": "Estrofe",
+      "id": 51,
+      "cabeca": "CausoDeBicho",
       "alternativa": 1,
       "corpo": [
         {
@@ -130,10 +742,22 @@
         }
       ],
       "peso": 1,
-      "linha": 25
+      "linha": 207
     },
     {
-      "id": 8,
+      "id": 52,
+      "cabeca": "CausoDeBicho",
+      "alternativa": 2,
+      "corpo": [
+        {
+          "nt": "Sextilha_IA"
+        }
+      ],
+      "peso": 1,
+      "linha": 207
+    },
+    {
+      "id": 53,
       "cabeca": "Sextilha_ÃO",
       "alternativa": 0,
       "corpo": [
@@ -172,10 +796,10 @@
         }
       ],
       "peso": 1,
-      "linha": 28
+      "linha": 209
     },
     {
-      "id": 9,
+      "id": 54,
       "cabeca": "Sextilha_ADO",
       "alternativa": 0,
       "corpo": [
@@ -214,10 +838,52 @@
         }
       ],
       "peso": 1,
-      "linha": 29
+      "linha": 210
     },
     {
-      "id": 10,
+      "id": 55,
+      "cabeca": "Sextilha_IA",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "nt": "Verso_1"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Verso_IA_2"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Verso_3"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Verso_IA_4"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Verso_5"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Verso_IA_6"
+        }
+      ],
+      "peso": 1,
+      "linha": 211
+    },
+    {
+      "id": 56,
       "cabeca": "Verso_1",
       "alternativa": 0,
       "corpo": [
@@ -226,10 +892,10 @@
         }
       ],
       "peso": 1,
-      "linha": 32
+      "linha": 214
     },
     {
-      "id": 11,
+      "id": 57,
       "cabeca": "Verso_1",
       "alternativa": 1,
       "corpo": [
@@ -238,10 +904,10 @@
         }
       ],
       "peso": 1,
-      "linha": 32
+      "linha": 214
     },
     {
-      "id": 12,
+      "id": 58,
       "cabeca": "Verso_3",
       "alternativa": 0,
       "corpo": [
@@ -253,10 +919,10 @@
         }
       ],
       "peso": 1,
-      "linha": 33
+      "linha": 215
     },
     {
-      "id": 13,
+      "id": 59,
       "cabeca": "Verso_3",
       "alternativa": 1,
       "corpo": [
@@ -268,286 +934,418 @@
         }
       ],
       "peso": 1,
-      "linha": 33
+      "linha": 215
     },
     {
-      "id": 14,
+      "id": 60,
       "cabeca": "Verso_5",
       "alternativa": 0,
       "corpo": [
         {
-          "t": "e sem medo de ninguém"
+          "t": "E sem medo de ninguém"
         }
       ],
       "peso": 1,
-      "linha": 34
+      "linha": 216
     },
     {
-      "id": 15,
+      "id": 61,
       "cabeca": "Verso_5",
       "alternativa": 1,
       "corpo": [
         {
-          "t": "e correndo feito doido"
+          "t": "E correndo feito doido"
         }
       ],
       "peso": 1,
-      "linha": 34
+      "linha": 216
     },
     {
-      "id": 16,
+      "id": 62,
       "cabeca": "Bicho",
       "alternativa": 0,
       "corpo": [
         {
-          "t": "o bode"
+          "t": "O bode"
         }
       ],
       "peso": 1,
-      "linha": 35
+      "linha": 217
     },
     {
-      "id": 17,
+      "id": 63,
       "cabeca": "Bicho",
       "alternativa": 1,
       "corpo": [
         {
-          "t": "o gato"
+          "t": "O gato"
         }
       ],
       "peso": 1,
-      "linha": 35
+      "linha": 217
     },
     {
-      "id": 18,
+      "id": 64,
       "cabeca": "Bicho",
       "alternativa": 2,
       "corpo": [
         {
-          "t": "o galo"
+          "t": "O galo"
         }
       ],
       "peso": 1,
-      "linha": 35
+      "linha": 217
     },
     {
-      "id": 19,
+      "id": 65,
       "cabeca": "Bicho",
       "alternativa": 3,
       "corpo": [
         {
-          "t": "o sapo"
+          "t": "O sapo"
         }
       ],
       "peso": 1,
-      "linha": 35
+      "linha": 217
     },
     {
-      "id": 20,
+      "id": 66,
       "cabeca": "Verso_ÃO_2",
       "alternativa": 0,
       "corpo": [
         {
-          "t": "ventava forte no chão,"
+          "t": "Ventava forte no chão,"
         }
       ],
       "peso": 1,
-      "linha": 38
+      "linha": 220
     },
     {
-      "id": 21,
+      "id": 67,
       "cabeca": "Verso_ÃO_2",
       "alternativa": 1,
       "corpo": [
         {
-          "t": "trovejava no sertão,"
+          "t": "Trovejava no sertão,"
         }
       ],
       "peso": 1,
-      "linha": 38
+      "linha": 220
     },
     {
-      "id": 22,
+      "id": 68,
       "cabeca": "Verso_ÃO_4",
       "alternativa": 0,
       "corpo": [
         {
-          "t": "com fome de requeijão,"
+          "t": "Com fome de requeijão,"
         }
       ],
       "peso": 1,
-      "linha": 39
+      "linha": 221
     },
     {
-      "id": 23,
+      "id": 69,
       "cabeca": "Verso_ÃO_4",
       "alternativa": 1,
       "corpo": [
         {
-          "t": "atrás de um pé de feijão,"
+          "t": "Atrás de um pé de feijão,"
         }
       ],
       "peso": 1,
-      "linha": 39
+      "linha": 221
     },
     {
-      "id": 24,
+      "id": 70,
       "cabeca": "Verso_ÃO_6",
       "alternativa": 0,
       "corpo": [
         {
-          "t": "foi parar no Maranhão."
+          "t": "Foi parar no Maranhão."
         }
       ],
       "peso": 1,
-      "linha": 40
+      "linha": 222
     },
     {
-      "id": 25,
+      "id": 71,
       "cabeca": "Verso_ÃO_6",
       "alternativa": 1,
       "corpo": [
         {
-          "t": "voltou sem nenhum tostão."
+          "t": "Voltou sem nenhum tostão."
         }
       ],
       "peso": 1,
-      "linha": 40
+      "linha": 222
     },
     {
-      "id": 26,
+      "id": 72,
       "cabeca": "Verso_ADO_2",
       "alternativa": 0,
       "corpo": [
         {
-          "t": "debaixo de um sol danado,"
+          "t": "Debaixo de um sol danado,"
         }
       ],
       "peso": 1,
-      "linha": 43
+      "linha": 225
     },
     {
-      "id": 27,
+      "id": 73,
       "cabeca": "Verso_ADO_2",
       "alternativa": 1,
       "corpo": [
         {
-          "t": "e o céu escuro e fechado,"
+          "t": "E o céu escuro e fechado,"
         }
       ],
       "peso": 1,
-      "linha": 43
+      "linha": 225
     },
     {
-      "id": 28,
+      "id": 74,
       "cabeca": "Verso_ADO_4",
       "alternativa": 0,
       "corpo": [
         {
-          "t": "procurando seu roçado,"
+          "t": "Procurando seu roçado,"
         }
       ],
       "peso": 1,
-      "linha": 44
+      "linha": 226
     },
     {
-      "id": 29,
+      "id": 75,
       "cabeca": "Verso_ADO_4",
       "alternativa": 1,
       "corpo": [
         {
-          "t": "muito sujo e assustado,"
+          "t": "Muito sujo e assustado,"
         }
       ],
       "peso": 1,
-      "linha": 44
+      "linha": 226
     },
     {
-      "id": 30,
+      "id": 76,
       "cabeca": "Verso_ADO_6",
       "alternativa": 0,
       "corpo": [
         {
-          "t": "foi bater num descampado."
+          "t": "Foi bater num descampado."
         }
       ],
       "peso": 1,
-      "linha": 45
+      "linha": 227
     },
     {
-      "id": 31,
+      "id": 77,
       "cabeca": "Verso_ADO_6",
       "alternativa": 1,
       "corpo": [
         {
-          "t": "foi dormir desconsolado."
+          "t": "Foi dormir desconsolado."
         }
       ],
       "peso": 1,
-      "linha": 45
+      "linha": 227
     },
     {
-      "id": 32,
-      "cabeca": "Apresenta",
+      "id": 78,
+      "cabeca": "Verso_IA_2",
       "alternativa": 0,
       "corpo": [
         {
-          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:"
+          "t": "No meio da ventania,"
         }
       ],
       "peso": 1,
-      "linha": 47
+      "linha": 230
     },
     {
-      "id": 33,
-      "cabeca": "Fecho",
+      "id": 79,
+      "cabeca": "Verso_IA_2",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Cantando uma cantoria,"
+        }
+      ],
+      "peso": 1,
+      "linha": 230
+    },
+    {
+      "id": 80,
+      "cabeca": "Verso_IA_4",
       "alternativa": 0,
       "corpo": [
         {
-          "t": "Quando o cantador parou \n o povo bateu a mão, \n e quem estava escutando \n guardou no seu coração. \n E agora eu volto ao meu causo \n que ficou sem conclusão."
+          "t": "Procurando companhia,"
         }
       ],
       "peso": 1,
-      "linha": 54
+      "linha": 231
     },
     {
-      "id": 34,
+      "id": 81,
+      "cabeca": "Verso_IA_4",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Pedindo a Santa Maria,"
+        }
+      ],
+      "peso": 1,
+      "linha": 231
+    },
+    {
+      "id": 82,
+      "cabeca": "Verso_IA_6",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "Sumiu na noite sombria."
+        }
+      ],
+      "peso": 1,
+      "linha": 232
+    },
+    {
+      "id": 83,
+      "cabeca": "Verso_IA_6",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Foi dormir na estrebaria."
+        }
+      ],
+      "peso": 1,
+      "linha": 232
+    },
+    {
+      "id": 84,
+      "cabeca": "Enfrentamento",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "Chegou no fim da jornada \n Valente como um soldado, \n Chamou para uma peleja \n De verso metrificado \n E cantou a noite inteira \n Até ser tudo acertado."
+        }
+      ],
+      "peso": 1,
+      "linha": 235
+    },
+    {
+      "id": 85,
+      "cabeca": "Enfrentamento",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Usou de toda a esperteza \n Que aprendera pela estrada, \n Fez uma grande arapuca \n Com quatro paus e mais nada; \n O resto vocês já sabem: \n Acabou numa risada."
+        }
+      ],
+      "peso": 1,
+      "linha": 241
+    },
+    {
+      "id": 86,
+      "cabeca": "Enfrentamento",
+      "alternativa": 2,
+      "corpo": [
+        {
+          "t": "Rezou para São José \n De terço na mão fechada, \n E o céu, de uma hora pra outra, \n Mandou chuva de enxurrada, \n Todo o mal que tinha a terra \n Sumiu na mesma levada."
+        }
+      ],
+      "peso": 1,
+      "linha": 247
+    },
+    {
+      "id": 87,
+      "cabeca": "Final",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "Voltou pra casa contente \n E o povo fez uma festa \n Com sanfona, com zabumba, \n Dançaram até a sesta, \n E quem passa por lá hoje \n Ainda escuta o que resta."
+        }
+      ],
+      "peso": 1,
+      "linha": 255
+    },
+    {
+      "id": 88,
+      "cabeca": "Final",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "E foi desde aquele dia \n Que o sertão voltou a cantar, \n E o nome da criatura \n Virou nome de lugar, \n E o povo jura até hoje \n Que a viu de noite passar."
+        }
+      ],
+      "peso": 1,
+      "linha": 261
+    },
+    {
+      "id": 89,
       "cabeca": "Despedida",
       "alternativa": 0,
       "corpo": [
         {
-          "t": "Aqui termino os meus versos \n do jeito que foi contado: \n quem gostou, que diga amém, \n quem não gostou, perdoado. \n E a moral desta peleja: \n "
+          "t": "Contei o que me contaram, \n Ouvi tudo noite e dia, \n Rimei do jeito que pude, \n Dei ao verso a melodia, \n E quem não gostou da rima \n Leia de novo outro dia."
+        }
+      ],
+      "peso": 1,
+      "linha": 270
+    },
+    {
+      "id": 90,
+      "cabeca": "Despedida",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Aqui termina a história \n Que lhes contei com paixão; \n Se gostou, compre o folheto \n Por apenas um tostão; \n Se não gostou, paciência: \n Dê de presente a um irmão."
+        }
+      ],
+      "peso": 1,
+      "linha": 276
+    },
+    {
+      "id": 91,
+      "cabeca": "Despedida",
+      "alternativa": 2,
+      "corpo": [
+        {
+          "t": "Aqui termino os meus versos \n Do jeito que foi contado: \n Quem gostou, que diga amém, \n Quem não gostou, perdoado. \n E a moral desta peleja: \n "
         },
         {
           "nt": "Moral"
         }
       ],
       "peso": 1,
-      "linha": 61
+      "linha": 282
     },
     {
-      "id": 35,
+      "id": 92,
       "cabeca": "Moral",
       "alternativa": 0,
       "corpo": [
         {
-          "t": "não perde quem tem cuidado."
+          "t": "Não perde quem tem cuidado."
         }
       ],
       "peso": 1,
-      "linha": 67
+      "linha": 290
     },
     {
-      "id": 36,
+      "id": 93,
       "cabeca": "Moral",
       "alternativa": 1,
       "corpo": [
         {
-          "t": "quem corre fica cansado."
+          "t": "Quem corre fica cansado."
         }
       ],
       "peso": 1,
-      "linha": 67
+      "linha": 290
     }
   ],
   "passos": [
@@ -648,12 +1446,12 @@
       "n": 2,
       "acao": "expandir",
       "no": 1,
-      "regra": 2,
-      "probabilidade": 0.3333,
+      "regra": 3,
+      "probabilidade": 0.1667,
       "profundidade": 1,
       "pilha": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -687,7 +1485,7 @@
       "saida": "",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -720,7 +1518,7 @@
       "n": 3,
       "acao": "emitir",
       "no": 8,
-      "terminal": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+      "terminal": "A PELEJA DO SERTÃO \n\n",
       "profundidade": 2,
       "pilha": [
         {
@@ -751,10 +1549,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+      "saida": "A PELEJA DO SERTÃO \n\n",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -814,10 +1612,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n ",
+      "saida": "A PELEJA DO SERTÃO \n\n ",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -850,12 +1648,12 @@
       "n": 5,
       "acao": "expandir",
       "no": 3,
-      "regra": 3,
-      "probabilidade": 1.0,
+      "regra": 7,
+      "probabilidade": 0.25,
       "profundidade": 1,
       "pilha": [
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -878,10 +1676,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n ",
+      "saida": "A PELEJA DO SERTÃO \n\n ",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -889,7 +1687,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -914,7 +1712,7 @@
       "n": 6,
       "acao": "emitir",
       "no": 9,
-      "terminal": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+      "terminal": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
       "profundidade": 2,
       "pilha": [
         {
@@ -937,10 +1735,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -948,7 +1746,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -992,10 +1790,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n ",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão. \n\n ",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -1003,7 +1801,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -1029,28 +1827,52 @@
       "acao": "expandir",
       "no": 5,
       "regra": 5,
-      "probabilidade": 0.25,
+      "probabilidade": 1.0,
       "profundidade": 1,
       "pilha": [
         {
-          "nt": "Apresenta",
+          "nt": "Apresentacao",
           "no": 10
         },
         {
-          "t": " \n « \n ",
+          "t": " \n\n ",
           "no": 11
         },
         {
-          "nt": "Causo",
+          "nt": "Conflito",
           "no": 12
         },
         {
-          "t": " \n » \n ",
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -1064,10 +1886,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n ",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão. \n\n ",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -1075,7 +1897,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -1083,24 +1905,48 @@
           "no": 4
         },
         {
-          "nt": "Apresenta",
+          "nt": "Apresentacao",
           "no": 10
         },
         {
-          "t": " \n « \n ",
+          "t": " \n\n ",
           "no": 11
         },
         {
-          "nt": "Causo",
+          "nt": "Conflito",
           "no": 12
         },
         {
-          "t": " \n » \n ",
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -1116,29 +1962,65 @@
       "n": 9,
       "acao": "expandir",
       "no": 10,
-      "regra": 32,
-      "probabilidade": 1.0,
+      "regra": 17,
+      "probabilidade": 0.3333,
       "profundidade": 2,
       "pilha": [
         {
-          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
-          "no": 15
+          "nt": "LugarVerso",
+          "no": 21
         },
         {
-          "t": " \n « \n ",
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "nt": "Nome",
+          "no": 23
+        },
+        {
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
+        },
+        {
+          "t": " \n\n ",
           "no": 11
         },
         {
-          "nt": "Causo",
+          "nt": "Conflito",
           "no": 12
         },
         {
-          "t": " \n » \n ",
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -1152,10 +2034,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n ",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão. \n\n ",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -1163,7 +2045,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -1171,24 +2053,60 @@
           "no": 4
         },
         {
-          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
-          "no": 15
+          "nt": "LugarVerso",
+          "no": 21
         },
         {
-          "t": " \n « \n ",
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "nt": "Nome",
+          "no": 23
+        },
+        {
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
+        },
+        {
+          "t": " \n\n ",
           "no": 11
         },
         {
-          "nt": "Causo",
+          "nt": "Conflito",
           "no": 12
         },
         {
-          "t": " \n » \n ",
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -1202,26 +2120,67 @@
     },
     {
       "n": 10,
-      "acao": "emitir",
-      "no": 15,
-      "terminal": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
+      "acao": "expandir",
+      "no": 21,
+      "regra": 15,
+      "probabilidade": 0.3333,
       "profundidade": 3,
       "pilha": [
         {
-          "t": " \n « \n ",
+          "t": "Nas bandas do Seridó",
+          "no": 25
+        },
+        {
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "nt": "Nome",
+          "no": 23
+        },
+        {
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
+        },
+        {
+          "t": " \n\n ",
           "no": 11
         },
         {
-          "nt": "Causo",
+          "nt": "Conflito",
           "no": 12
         },
         {
-          "t": " \n » \n ",
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -1235,10 +2194,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão. \n\n ",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -1246,7 +2205,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -1254,24 +2213,60 @@
           "no": 4
         },
         {
-          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
-          "no": 15
+          "t": "Nas bandas do Seridó",
+          "no": 25
         },
         {
-          "t": " \n « \n ",
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "nt": "Nome",
+          "no": 23
+        },
+        {
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
+        },
+        {
+          "t": " \n\n ",
           "no": 11
         },
         {
-          "nt": "Causo",
+          "nt": "Conflito",
           "no": 12
         },
         {
-          "t": " \n » \n ",
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -1286,21 +2281,61 @@
     {
       "n": 11,
       "acao": "emitir",
-      "no": 11,
-      "terminal": " \n « \n ",
-      "profundidade": 2,
+      "no": 25,
+      "terminal": "Nas bandas do Seridó",
+      "profundidade": 4,
       "pilha": [
         {
-          "nt": "Causo",
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "nt": "Nome",
+          "no": 23
+        },
+        {
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
+        },
+        {
+          "t": " \n\n ",
+          "no": 11
+        },
+        {
+          "nt": "Conflito",
           "no": 12
         },
         {
-          "t": " \n » \n ",
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -1314,10 +2349,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão: \n « \n ",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão. \n\n Nas bandas do Seridó",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -1325,7 +2360,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -1333,24 +2368,60 @@
           "no": 4
         },
         {
-          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
-          "no": 15
+          "t": "Nas bandas do Seridó",
+          "no": 25
         },
         {
-          "t": " \n « \n ",
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "nt": "Nome",
+          "no": 23
+        },
+        {
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
+        },
+        {
+          "t": " \n\n ",
           "no": 11
         },
         {
-          "nt": "Causo",
+          "nt": "Conflito",
           "no": 12
         },
         {
-          "t": " \n » \n ",
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -1364,23 +2435,58 @@
     },
     {
       "n": 12,
-      "acao": "expandir",
-      "no": 12,
-      "regra": 4,
-      "probabilidade": 0.75,
-      "profundidade": 2,
+      "acao": "emitir",
+      "no": 22,
+      "terminal": " \n Morava uma criatura \n Por nome de ",
+      "profundidade": 3,
       "pilha": [
         {
-          "nt": "Estrofe",
-          "no": 16
+          "nt": "Nome",
+          "no": 23
         },
         {
-          "t": " \n » \n ",
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
+        },
+        {
+          "t": " \n\n ",
+          "no": 11
+        },
+        {
+          "nt": "Conflito",
+          "no": 12
+        },
+        {
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -1394,10 +2500,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão: \n « \n ",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão. \n\n Nas bandas do Seridó \n Morava uma criatura \n Por nome de ",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -1405,7 +2511,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -1413,24 +2519,60 @@
           "no": 4
         },
         {
-          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
-          "no": 15
+          "t": "Nas bandas do Seridó",
+          "no": 25
         },
         {
-          "t": " \n « \n ",
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "nt": "Nome",
+          "no": 23
+        },
+        {
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
+        },
+        {
+          "t": " \n\n ",
           "no": 11
         },
         {
-          "nt": "Estrofe",
-          "no": 16
+          "nt": "Conflito",
+          "no": 12
         },
         {
-          "t": " \n » \n ",
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -1445,22 +2587,58 @@
     {
       "n": 13,
       "acao": "expandir",
-      "no": 16,
-      "regra": 6,
-      "probabilidade": 0.5,
+      "no": 23,
+      "regra": 11,
+      "probabilidade": 0.25,
       "profundidade": 3,
       "pilha": [
         {
-          "nt": "Sextilha_ÃO",
-          "no": 17
+          "t": "Chica Lima",
+          "no": 26
         },
         {
-          "t": " \n » \n ",
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
+        },
+        {
+          "t": " \n\n ",
+          "no": 11
+        },
+        {
+          "nt": "Conflito",
+          "no": 12
+        },
+        {
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -1474,10 +2652,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão: \n « \n ",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão. \n\n Nas bandas do Seridó \n Morava uma criatura \n Por nome de ",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -1485,7 +2663,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -1493,24 +2671,60 @@
           "no": 4
         },
         {
-          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
-          "no": 15
+          "t": "Nas bandas do Seridó",
+          "no": 25
         },
         {
-          "t": " \n « \n ",
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "t": "Chica Lima",
+          "no": 26
+        },
+        {
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
+        },
+        {
+          "t": " \n\n ",
           "no": 11
         },
         {
-          "nt": "Sextilha_ÃO",
-          "no": 17
+          "nt": "Conflito",
+          "no": 12
         },
         {
-          "t": " \n » \n ",
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -1524,63 +2738,54 @@
     },
     {
       "n": 14,
-      "acao": "expandir",
-      "no": 17,
-      "regra": 8,
-      "probabilidade": 1.0,
+      "acao": "emitir",
+      "no": 26,
+      "terminal": "Chica Lima",
       "profundidade": 4,
       "pilha": [
         {
-          "nt": "Verso_1",
-          "no": 18
-        },
-        {
-          "t": " \n ",
-          "no": 19
-        },
-        {
-          "nt": "Verso_ÃO_2",
-          "no": 20
-        },
-        {
-          "t": " \n ",
-          "no": 21
-        },
-        {
-          "nt": "Verso_3",
-          "no": 22
-        },
-        {
-          "t": " \n ",
-          "no": 23
-        },
-        {
-          "nt": "Verso_ÃO_4",
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
           "no": 24
         },
         {
-          "t": " \n ",
-          "no": 25
+          "t": " \n\n ",
+          "no": 11
         },
         {
-          "nt": "Verso_5",
-          "no": 26
+          "nt": "Conflito",
+          "no": 12
         },
         {
-          "t": " \n ",
-          "no": 27
-        },
-        {
-          "nt": "Verso_ÃO_6",
-          "no": 28
-        },
-        {
-          "t": " \n » \n ",
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -1594,10 +2799,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão: \n « \n ",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão. \n\n Nas bandas do Seridó \n Morava uma criatura \n Por nome de Chica Lima",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -1605,7 +2810,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -1613,64 +2818,60 @@
           "no": 4
         },
         {
-          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
-          "no": 15
-        },
-        {
-          "t": " \n « \n ",
-          "no": 11
-        },
-        {
-          "nt": "Verso_1",
-          "no": 18
-        },
-        {
-          "t": " \n ",
-          "no": 19
-        },
-        {
-          "nt": "Verso_ÃO_2",
-          "no": 20
-        },
-        {
-          "t": " \n ",
-          "no": 21
-        },
-        {
-          "nt": "Verso_3",
-          "no": 22
-        },
-        {
-          "t": " \n ",
-          "no": 23
-        },
-        {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
+          "t": "Nas bandas do Seridó",
           "no": 25
         },
         {
-          "nt": "Verso_5",
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "t": "Chica Lima",
           "no": 26
         },
         {
-          "t": " \n ",
-          "no": 27
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
         },
         {
-          "nt": "Verso_ÃO_6",
-          "no": 28
+          "t": " \n\n ",
+          "no": 11
         },
         {
-          "t": " \n » \n ",
+          "nt": "Conflito",
+          "no": 12
+        },
+        {
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -1684,63 +2885,50 @@
     },
     {
       "n": 15,
-      "acao": "expandir",
-      "no": 18,
-      "regra": 11,
-      "probabilidade": 0.5,
-      "profundidade": 5,
+      "acao": "emitir",
+      "no": 24,
+      "terminal": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+      "profundidade": 3,
       "pilha": [
         {
-          "t": "Quando a lua apareceu,",
-          "no": 29
+          "t": " \n\n ",
+          "no": 11
         },
         {
-          "t": " \n ",
-          "no": 19
+          "nt": "Conflito",
+          "no": 12
         },
         {
-          "nt": "Verso_ÃO_2",
-          "no": 20
-        },
-        {
-          "t": " \n ",
-          "no": 21
-        },
-        {
-          "nt": "Verso_3",
-          "no": 22
-        },
-        {
-          "t": " \n ",
-          "no": 23
-        },
-        {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
-          "no": 25
-        },
-        {
-          "nt": "Verso_5",
-          "no": 26
-        },
-        {
-          "t": " \n ",
-          "no": 27
-        },
-        {
-          "nt": "Verso_ÃO_6",
-          "no": 28
-        },
-        {
-          "t": " \n » \n ",
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -1754,10 +2942,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão: \n « \n ",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão. \n\n Nas bandas do Seridó \n Morava uma criatura \n Por nome de Chica Lima, \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -1765,7 +2953,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -1773,64 +2961,60 @@
           "no": 4
         },
         {
-          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
-          "no": 15
-        },
-        {
-          "t": " \n « \n ",
-          "no": 11
-        },
-        {
-          "t": "Quando a lua apareceu,",
-          "no": 29
-        },
-        {
-          "t": " \n ",
-          "no": 19
-        },
-        {
-          "nt": "Verso_ÃO_2",
-          "no": 20
-        },
-        {
-          "t": " \n ",
-          "no": 21
-        },
-        {
-          "nt": "Verso_3",
-          "no": 22
-        },
-        {
-          "t": " \n ",
-          "no": 23
-        },
-        {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
+          "t": "Nas bandas do Seridó",
           "no": 25
         },
         {
-          "nt": "Verso_5",
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "t": "Chica Lima",
           "no": 26
         },
         {
-          "t": " \n ",
-          "no": 27
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
         },
         {
-          "nt": "Verso_ÃO_6",
-          "no": 28
+          "t": " \n\n ",
+          "no": 11
         },
         {
-          "t": " \n » \n ",
+          "nt": "Conflito",
+          "no": 12
+        },
+        {
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -1845,57 +3029,45 @@
     {
       "n": 16,
       "acao": "emitir",
-      "no": 29,
-      "terminal": "Quando a lua apareceu,",
-      "profundidade": 6,
+      "no": 11,
+      "terminal": " \n\n ",
+      "profundidade": 2,
       "pilha": [
         {
-          "t": " \n ",
-          "no": 19
+          "nt": "Conflito",
+          "no": 12
         },
         {
-          "nt": "Verso_ÃO_2",
-          "no": 20
-        },
-        {
-          "t": " \n ",
-          "no": 21
-        },
-        {
-          "nt": "Verso_3",
-          "no": 22
-        },
-        {
-          "t": " \n ",
-          "no": 23
-        },
-        {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
-          "no": 25
-        },
-        {
-          "nt": "Verso_5",
-          "no": 26
-        },
-        {
-          "t": " \n ",
-          "no": 27
-        },
-        {
-          "nt": "Verso_ÃO_6",
-          "no": 28
-        },
-        {
-          "t": " \n » \n ",
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -1909,10 +3081,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão: \n « \n Quando a lua apareceu,",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão. \n\n Nas bandas do Seridó \n Morava uma criatura \n Por nome de Chica Lima, \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura. \n\n ",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -1920,7 +3092,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -1928,64 +3100,60 @@
           "no": 4
         },
         {
-          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
-          "no": 15
-        },
-        {
-          "t": " \n « \n ",
-          "no": 11
-        },
-        {
-          "t": "Quando a lua apareceu,",
-          "no": 29
-        },
-        {
-          "t": " \n ",
-          "no": 19
-        },
-        {
-          "nt": "Verso_ÃO_2",
-          "no": 20
-        },
-        {
-          "t": " \n ",
-          "no": 21
-        },
-        {
-          "nt": "Verso_3",
-          "no": 22
-        },
-        {
-          "t": " \n ",
-          "no": 23
-        },
-        {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
+          "t": "Nas bandas do Seridó",
           "no": 25
         },
         {
-          "nt": "Verso_5",
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "t": "Chica Lima",
           "no": 26
         },
         {
-          "t": " \n ",
-          "no": 27
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
         },
         {
-          "nt": "Verso_ÃO_6",
-          "no": 28
+          "t": " \n\n ",
+          "no": 11
         },
         {
-          "t": " \n » \n ",
+          "nt": "Conflito",
+          "no": 12
+        },
+        {
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -1999,54 +3167,47 @@
     },
     {
       "n": 17,
-      "acao": "emitir",
-      "no": 19,
-      "terminal": " \n ",
-      "profundidade": 5,
+      "acao": "expandir",
+      "no": 12,
+      "regra": 22,
+      "probabilidade": 0.3333,
+      "profundidade": 2,
       "pilha": [
         {
-          "nt": "Verso_ÃO_2",
-          "no": 20
-        },
-        {
-          "t": " \n ",
-          "no": 21
-        },
-        {
-          "nt": "Verso_3",
-          "no": 22
-        },
-        {
-          "t": " \n ",
-          "no": 23
-        },
-        {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
-          "no": 25
-        },
-        {
-          "nt": "Verso_5",
-          "no": 26
-        },
-        {
-          "t": " \n ",
+          "t": "Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar.",
           "no": 27
         },
         {
-          "nt": "Verso_ÃO_6",
-          "no": 28
-        },
-        {
-          "t": " \n » \n ",
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -2060,10 +3221,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão: \n « \n Quando a lua apareceu, \n ",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão. \n\n Nas bandas do Seridó \n Morava uma criatura \n Por nome de Chica Lima, \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura. \n\n ",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -2071,7 +3232,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -2079,64 +3240,60 @@
           "no": 4
         },
         {
-          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
-          "no": 15
-        },
-        {
-          "t": " \n « \n ",
-          "no": 11
-        },
-        {
-          "t": "Quando a lua apareceu,",
-          "no": 29
-        },
-        {
-          "t": " \n ",
-          "no": 19
-        },
-        {
-          "nt": "Verso_ÃO_2",
-          "no": 20
-        },
-        {
-          "t": " \n ",
-          "no": 21
-        },
-        {
-          "nt": "Verso_3",
-          "no": 22
-        },
-        {
-          "t": " \n ",
-          "no": 23
-        },
-        {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
+          "t": "Nas bandas do Seridó",
           "no": 25
         },
         {
-          "nt": "Verso_5",
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "t": "Chica Lima",
           "no": 26
         },
         {
-          "t": " \n ",
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
+        },
+        {
+          "t": " \n\n ",
+          "no": 11
+        },
+        {
+          "t": "Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar.",
           "no": 27
         },
         {
-          "nt": "Verso_ÃO_6",
-          "no": 28
-        },
-        {
-          "t": " \n » \n ",
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -2150,55 +3307,42 @@
     },
     {
       "n": 18,
-      "acao": "expandir",
-      "no": 20,
-      "regra": 20,
-      "probabilidade": 0.5,
-      "profundidade": 5,
+      "acao": "emitir",
+      "no": 27,
+      "terminal": "Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar.",
+      "profundidade": 3,
       "pilha": [
         {
-          "t": "ventava forte no chão,",
-          "no": 30
-        },
-        {
-          "t": " \n ",
-          "no": 21
-        },
-        {
-          "nt": "Verso_3",
-          "no": 22
-        },
-        {
-          "t": " \n ",
-          "no": 23
-        },
-        {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
-          "no": 25
-        },
-        {
-          "nt": "Verso_5",
-          "no": 26
-        },
-        {
-          "t": " \n ",
-          "no": 27
-        },
-        {
-          "nt": "Verso_ÃO_6",
-          "no": 28
-        },
-        {
-          "t": " \n » \n ",
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -2212,10 +3356,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão: \n « \n Quando a lua apareceu, \n ",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão. \n\n Nas bandas do Seridó \n Morava uma criatura \n Por nome de Chica Lima, \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura. \n\n Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar.",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -2223,7 +3367,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -2231,64 +3375,60 @@
           "no": 4
         },
         {
-          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
-          "no": 15
-        },
-        {
-          "t": " \n « \n ",
-          "no": 11
-        },
-        {
-          "t": "Quando a lua apareceu,",
-          "no": 29
-        },
-        {
-          "t": " \n ",
-          "no": 19
-        },
-        {
-          "t": "ventava forte no chão,",
-          "no": 30
-        },
-        {
-          "t": " \n ",
-          "no": 21
-        },
-        {
-          "nt": "Verso_3",
-          "no": 22
-        },
-        {
-          "t": " \n ",
-          "no": 23
-        },
-        {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
+          "t": "Nas bandas do Seridó",
           "no": 25
         },
         {
-          "nt": "Verso_5",
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "t": "Chica Lima",
           "no": 26
         },
         {
-          "t": " \n ",
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
+        },
+        {
+          "t": " \n\n ",
+          "no": 11
+        },
+        {
+          "t": "Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar.",
           "no": 27
         },
         {
-          "nt": "Verso_ÃO_6",
-          "no": 28
-        },
-        {
-          "t": " \n » \n ",
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -2303,49 +3443,37 @@
     {
       "n": 19,
       "acao": "emitir",
-      "no": 30,
-      "terminal": "ventava forte no chão,",
-      "profundidade": 6,
+      "no": 13,
+      "terminal": " \n\n ",
+      "profundidade": 2,
       "pilha": [
         {
-          "t": " \n ",
-          "no": 21
-        },
-        {
-          "nt": "Verso_3",
-          "no": 22
-        },
-        {
-          "t": " \n ",
-          "no": 23
-        },
-        {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
-          "no": 25
-        },
-        {
-          "nt": "Verso_5",
-          "no": 26
-        },
-        {
-          "t": " \n ",
-          "no": 27
-        },
-        {
-          "nt": "Verso_ÃO_6",
-          "no": 28
-        },
-        {
-          "t": " \n » \n ",
-          "no": 13
-        },
-        {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -2359,10 +3487,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão: \n « \n Quando a lua apareceu, \n ventava forte no chão,",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão. \n\n Nas bandas do Seridó \n Morava uma criatura \n Por nome de Chica Lima, \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura. \n\n Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar. \n\n ",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -2370,7 +3498,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -2378,64 +3506,60 @@
           "no": 4
         },
         {
-          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
-          "no": 15
-        },
-        {
-          "t": " \n « \n ",
-          "no": 11
-        },
-        {
-          "t": "Quando a lua apareceu,",
-          "no": 29
-        },
-        {
-          "t": " \n ",
-          "no": 19
-        },
-        {
-          "t": "ventava forte no chão,",
-          "no": 30
-        },
-        {
-          "t": " \n ",
-          "no": 21
-        },
-        {
-          "nt": "Verso_3",
-          "no": 22
-        },
-        {
-          "t": " \n ",
-          "no": 23
-        },
-        {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
+          "t": "Nas bandas do Seridó",
           "no": 25
         },
         {
-          "nt": "Verso_5",
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "t": "Chica Lima",
           "no": 26
         },
         {
-          "t": " \n ",
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
+        },
+        {
+          "t": " \n\n ",
+          "no": 11
+        },
+        {
+          "t": "Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar.",
           "no": 27
         },
         {
-          "nt": "Verso_ÃO_6",
-          "no": 28
-        },
-        {
-          "t": " \n » \n ",
+          "t": " \n\n ",
           "no": 13
         },
         {
-          "nt": "Fecho",
+          "nt": "Partida",
           "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -2449,46 +3573,79 @@
     },
     {
       "n": 20,
-      "acao": "emitir",
-      "no": 21,
-      "terminal": " \n ",
-      "profundidade": 5,
+      "acao": "expandir",
+      "no": 14,
+      "regra": 23,
+      "probabilidade": 0.6667,
+      "profundidade": 2,
       "pilha": [
         {
-          "nt": "Verso_3",
-          "no": 22
-        },
-        {
-          "t": " \n ",
-          "no": 23
-        },
-        {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
-          "no": 25
-        },
-        {
-          "nt": "Verso_5",
-          "no": 26
-        },
-        {
-          "t": " \n ",
-          "no": 27
-        },
-        {
-          "nt": "Verso_ÃO_6",
+          "nt": "Partida_1",
           "no": 28
         },
         {
-          "t": " \n » \n ",
-          "no": 13
+          "t": " \n ",
+          "no": 29
         },
         {
-          "nt": "Fecho",
-          "no": 14
+          "nt": "Partida_ÃO_2",
+          "no": 30
+        },
+        {
+          "t": " \n ",
+          "no": 31
+        },
+        {
+          "nt": "Partida_3",
+          "no": 32
+        },
+        {
+          "t": " \n ",
+          "no": 33
+        },
+        {
+          "nt": "Partida_ÃO_4",
+          "no": 34
+        },
+        {
+          "t": " \n ",
+          "no": 35
+        },
+        {
+          "nt": "Partida_5",
+          "no": 36
+        },
+        {
+          "t": " \n ",
+          "no": 37
+        },
+        {
+          "nt": "Partida_ÃO_6",
+          "no": 38
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -2502,10 +3659,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão: \n « \n Quando a lua apareceu, \n ventava forte no chão, \n ",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão. \n\n Nas bandas do Seridó \n Morava uma criatura \n Por nome de Chica Lima, \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura. \n\n Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar. \n\n ",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -2513,7 +3670,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -2521,64 +3678,100 @@
           "no": 4
         },
         {
-          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
-          "no": 15
+          "t": "Nas bandas do Seridó",
+          "no": 25
         },
         {
-          "t": " \n « \n ",
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "t": "Chica Lima",
+          "no": 26
+        },
+        {
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
+        },
+        {
+          "t": " \n\n ",
           "no": 11
         },
         {
-          "t": "Quando a lua apareceu,",
-          "no": 29
+          "t": "Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar.",
+          "no": 27
+        },
+        {
+          "t": " \n\n ",
+          "no": 13
+        },
+        {
+          "nt": "Partida_1",
+          "no": 28
         },
         {
           "t": " \n ",
-          "no": 19
+          "no": 29
         },
         {
-          "t": "ventava forte no chão,",
+          "nt": "Partida_ÃO_2",
           "no": 30
         },
         {
           "t": " \n ",
-          "no": 21
+          "no": 31
         },
         {
-          "nt": "Verso_3",
-          "no": 22
-        },
-        {
-          "t": " \n ",
-          "no": 23
-        },
-        {
-          "nt": "Verso_ÃO_4",
-          "no": 24
+          "nt": "Partida_3",
+          "no": 32
         },
         {
           "t": " \n ",
-          "no": 25
+          "no": 33
         },
         {
-          "nt": "Verso_5",
-          "no": 26
+          "nt": "Partida_ÃO_4",
+          "no": 34
         },
         {
           "t": " \n ",
-          "no": 27
+          "no": 35
         },
         {
-          "nt": "Verso_ÃO_6",
-          "no": 28
+          "nt": "Partida_5",
+          "no": 36
         },
         {
-          "t": " \n » \n ",
-          "no": 13
+          "t": " \n ",
+          "no": 37
         },
         {
-          "nt": "Fecho",
-          "no": 14
+          "nt": "Partida_ÃO_6",
+          "no": 38
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -2593,50 +3786,78 @@
     {
       "n": 21,
       "acao": "expandir",
-      "no": 22,
-      "regra": 13,
+      "no": 28,
+      "regra": 26,
       "probabilidade": 0.5,
-      "profundidade": 5,
+      "profundidade": 3,
       "pilha": [
         {
-          "nt": "Bicho",
+          "t": "Arrumou sua sacola,",
+          "no": 39
+        },
+        {
+          "t": " \n ",
+          "no": 29
+        },
+        {
+          "nt": "Partida_ÃO_2",
+          "no": 30
+        },
+        {
+          "t": " \n ",
           "no": 31
         },
         {
-          "t": " subiu na serra",
+          "nt": "Partida_3",
           "no": 32
         },
         {
           "t": " \n ",
-          "no": 23
+          "no": 33
         },
         {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
-          "no": 25
-        },
-        {
-          "nt": "Verso_5",
-          "no": 26
+          "nt": "Partida_ÃO_4",
+          "no": 34
         },
         {
           "t": " \n ",
-          "no": 27
+          "no": 35
         },
         {
-          "nt": "Verso_ÃO_6",
-          "no": 28
+          "nt": "Partida_5",
+          "no": 36
         },
         {
-          "t": " \n » \n ",
-          "no": 13
+          "t": " \n ",
+          "no": 37
         },
         {
-          "nt": "Fecho",
-          "no": 14
+          "nt": "Partida_ÃO_6",
+          "no": 38
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -2650,10 +3871,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão: \n « \n Quando a lua apareceu, \n ventava forte no chão, \n ",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão. \n\n Nas bandas do Seridó \n Morava uma criatura \n Por nome de Chica Lima, \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura. \n\n Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar. \n\n ",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -2661,7 +3882,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -2669,68 +3890,100 @@
           "no": 4
         },
         {
-          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
-          "no": 15
+          "t": "Nas bandas do Seridó",
+          "no": 25
         },
         {
-          "t": " \n « \n ",
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "t": "Chica Lima",
+          "no": 26
+        },
+        {
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
+        },
+        {
+          "t": " \n\n ",
           "no": 11
         },
         {
-          "t": "Quando a lua apareceu,",
-          "no": 29
+          "t": "Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar.",
+          "no": 27
+        },
+        {
+          "t": " \n\n ",
+          "no": 13
+        },
+        {
+          "t": "Arrumou sua sacola,",
+          "no": 39
         },
         {
           "t": " \n ",
-          "no": 19
+          "no": 29
         },
         {
-          "t": "ventava forte no chão,",
+          "nt": "Partida_ÃO_2",
           "no": 30
         },
         {
           "t": " \n ",
-          "no": 21
-        },
-        {
-          "nt": "Bicho",
           "no": 31
         },
         {
-          "t": " subiu na serra",
+          "nt": "Partida_3",
           "no": 32
         },
         {
           "t": " \n ",
-          "no": 23
+          "no": 33
         },
         {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
-          "no": 25
-        },
-        {
-          "nt": "Verso_5",
-          "no": 26
+          "nt": "Partida_ÃO_4",
+          "no": 34
         },
         {
           "t": " \n ",
-          "no": 27
+          "no": 35
         },
         {
-          "nt": "Verso_ÃO_6",
-          "no": 28
+          "nt": "Partida_5",
+          "no": 36
         },
         {
-          "t": " \n » \n ",
-          "no": 13
+          "t": " \n ",
+          "no": 37
         },
         {
-          "nt": "Fecho",
-          "no": 14
+          "nt": "Partida_ÃO_6",
+          "no": 38
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -2744,51 +3997,74 @@
     },
     {
       "n": 22,
-      "acao": "expandir",
-      "no": 31,
-      "regra": 16,
-      "probabilidade": 0.25,
-      "profundidade": 6,
+      "acao": "emitir",
+      "no": 39,
+      "terminal": "Arrumou sua sacola,",
+      "profundidade": 4,
       "pilha": [
         {
-          "t": "o bode",
-          "no": 33
+          "t": " \n ",
+          "no": 29
         },
         {
-          "t": " subiu na serra",
+          "nt": "Partida_ÃO_2",
+          "no": 30
+        },
+        {
+          "t": " \n ",
+          "no": 31
+        },
+        {
+          "nt": "Partida_3",
           "no": 32
         },
         {
           "t": " \n ",
-          "no": 23
+          "no": 33
         },
         {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
-          "no": 25
-        },
-        {
-          "nt": "Verso_5",
-          "no": 26
+          "nt": "Partida_ÃO_4",
+          "no": 34
         },
         {
           "t": " \n ",
-          "no": 27
+          "no": 35
         },
         {
-          "nt": "Verso_ÃO_6",
-          "no": 28
+          "nt": "Partida_5",
+          "no": 36
         },
         {
-          "t": " \n » \n ",
-          "no": 13
+          "t": " \n ",
+          "no": 37
         },
         {
-          "nt": "Fecho",
-          "no": 14
+          "nt": "Partida_ÃO_6",
+          "no": 38
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -2802,10 +4078,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão: \n « \n Quando a lua apareceu, \n ventava forte no chão, \n ",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão. \n\n Nas bandas do Seridó \n Morava uma criatura \n Por nome de Chica Lima, \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura. \n\n Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar. \n\n Arrumou sua sacola,",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -2813,7 +4089,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -2821,68 +4097,100 @@
           "no": 4
         },
         {
-          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
-          "no": 15
+          "t": "Nas bandas do Seridó",
+          "no": 25
         },
         {
-          "t": " \n « \n ",
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "t": "Chica Lima",
+          "no": 26
+        },
+        {
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
+        },
+        {
+          "t": " \n\n ",
           "no": 11
         },
         {
-          "t": "Quando a lua apareceu,",
-          "no": 29
+          "t": "Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar.",
+          "no": 27
+        },
+        {
+          "t": " \n\n ",
+          "no": 13
+        },
+        {
+          "t": "Arrumou sua sacola,",
+          "no": 39
         },
         {
           "t": " \n ",
-          "no": 19
+          "no": 29
         },
         {
-          "t": "ventava forte no chão,",
+          "nt": "Partida_ÃO_2",
           "no": 30
         },
         {
           "t": " \n ",
-          "no": 21
+          "no": 31
         },
         {
-          "t": "o bode",
-          "no": 33
-        },
-        {
-          "t": " subiu na serra",
+          "nt": "Partida_3",
           "no": 32
         },
         {
           "t": " \n ",
-          "no": 23
+          "no": 33
         },
         {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
-          "no": 25
-        },
-        {
-          "nt": "Verso_5",
-          "no": 26
+          "nt": "Partida_ÃO_4",
+          "no": 34
         },
         {
           "t": " \n ",
-          "no": 27
+          "no": 35
         },
         {
-          "nt": "Verso_ÃO_6",
-          "no": 28
+          "nt": "Partida_5",
+          "no": 36
         },
         {
-          "t": " \n » \n ",
-          "no": 13
+          "t": " \n ",
+          "no": 37
         },
         {
-          "nt": "Fecho",
-          "no": 14
+          "nt": "Partida_ÃO_6",
+          "no": 38
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -2897,45 +4205,69 @@
     {
       "n": 23,
       "acao": "emitir",
-      "no": 33,
-      "terminal": "o bode",
-      "profundidade": 7,
+      "no": 29,
+      "terminal": " \n ",
+      "profundidade": 3,
       "pilha": [
         {
-          "t": " subiu na serra",
+          "nt": "Partida_ÃO_2",
+          "no": 30
+        },
+        {
+          "t": " \n ",
+          "no": 31
+        },
+        {
+          "nt": "Partida_3",
           "no": 32
         },
         {
           "t": " \n ",
-          "no": 23
+          "no": 33
         },
         {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
-          "no": 25
-        },
-        {
-          "nt": "Verso_5",
-          "no": 26
+          "nt": "Partida_ÃO_4",
+          "no": 34
         },
         {
           "t": " \n ",
-          "no": 27
+          "no": 35
         },
         {
-          "nt": "Verso_ÃO_6",
-          "no": 28
+          "nt": "Partida_5",
+          "no": 36
         },
         {
-          "t": " \n » \n ",
-          "no": 13
+          "t": " \n ",
+          "no": 37
         },
         {
-          "nt": "Fecho",
-          "no": 14
+          "nt": "Partida_ÃO_6",
+          "no": 38
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -2949,10 +4281,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão: \n « \n Quando a lua apareceu, \n ventava forte no chão, \n o bode",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão. \n\n Nas bandas do Seridó \n Morava uma criatura \n Por nome de Chica Lima, \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura. \n\n Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar. \n\n Arrumou sua sacola, \n ",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -2960,7 +4292,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -2968,68 +4300,100 @@
           "no": 4
         },
         {
-          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
-          "no": 15
+          "t": "Nas bandas do Seridó",
+          "no": 25
         },
         {
-          "t": " \n « \n ",
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "t": "Chica Lima",
+          "no": 26
+        },
+        {
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
+        },
+        {
+          "t": " \n\n ",
           "no": 11
         },
         {
-          "t": "Quando a lua apareceu,",
-          "no": 29
+          "t": "Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar.",
+          "no": 27
+        },
+        {
+          "t": " \n\n ",
+          "no": 13
+        },
+        {
+          "t": "Arrumou sua sacola,",
+          "no": 39
         },
         {
           "t": " \n ",
-          "no": 19
+          "no": 29
         },
         {
-          "t": "ventava forte no chão,",
+          "nt": "Partida_ÃO_2",
           "no": 30
         },
         {
           "t": " \n ",
-          "no": 21
+          "no": 31
         },
         {
-          "t": "o bode",
-          "no": 33
-        },
-        {
-          "t": " subiu na serra",
+          "nt": "Partida_3",
           "no": 32
         },
         {
           "t": " \n ",
-          "no": 23
+          "no": 33
         },
         {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
-          "no": 25
-        },
-        {
-          "nt": "Verso_5",
-          "no": 26
+          "nt": "Partida_ÃO_4",
+          "no": 34
         },
         {
           "t": " \n ",
-          "no": 27
+          "no": 35
         },
         {
-          "nt": "Verso_ÃO_6",
-          "no": 28
+          "nt": "Partida_5",
+          "no": 36
         },
         {
-          "t": " \n » \n ",
-          "no": 13
+          "t": " \n ",
+          "no": 37
         },
         {
-          "nt": "Fecho",
-          "no": 14
+          "nt": "Partida_ÃO_6",
+          "no": 38
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -3043,42 +4407,71 @@
     },
     {
       "n": 24,
-      "acao": "emitir",
-      "no": 32,
-      "terminal": " subiu na serra",
-      "profundidade": 6,
+      "acao": "expandir",
+      "no": 30,
+      "regra": 27,
+      "probabilidade": 0.5,
+      "profundidade": 3,
       "pilha": [
         {
-          "t": " \n ",
-          "no": 23
-        },
-        {
-          "nt": "Verso_ÃO_4",
-          "no": 24
+          "t": "Rapadura e seu facão,",
+          "no": 40
         },
         {
           "t": " \n ",
-          "no": 25
+          "no": 31
         },
         {
-          "nt": "Verso_5",
-          "no": 26
+          "nt": "Partida_3",
+          "no": 32
         },
         {
           "t": " \n ",
-          "no": 27
+          "no": 33
         },
         {
-          "nt": "Verso_ÃO_6",
-          "no": 28
+          "nt": "Partida_ÃO_4",
+          "no": 34
         },
         {
-          "t": " \n » \n ",
-          "no": 13
+          "t": " \n ",
+          "no": 35
         },
         {
-          "nt": "Fecho",
-          "no": 14
+          "nt": "Partida_5",
+          "no": 36
+        },
+        {
+          "t": " \n ",
+          "no": 37
+        },
+        {
+          "nt": "Partida_ÃO_6",
+          "no": 38
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -3092,10 +4485,10 @@
           "fundo": true
         }
       ],
-      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão: \n « \n Quando a lua apareceu, \n ventava forte no chão, \n o bode subiu na serra",
+      "saida": "A PELEJA DO SERTÃO \n\n Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão. \n\n Nas bandas do Seridó \n Morava uma criatura \n Por nome de Chica Lima, \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura. \n\n Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar. \n\n Arrumou sua sacola, \n ",
       "forma_sentencial": [
         {
-          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "t": "A PELEJA DO SERTÃO \n\n",
           "no": 8
         },
         {
@@ -3103,7 +4496,7 @@
           "no": 2
         },
         {
-          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão.",
           "no": 9
         },
         {
@@ -3111,68 +4504,100 @@
           "no": 4
         },
         {
-          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
-          "no": 15
+          "t": "Nas bandas do Seridó",
+          "no": 25
         },
         {
-          "t": " \n « \n ",
+          "t": " \n Morava uma criatura \n Por nome de ",
+          "no": 22
+        },
+        {
+          "t": "Chica Lima",
+          "no": 26
+        },
+        {
+          "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura.",
+          "no": 24
+        },
+        {
+          "t": " \n\n ",
           "no": 11
         },
         {
-          "t": "Quando a lua apareceu,",
+          "t": "Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar.",
+          "no": 27
+        },
+        {
+          "t": " \n\n ",
+          "no": 13
+        },
+        {
+          "t": "Arrumou sua sacola,",
+          "no": 39
+        },
+        {
+          "t": " \n ",
           "no": 29
         },
         {
-          "t": " \n ",
-          "no": 19
-        },
-        {
-          "t": "ventava forte no chão,",
-          "no": 30
+          "t": "Rapadura e seu facão,",
+          "no": 40
         },
         {
           "t": " \n ",
-          "no": 21
+          "no": 31
         },
         {
-          "t": "o bode",
-          "no": 33
-        },
-        {
-          "t": " subiu na serra",
+          "nt": "Partida_3",
           "no": 32
         },
         {
           "t": " \n ",
-          "no": 23
+          "no": 33
         },
         {
-          "nt": "Verso_ÃO_4",
-          "no": 24
-        },
-        {
-          "t": " \n ",
-          "no": 25
-        },
-        {
-          "nt": "Verso_5",
-          "no": 26
+          "nt": "Partida_ÃO_4",
+          "no": 34
         },
         {
           "t": " \n ",
-          "no": 27
+          "no": 35
         },
         {
-          "nt": "Verso_ÃO_6",
-          "no": 28
+          "nt": "Partida_5",
+          "no": 36
         },
         {
-          "t": " \n » \n ",
-          "no": 13
+          "t": " \n ",
+          "no": 37
         },
         {
-          "nt": "Fecho",
-          "no": 14
+          "nt": "Partida_ÃO_6",
+          "no": 38
+        },
+        {
+          "t": " \n\n ",
+          "no": 15
+        },
+        {
+          "nt": "Encontro",
+          "no": 16
+        },
+        {
+          "t": " \n\n ",
+          "no": 17
+        },
+        {
+          "nt": "Enfrentamento",
+          "no": 18
+        },
+        {
+          "t": " \n\n ",
+          "no": 19
+        },
+        {
+          "nt": "Final",
+          "no": 20
         },
         {
           "t": " \n\n ",
@@ -3202,14 +4627,14 @@
           {
             "id": 8,
             "simbolo": {
-              "t": "O CAUSO DA ASSOMBRAÇÃO \n\n"
+              "t": "A PELEJA DO SERTÃO \n\n"
             },
             "profundidade": 2,
             "filhos": [],
             "passo": 3
           }
         ],
-        "regra": 2,
+        "regra": 3,
         "passo": 2
       },
       {
@@ -3231,14 +4656,14 @@
           {
             "id": 9,
             "simbolo": {
-              "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João."
+              "t": "Valei-me, Santa Luzia, \n Me empreste a sua visão, \n Que eu quero cantar um caso \n Das bandas do meu sertão, \n Com rima bem amarrada \n E a viola em minha mão."
             },
             "profundidade": 2,
             "filhos": [],
             "passo": 6
           }
         ],
-        "regra": 3,
+        "regra": 7,
         "passo": 5
       },
       {
@@ -3260,223 +4685,277 @@
           {
             "id": 10,
             "simbolo": {
-              "nt": "Apresenta"
+              "nt": "Apresentacao"
             },
             "profundidade": 2,
             "filhos": [
               {
-                "id": 15,
+                "id": 21,
                 "simbolo": {
-                  "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:"
+                  "nt": "LugarVerso"
+                },
+                "profundidade": 3,
+                "filhos": [
+                  {
+                    "id": 25,
+                    "simbolo": {
+                      "t": "Nas bandas do Seridó"
+                    },
+                    "profundidade": 4,
+                    "filhos": [],
+                    "passo": 11
+                  }
+                ],
+                "regra": 15,
+                "passo": 10
+              },
+              {
+                "id": 22,
+                "simbolo": {
+                  "t": " \n Morava uma criatura \n Por nome de "
                 },
                 "profundidade": 3,
                 "filhos": [],
-                "passo": 10
+                "passo": 12
+              },
+              {
+                "id": 23,
+                "simbolo": {
+                  "nt": "Nome"
+                },
+                "profundidade": 3,
+                "filhos": [
+                  {
+                    "id": 26,
+                    "simbolo": {
+                      "t": "Chica Lima"
+                    },
+                    "profundidade": 4,
+                    "filhos": [],
+                    "passo": 14
+                  }
+                ],
+                "regra": 11,
+                "passo": 13
+              },
+              {
+                "id": 24,
+                "simbolo": {
+                  "t": ", \n De valentia e ternura, \n Que sonhava ver o mundo \n Atrás de grande aventura."
+                },
+                "profundidade": 3,
+                "filhos": [],
+                "passo": 15
               }
             ],
-            "regra": 32,
+            "regra": 17,
             "passo": 9
           },
           {
             "id": 11,
             "simbolo": {
-              "t": " \n « \n "
+              "t": " \n\n "
             },
             "profundidade": 2,
             "filhos": [],
-            "passo": 11
+            "passo": 16
           },
           {
             "id": 12,
             "simbolo": {
-              "nt": "Causo"
+              "nt": "Conflito"
             },
             "profundidade": 2,
             "filhos": [
               {
-                "id": 16,
+                "id": 27,
                 "simbolo": {
-                  "nt": "Estrofe"
+                  "t": "Num domingo de manhã \n O sol não quis acordar, \n O galo ficou sem canto, \n O rio parou de andar, \n E a criatura entendeu \n Que alguém tinha que ajudar."
                 },
                 "profundidade": 3,
-                "filhos": [
-                  {
-                    "id": 17,
-                    "simbolo": {
-                      "nt": "Sextilha_ÃO"
-                    },
-                    "profundidade": 4,
-                    "filhos": [
-                      {
-                        "id": 18,
-                        "simbolo": {
-                          "nt": "Verso_1"
-                        },
-                        "profundidade": 5,
-                        "filhos": [
-                          {
-                            "id": 29,
-                            "simbolo": {
-                              "t": "Quando a lua apareceu,"
-                            },
-                            "profundidade": 6,
-                            "filhos": [],
-                            "passo": 16
-                          }
-                        ],
-                        "regra": 11,
-                        "passo": 15
-                      },
-                      {
-                        "id": 19,
-                        "simbolo": {
-                          "t": " \n "
-                        },
-                        "profundidade": 5,
-                        "filhos": [],
-                        "passo": 17
-                      },
-                      {
-                        "id": 20,
-                        "simbolo": {
-                          "nt": "Verso_ÃO_2"
-                        },
-                        "profundidade": 5,
-                        "filhos": [
-                          {
-                            "id": 30,
-                            "simbolo": {
-                              "t": "ventava forte no chão,"
-                            },
-                            "profundidade": 6,
-                            "filhos": [],
-                            "passo": 19
-                          }
-                        ],
-                        "regra": 20,
-                        "passo": 18
-                      },
-                      {
-                        "id": 21,
-                        "simbolo": {
-                          "t": " \n "
-                        },
-                        "profundidade": 5,
-                        "filhos": [],
-                        "passo": 20
-                      },
-                      {
-                        "id": 22,
-                        "simbolo": {
-                          "nt": "Verso_3"
-                        },
-                        "profundidade": 5,
-                        "filhos": [
-                          {
-                            "id": 31,
-                            "simbolo": {
-                              "nt": "Bicho"
-                            },
-                            "profundidade": 6,
-                            "filhos": [
-                              {
-                                "id": 33,
-                                "simbolo": {
-                                  "t": "o bode"
-                                },
-                                "profundidade": 7,
-                                "filhos": [],
-                                "passo": 23
-                              }
-                            ],
-                            "regra": 16,
-                            "passo": 22
-                          },
-                          {
-                            "id": 32,
-                            "simbolo": {
-                              "t": " subiu na serra"
-                            },
-                            "profundidade": 6,
-                            "filhos": [],
-                            "passo": 24
-                          }
-                        ],
-                        "regra": 13,
-                        "passo": 21
-                      },
-                      {
-                        "id": 23,
-                        "simbolo": {
-                          "t": " \n "
-                        },
-                        "profundidade": 5,
-                        "filhos": []
-                      },
-                      {
-                        "id": 24,
-                        "simbolo": {
-                          "nt": "Verso_ÃO_4"
-                        },
-                        "profundidade": 5,
-                        "filhos": []
-                      },
-                      {
-                        "id": 25,
-                        "simbolo": {
-                          "t": " \n "
-                        },
-                        "profundidade": 5,
-                        "filhos": []
-                      },
-                      {
-                        "id": 26,
-                        "simbolo": {
-                          "nt": "Verso_5"
-                        },
-                        "profundidade": 5,
-                        "filhos": []
-                      },
-                      {
-                        "id": 27,
-                        "simbolo": {
-                          "t": " \n "
-                        },
-                        "profundidade": 5,
-                        "filhos": []
-                      },
-                      {
-                        "id": 28,
-                        "simbolo": {
-                          "nt": "Verso_ÃO_6"
-                        },
-                        "profundidade": 5,
-                        "filhos": []
-                      }
-                    ],
-                    "regra": 8,
-                    "passo": 14
-                  }
-                ],
-                "regra": 6,
-                "passo": 13
+                "filhos": [],
+                "passo": 18
               }
             ],
-            "regra": 4,
-            "passo": 12
+            "regra": 22,
+            "passo": 17
           },
           {
             "id": 13,
             "simbolo": {
-              "t": " \n » \n "
+              "t": " \n\n "
+            },
+            "profundidade": 2,
+            "filhos": [],
+            "passo": 19
+          },
+          {
+            "id": 14,
+            "simbolo": {
+              "nt": "Partida"
+            },
+            "profundidade": 2,
+            "filhos": [
+              {
+                "id": 28,
+                "simbolo": {
+                  "nt": "Partida_1"
+                },
+                "profundidade": 3,
+                "filhos": [
+                  {
+                    "id": 39,
+                    "simbolo": {
+                      "t": "Arrumou sua sacola,"
+                    },
+                    "profundidade": 4,
+                    "filhos": [],
+                    "passo": 22
+                  }
+                ],
+                "regra": 26,
+                "passo": 21
+              },
+              {
+                "id": 29,
+                "simbolo": {
+                  "t": " \n "
+                },
+                "profundidade": 3,
+                "filhos": [],
+                "passo": 23
+              },
+              {
+                "id": 30,
+                "simbolo": {
+                  "nt": "Partida_ÃO_2"
+                },
+                "profundidade": 3,
+                "filhos": [
+                  {
+                    "id": 40,
+                    "simbolo": {
+                      "t": "Rapadura e seu facão,"
+                    },
+                    "profundidade": 4,
+                    "filhos": []
+                  }
+                ],
+                "regra": 27,
+                "passo": 24
+              },
+              {
+                "id": 31,
+                "simbolo": {
+                  "t": " \n "
+                },
+                "profundidade": 3,
+                "filhos": []
+              },
+              {
+                "id": 32,
+                "simbolo": {
+                  "nt": "Partida_3"
+                },
+                "profundidade": 3,
+                "filhos": []
+              },
+              {
+                "id": 33,
+                "simbolo": {
+                  "t": " \n "
+                },
+                "profundidade": 3,
+                "filhos": []
+              },
+              {
+                "id": 34,
+                "simbolo": {
+                  "nt": "Partida_ÃO_4"
+                },
+                "profundidade": 3,
+                "filhos": []
+              },
+              {
+                "id": 35,
+                "simbolo": {
+                  "t": " \n "
+                },
+                "profundidade": 3,
+                "filhos": []
+              },
+              {
+                "id": 36,
+                "simbolo": {
+                  "nt": "Partida_5"
+                },
+                "profundidade": 3,
+                "filhos": []
+              },
+              {
+                "id": 37,
+                "simbolo": {
+                  "t": " \n "
+                },
+                "profundidade": 3,
+                "filhos": []
+              },
+              {
+                "id": 38,
+                "simbolo": {
+                  "nt": "Partida_ÃO_6"
+                },
+                "profundidade": 3,
+                "filhos": []
+              }
+            ],
+            "regra": 23,
+            "passo": 20
+          },
+          {
+            "id": 15,
+            "simbolo": {
+              "t": " \n\n "
             },
             "profundidade": 2,
             "filhos": []
           },
           {
-            "id": 14,
+            "id": 16,
             "simbolo": {
-              "nt": "Fecho"
+              "nt": "Encontro"
+            },
+            "profundidade": 2,
+            "filhos": []
+          },
+          {
+            "id": 17,
+            "simbolo": {
+              "t": " \n\n "
+            },
+            "profundidade": 2,
+            "filhos": []
+          },
+          {
+            "id": 18,
+            "simbolo": {
+              "nt": "Enfrentamento"
+            },
+            "profundidade": 2,
+            "filhos": []
+          },
+          {
+            "id": 19,
+            "simbolo": {
+              "t": " \n\n "
+            },
+            "profundidade": 2,
+            "filhos": []
+          },
+          {
+            "id": 20,
+            "simbolo": {
+              "nt": "Final"
             },
             "profundidade": 2,
             "filhos": []
@@ -3507,10 +4986,10 @@
   },
   "estatisticas": {
     "passos": 25,
-    "expansoes": 12,
-    "terminais_emitidos": 12,
-    "profundidade_maxima": 7,
-    "nos": 34
+    "expansoes": 11,
+    "terminais_emitidos": 13,
+    "profundidade_maxima": 4,
+    "nos": 41
   },
   "avisos": [],
   "erro": {

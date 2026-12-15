@@ -1,0 +1,109 @@
+# Gerador de cordel com GLC
+
+Projeto 2 de Linguagens Formais e Computabilidade: geração de texto com
+gramáticas livres de contexto (seção 2.6 do enunciado).
+
+O programa lê uma gramática num arquivo `.glc` e sorteia um texto a partir
+dela. A gramática principal escreve cordel: sextilhas de 7 sílabas, rimando
+os versos 2, 4 e 6. No meio da história, um cantador pode contar outro causo,
+entre « », e esse causo pode ter outro cantador dentro, e assim por diante. O
+aninhamento dos « » é o motivo de usar uma GLC e não uma expressão regular.
+
+A interface mostra o cordel como um folheto e também cada passo da
+derivação: a pilha, a forma sentencial e a árvore de derivação.
+
+## Como rodar
+
+Precisa de Python 3 (testado com o 3.12).
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app:app --reload
+```
+
+Depois, abra http://127.0.0.1:8000. A página já abre com a gramática de
+cordel no caderno; o botão "Quero um cordel" gera um. Dá para colar ou
+carregar outra gramática no caderno.
+
+Para ver uma tela de erro sem precisar de uma gramática com erro, abra a
+página com `?mock=<nome>`, por exemplo `/?mock=erro-profundidade`. Os nomes
+estão em `app.py`.
+
+## Testes
+
+```
+pip install pytest
+python -m pytest
+```
+
+## Usar o motor direto no Python
+
+```python
+from motor import gerar
+
+texto = open("gramaticas/cordel.glc", encoding="utf-8").read()
+resultado = gerar(texto, semente=6)
+print(resultado["texto"])
+```
+
+`gerar(gramatica, semente=None, max_profundidade=50, max_passos=10000)`
+devolve um dicionário com o texto, os passos da derivação, a árvore e, se
+der errado, o erro. A mesma semente gera sempre o mesmo cordel. Sem
+semente, o motor sorteia uma e devolve a que usou.
+
+## Como funciona
+
+O gerador é o autômato com pilha da conversão GLC → AP (Sipser, seção 2.2).
+A pilha começa com o fundo `$` e o símbolo inicial. Em cada passo:
+
+- se o topo é um não-terminal, ele sai da pilha e entra o corpo de uma regra
+  sorteada de acordo com os pesos (`expandir`);
+- se o topo é um terminal, ele sai da pilha e vai para o texto (`emitir`);
+- se o topo é `$`, a derivação termina (`fim`).
+
+Não há recursão no código: a derivação inteira vive na pilha. Os passos
+`expandir`, em ordem, formam a derivação mais à esquerda. Uma gramática
+recursiva pode demorar para terminar, então o motor para com erro se a árvore
+passar de `max_profundidade` ou a geração passar de `max_passos`.
+
+## Arquivos
+
+| Caminho | O que é |
+|---|---|
+| `FORMATO.md` | o formato do arquivo `.glc` e os erros que o parser aponta |
+| `gramaticas/cordel.glc` | a gramática principal |
+| `gramaticas/expressoes_aritmeticas.glc` | a segunda gramática: expressões com `+ - *` e parênteses aninhados |
+| `motor/parser.py` | lê e valida o `.glc` |
+| `motor/gerador.py` | o gerador com pilha explícita |
+| `app.py` | o servidor (FastAPI): serve a página e expõe `POST /api/gerar` |
+| `static/` | a página: folheto, caderno, passo a passo e árvore |
+| `exemplos/` | saídas de exemplo do motor, uma para cada tela |
+| `tests/` | os testes do parser e do motor |
+
+## Escrever uma gramática
+
+O formato completo está no [FORMATO.md](FORMATO.md). Um exemplo pequeno:
+
+```
+Cordel   -> <Estrofe> // <Fim>
+Estrofe  -> No sertão do Cariri /
+            Morava uma criatura /
+            Por nome de <Nome>, /
+            De valentia e ternura, /
+            Que sonhava ver o mundo /
+            Atrás de grande aventura.
+Nome     -> {3} Zé Firmino | Chica Lima
+Fim      -> E aqui termina o causo. | ε
+```
+
+`<Nome>` é um não-terminal, `/` quebra o verso, `//` separa estrofes,
+`{3}` dá peso 3 a uma alternativa e `ε` é a produção vazia.
+
+## Equipe
+
+- Sofia: gramática principal, formato do arquivo, revisão e integração.
+- Pierre: motor (parser e gerador com pilha).
+- Luciana: interface.
+- Gustavo: testes, segunda gramática e enumeração.

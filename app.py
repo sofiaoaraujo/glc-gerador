@@ -72,4 +72,6 @@ def favicon() -> FileResponse:
 
 # Gramáticas de exemplo (a página carrega exemplos/cordel.glc ao abrir).
 app.mount("/exemplos", StaticFiles(directory=EXEMPLOS), name="exemplos")
+# Gramáticas do projeto (o Caderno carrega a de expressões aritméticas daqui).
+app.mount("/gramaticas", StaticFiles(directory=RAIZ / "gramaticas"), name="gramaticas")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")

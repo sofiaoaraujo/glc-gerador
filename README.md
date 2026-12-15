@@ -76,12 +76,13 @@ a geração chegou, para a página mostrar onde parou.
 passos, árvore, texto e erro. Um passo que não cabe não é aplicado, então a
 derivação parcial para num estado coerente. A única exceção é quando nem a
 resposta sem passos (com as regras) cabe: aí a geração para no passo 0 e a
-resposta sai com esse mínimo. A RAM do servidor é maior que a resposta: no
-pior caso medido, o pico foi de ~100 MiB, e de ~150 MiB com texto ASCII
-misturado a emoji (o Python guarda esse texto com 4 bytes por caractere).
+resposta sai com esse mínimo. A RAM do servidor é maior que a resposta, e
+o pico depende da gramática e da versão do Python: nos piores casos que
+medimos com 20 MB, ficou entre ~100 e ~180 MiB. O mais pesado é texto ASCII
+misturado a emoji, que o Python guarda com 4 bytes por caractere.
 
 O `cordel.glc` fica longe desses tetos: em 2000 sementes, usa no máximo 236
-passos e 2 MB de resposta.
+passos e cerca de 2 MB de resposta (a maior teve 2.010.215 bytes).
 
 ## Como funciona
 
@@ -100,12 +101,15 @@ recursiva pode demorar para terminar, por isso os [limites](#limites).
 ## Erros e avisos
 
 Uma gramática com erro não gera nada, e a resposta diz o código, a linha e
-o motivo. A página mostra uma tela para cada código; as dos erros mais
-comuns dá para ver sem gramática nenhuma, com `?mock=<nome>`.
+o motivo. A página tem uma tela própria para cada erro da tabela abaixo e
+para `PROFUNDIDADE_EXCEDIDA` e `PASSOS_EXCEDIDOS`; o aviso de inalcançável
+aparece junto do cordel gerado. Qualquer outro código, como
+`TAMANHO_EXCEDIDO`, cai numa tela genérica com a mensagem do motor. Dá para
+ver as telas de erro sem gramática nenhuma, com `?mock=<nome>`.
 
 | Código | Quando |
 |---|---|
-| `GRAMATICA_VAZIA` | o arquivo não tem nenhuma regra |
+| `GRAMATICA_VAZIA` | o arquivo não tem nenhuma regra (só com `@inicio <Nome>`, o erro é `NAO_TERMINAL_SEM_PRODUCAO`) |
 | `GRAMATICA_INVALIDA` | erro de sintaxe, com linha, coluna e trecho |
 | `NAO_TERMINAL_SEM_PRODUCAO` | um `<Nome>` (ou o `@inicio`) aponta para um não-terminal sem regra |
 | `NAO_TERMINAL_IMPRODUTIVO` | um não-terminal nunca chega a um texto só de terminais |

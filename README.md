@@ -53,6 +53,12 @@ devolve um dicionário com o texto, os passos da derivação, a árvore e, se
 der errado, o erro. A mesma semente gera sempre o mesmo cordel. Sem
 semente, o motor sorteia uma e devolve a que usou.
 
+Pela página (`POST /api/gerar`) os limites têm teto: `max_profundidade` vai
+até 500 e `max_passos` até 2000 (padrão 1000). Cada passo do JSON guarda a
+pilha e a forma sentencial inteiras, então o tamanho da resposta cresce com o
+quadrado do número de passos; 2000 passos já sobram para o `cordel.glc`, que
+usa no máximo uns 240.
+
 ## Como funciona
 
 O gerador é o autômato com pilha da conversão GLC → AP (Sipser, seção 2.2).

@@ -1,3 +1,31 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Ambientes virtuais e variáveis locais
+.venv/
+venv/
+env/
+.env
+
+# Editores e sistema
+.vscode/
+.idea/
+.DS_Store
+*:Zone.Identifier
+
+# Arquivos locais do grupo (não vão para o repositório público)
+CLAUDE.md
+kit-*.zip
+
+# Rascunhos locais
 rascunho/

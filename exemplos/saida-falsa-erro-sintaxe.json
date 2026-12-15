@@ -1,0 +1,26 @@
+{
+  "versao": "1.0",
+  "ok": false,
+  "parcial": false,
+  "semente": 13,
+  "simbolo_inicial": null,
+  "parametros": {
+    "max_profundidade": 50,
+    "max_passos": 10000
+  },
+  "texto": null,
+  "regras": null,
+  "passos": [],
+  "arvore": null,
+  "estatisticas": null,
+  "avisos": [],
+  "erro": {
+    "codigo": "GRAMATICA_INVALIDA",
+    "mensagem": "Linha 38, coluna 1: nome inválido no lado esquerdo: '<Verso_ÃO_2>'. No lado esquerdo o nome vem sem '< >', como em 'Cordel -> ...'.",
+    "detalhes": {
+      "linha": 38,
+      "coluna": 1,
+      "trecho": "<Verso_ÃO_2> -> ventava forte no chão, | trovejava no ser..."
+    }
+  }
+}

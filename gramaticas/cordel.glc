@@ -17,7 +17,8 @@
 # probabilidade 1.
 #
 # As estrofes não terminam em //: quem junta estrofes põe // entre elas.
-# Assim o » do causo aninhado fecha logo depois do último verso.
+# O « e o » do causo aninhado ficam sozinhos numa linha: é assim que a
+# interface acha o causo de dentro.
 #
 # Rima e GLC: só se podem trocar livremente os versos que não rimam (como
 # <LugarVerso>, que é o 1º verso). Um trecho que cai em verso rimado precisa
@@ -133,7 +134,7 @@ Encontro -> Na encruzilhada encontrou /
             Escute, por seu favor, /
             Um causo que eu aprendi, /
             De verdade e de valor. //
-            «<Causo>» //
+            « / <Causo> / » //
             <FimCauso>
 
 # Família de rima -eira: os dois últimos versos da estrofe da rezadeira.

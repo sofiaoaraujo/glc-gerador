@@ -1,0 +1,67 @@
+# Cordel com causo dentro do causo
+# Símbolo inicial: o da primeira regra (Cordel).
+# Cada estrofe é uma sextilha: 6 versos de 7 sílabas poéticas,
+# rimando os versos 2, 4 e 6. A GLC não confere rima nem métrica:
+# a rima vem de usar uma só família por estrofe (<Sextilha_ÃO>,
+# <Sextilha_ADO>) e a métrica vem dos versos já escritos com 7 sílabas.
+# / quebra o verso e // separa as estrofes (ver FORMATO.md).
+
+Cordel      -> <Titulo> <Abertura> // <Causo> // <Despedida>
+
+Titulo      -> {2} ε | {1} O CAUSO DA ASSOMBRAÇÃO //
+
+Abertura    -> Peço licença ao leitor /
+               e ao povo lá do sertão, /
+               pois agora vou contar /
+               um causo de assombração /
+               que eu ouvi de um cantador /
+               na noite de São João.
+
+# Aninhamento: o cantador conta outro causo inteiro entre « ».
+# O « e o » ficam sozinhos numa linha: é assim que a interface acha o causo de dentro.
+Causo       -> {3} <Estrofe>
+             | {1} <Apresenta> / « / <Causo> / » / <Fecho>
+
+Estrofe     -> <Sextilha_ÃO> | <Sextilha_ADO>
+
+# Uma família de rima por estrofe: os versos pares saem todos dela.
+Sextilha_ÃO  -> <Verso_1> / <Verso_ÃO_2> / <Verso_3> / <Verso_ÃO_4> / <Verso_5> / <Verso_ÃO_6>
+Sextilha_ADO -> <Verso_1> / <Verso_ADO_2> / <Verso_3> / <Verso_ADO_4> / <Verso_5> / <Verso_ADO_6>
+
+# Versos ímpares (sem rima obrigatória)
+Verso_1     -> Certa vez, no fim do dia, | Quando a lua apareceu,
+Verso_3     -> <Bicho> saiu da toca | <Bicho> subiu na serra
+Verso_5     -> e sem medo de ninguém | e correndo feito doido
+Bicho       -> o bode | o gato | o galo | o sapo     # todos com 3 sílabas
+
+# Família -ÃO
+Verso_ÃO_2  -> ventava forte no chão, | trovejava no sertão,
+Verso_ÃO_4  -> com fome de requeijão, | atrás de um pé de feijão,
+Verso_ÃO_6  -> foi parar no Maranhão. | voltou sem nenhum tostão.
+
+# Família -ADO
+Verso_ADO_2 -> debaixo de um sol danado, | e o céu escuro e fechado,
+Verso_ADO_4 -> procurando seu roçado, | muito sujo e assustado,
+Verso_ADO_6 -> foi bater num descampado. | foi dormir desconsolado.
+
+Apresenta   -> Foi então que um cantador /
+               puxou a sua canção, /
+               afinou sua viola /
+               e falou com emoção: /
+               Escute bem, minha gente, /
+               este causo do sertão:
+
+Fecho       -> Quando o cantador parou /
+               o povo bateu a mão, /
+               e quem estava escutando /
+               guardou no seu coração. /
+               E agora eu volto ao meu causo /
+               que ficou sem conclusão.
+
+Despedida   -> Aqui termino os meus versos /
+               do jeito que foi contado: /
+               quem gostou, que diga amém, /
+               quem não gostou, perdoado. /
+               E a moral desta peleja: /
+               <Moral>
+Moral       -> não perde quem tem cuidado. | quem corre fica cansado.

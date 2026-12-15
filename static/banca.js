@@ -302,7 +302,17 @@
     fecha();
     return out;
   }
-  const titulo = (res) => estrofes(res.texto)[0]?.linhas[0]?.replace(/[,.:;!?]$/, "") ?? "Cordel";
+  // Título: se a primeira estrofe é uma linha sozinha e vem mais coisa depois
+  // (o <Titulo> da gramática), ela é o título e não se repete nas páginas.
+  // Sem título, a capa usa o primeiro verso, como nos folhetos de feira.
+  // Só a apresentação muda: res.texto continua inteiro no "texto corrido".
+  function partes(res) {
+    const es = estrofes(res.texto);
+    const temTitulo = es.length > 1 && es[0].nivel === 0 && es[0].linhas.length === 1;
+    const primeira = es[0]?.linhas[0]?.replace(/[,.:;!?]$/, "");
+    return { titulo: primeira || "Cordel", corpo: temTitulo ? es.slice(1) : es };
+  }
+  const titulo = (res) => partes(res).titulo;
   const orn = () => h("div", { class: "orn", "aria-hidden": "true" }, ...[0, 1, 2].map(() => svgUse("x-estrela")));
 
   function capaXilo(info) {
@@ -323,7 +333,7 @@
   }
   function paginasDoCordel(res, cor = visualDe(res).cor) {
     const info = { cor, icone: visualDe(res).ic, topo: `Folheto nº ${res.semente ?? "?"}`, titulo: titulo(res), pe: "Escrito por uma gramática" };
-    const paginas = [{ capa: true }, { rosto: true }, ...estrofes(res.texto).map((e) => ({ estrofe: e })), { fim: true }];
+    const paginas = [{ capa: true }, { rosto: true }, ...partes(res).corpo.map((e) => ({ estrofe: e })), { fim: true }];
     return { info, paginas, passos: res.estatisticas?.passos };
   }
   function desenharPagina(p, i, livroInfo) {

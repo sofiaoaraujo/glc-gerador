@@ -65,8 +65,12 @@ def gerar_rota(pedido: PedidoGerar, response: Response, mock: Optional[str] = No
         response.headers["X-Mock-Arquivo"] = arquivo
         with open(EXEMPLOS / arquivo, encoding="utf-8") as f:
             return json.load(f)
-    response.headers["X-Motor"] = "real"
-    return gerar(pedido.gramatica, pedido.semente, pedido.max_profundidade, pedido.max_passos)
+    res = gerar(pedido.gramatica, pedido.semente, pedido.max_profundidade, pedido.max_passos)
+    # Serializa com o json da biblioteca padrão: o serializador do FastAPI
+    # (pydantic) desiste de árvores fundas ("Circular reference detected
+    # (depth exceeded)") e respondia 500 já com max_profundidade=300.
+    return Response(json.dumps(res, ensure_ascii=False), media_type="application/json",
+                    headers={"X-Motor": "real"})
 
 
 @app.get("/", include_in_schema=False)

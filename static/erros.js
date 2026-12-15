@@ -46,6 +46,22 @@ window.Erros = (() => {
   }
 
   // Cada item pode ter texto e <code>: ["Crie a regra ", ["X -> …"], "."]
+  // Botão de aumentar um limite. Dobra, mas sem passar do teto do servidor
+  // (o max do campo no Caderno); o rótulo mostra o valor que vai ser usado.
+  // Já no teto, não há botão: a dica do teto entra no lugar.
+  function botaoLimite(nome, limite, acoes, rotulo) {
+    if (!Number.isSafeInteger(limite) || limite <= 0) return null;
+    const teto = Number(acoes.teto?.(nome)) || Infinity;
+    if (limite >= teto) return null;
+    const novo = Math.min(limite * 2, teto);
+    const verbo = novo === limite * 2 ? "Dobrar" : "Aumentar";
+    return botao(`${verbo} ${rotulo} (para ${novo})`, () => acoes.mudarLimite(nome, novo));
+  }
+  function noTeto(nome, limite, acoes, rotulo) {
+    const teto = Number(acoes.teto?.(nome));
+    return Number.isFinite(teto) && limite >= teto ? `${rotulo} já está no máximo que o servidor aceita (${teto}).` : null;
+  }
+
   function dicas(itens) {
     const bloco = criar("div", "dicas");
     bloco.append(criar("h4", "lab", "O que fazer"));
@@ -173,14 +189,12 @@ window.Erros = (() => {
           dicas([
             "Tente outra semente: com outro sorteio a recursão pode acabar antes.",
             ["Diminua o peso da alternativa recursiva, por exemplo ", ["{1}"], " em vez de ", ["{3}"], "."],
-            "Ou aumente a profundidade máxima.",
+            noTeto("max_profundidade", limite, acoes, "A profundidade") ?? "Ou aumente a profundidade máxima.",
           ]),
         ],
         botoes: [
           temPassos(res) ? botao("Ver onde parou", acoes.verOndeParou) : null,
-          Number.isSafeInteger(limite) && limite > 0
-            ? botao(`Dobrar a profundidade (para ${limite * 2})`, () => acoes.mudarLimite("max_profundidade", limite * 2))
-            : null,
+          botaoLimite("max_profundidade", limite, acoes, "a profundidade"),
           botao("Sortear outra semente", acoes.novaSemente),
         ],
       };
@@ -193,15 +207,13 @@ window.Erros = (() => {
         corpo: [
           dados([["Limite", d.limite], ["Parou no passo", d.passo]]),
           dicas([
-            "Se a gramática é grande, o limite pode estar curto: aumente os passos máximos.",
+            noTeto("max_passos", limite, acoes, "O limite de passos") ?? "Se a gramática é grande, o limite pode estar curto: aumente os passos máximos.",
             "Se ela tem recursão, tente outra semente ou diminua o peso da alternativa recursiva.",
           ]),
         ],
         botoes: [
           temPassos(res) ? botao("Ver onde parou", acoes.verOndeParou) : null,
-          Number.isSafeInteger(limite) && limite > 0
-            ? botao(`Dobrar os passos (para ${limite * 2})`, () => acoes.mudarLimite("max_passos", limite * 2))
-            : null,
+          botaoLimite("max_passos", limite, acoes, "os passos"),
           botao("Sortear outra semente", acoes.novaSemente),
         ],
       };

@@ -169,17 +169,54 @@ def test_cordel_continua_valido_no_11():
     assert validar(CORDEL)["ok"]
 
 
-def test_analise_linear_em_gramatica_longa():
-    # Uma cadeia A0 -> <A1> -> ... era quadrática (10 s com 9 mil regras).
+def _tempo_analise(n):
     import time
-    n = 9000
     g = "\n".join(f"A{i} -> <A{i + 1}>" for i in range(n)) + f"\nA{n} -> x"
     t = time.perf_counter()
     assert analisar(g).inicio == "A0"
-    assert time.perf_counter() - t < 2
+    return time.perf_counter() - t
+
+
+def test_analise_linear_em_gramatica_longa():
+    # Uma cadeia A0 -> <A1> -> ... era quadrática (10 s com 9 mil regras).
+    # Compara proporções, não segundos, para não depender da máquina: com o
+    # quádruplo de regras, o tempo linear cresce ~4x; o quadrático, ~16x.
+    _tempo_analise(500)  # aquece
+    pequeno = min(_tempo_analise(2000) for _ in range(3))
+    grande = min(_tempo_analise(8000) for _ in range(3))
+    assert grande / pequeno < 9
+
+
+def test_so_inicio_sem_regras_e_sem_producao():
+    e = validar("@inicio <S>  # e mais nada")["erro"]
+    assert e["codigo"] == "NAO_TERMINAL_SEM_PRODUCAO"
+    assert e["detalhes"] == {"nao_terminal": "S", "usos": [{"linha": 1, "coluna": 9}]}
+    assert validar("# nada")["erro"]["codigo"] == "GRAMATICA_VAZIA"
 
 
 # ---------- teto de tamanho da resposta ----------
+
+def _bytes_resposta(r):
+    import json
+    return len(json.dumps(r, ensure_ascii=False).encode("utf-8"))
+
+
+def _arvore_coerente(r):
+    """Nenhum nó da árvore aponta para um passo que não foi registrado, e os
+    símbolos da pilha do último passo ainda não foram processados."""
+    nos = []
+    def anda(no):
+        nos.append(no)
+        for f in no["filhos"]:
+            anda(f)
+    anda(r["arvore"])
+    assert len(nos) == r["estatisticas"]["nos"]
+    assert all(no.get("passo", -1) < len(r["passos"]) for no in nos)
+    por_id = {no["id"]: no for no in nos}
+    for s in r["passos"][-1]["pilha"] if r["passos"] else []:
+        if "no" in s:
+            assert "passo" not in por_id[s["no"]]
+
 
 def test_tamanho_excedido_para_com_derivacao_parcial():
     r = gerar("S -> {1000} <X><S> | x\nX -> " + "a" * 500, semente=1,
@@ -187,13 +224,40 @@ def test_tamanho_excedido_para_com_derivacao_parcial():
     assert not r["ok"] and r["parcial"]
     assert r["erro"]["codigo"] == "TAMANHO_EXCEDIDO"
     d = r["erro"]["detalhes"]
-    assert d["limite"] == 200_000 and d["tamanho"] > 200_000
+    assert d["limite"] == 200_000 and d["tamanho"] + d["tamanho_passo"] > 200_000
     assert d["passo"] == len(r["passos"]) < 2000
+    assert r["parametros"]["max_tamanho"] == 200_000
+    assert _bytes_resposta(r) <= 200_000
+    _arvore_coerente(r)
+
+
+def test_tamanho_vale_para_o_passo_fim():
+    # Revisão do Gustavo (P1): o passo "fim" entrava sem conferir o teto.
+    r = gerar("S -> x", semente=0)
+    cheio = _bytes_resposta(r)
+    for limite in (cheio - 1, 600):
+        r = gerar("S -> x", semente=0, max_tamanho=limite)
+        assert not r["ok"] and r["erro"]["codigo"] == "TAMANHO_EXCEDIDO"
+        assert r["passos"] == [] or r["passos"][-1]["acao"] != "fim"
+        _arvore_coerente(r)
+    assert gerar("S -> x", semente=0, max_tamanho=cheio + 2048)["ok"]
+
+
+@pytest.mark.parametrize("caractere", ["a", "é", "😀"])
+def test_tamanho_conta_bytes_utf8(caractere):
+    # Revisão do Gustavo (P2): contando caracteres, "😀" dava ~200 MB.
+    g = "S -> " + "<A>" * 100 + "\nA -> " + caractere * 300
+    r = gerar(g, semente=0, max_passos=1000, max_tamanho=2_000_000)
+    assert r["erro"]["codigo"] == "TAMANHO_EXCEDIDO"
+    assert 1_500_000 < _bytes_resposta(r) <= 2_000_000
+    _arvore_coerente(r)
 
 
 def test_tamanho_cobre_alternativa_larga():
     r = gerar("S -> " + "<A>" * 3000 + "\nA -> ε", semente=1, max_tamanho=1_000_000)
     assert r["erro"]["codigo"] == "TAMANHO_EXCEDIDO"
+    assert _bytes_resposta(r) <= 1_000_000
+    _arvore_coerente(r)
 
 
 def test_tamanho_invalido():
@@ -201,12 +265,15 @@ def test_tamanho_invalido():
         gerar("S -> x", max_tamanho=0)
 
 
-def test_api_recusa_gramatica_grande_demais():
+def test_api_recusa_gramatica_grande_demais_sem_ecoar():
     pytest.importorskip("httpx")  # o TestClient precisa dele
     from fastapi.testclient import TestClient
     from app import app
     c = TestClient(app)
-    r = c.post("/api/gerar", json={"gramatica": "S -> " + "x" * 100_000})
+    r = c.post("/api/gerar", json={"gramatica": "S -> " + "😀" * 100_000})
     assert r.status_code == 422
+    assert len(r.content) < 1000  # sem devolver a gramática (revisão, P4)
+    erro, = r.json()["detail"]
+    assert erro["loc"] == ["body", "gramatica"] and "input" not in erro
     r = c.post("/api/gerar", json={"gramatica": "S -> x", "semente": 1})
     assert r.status_code == 200 and r.json()["texto"] == "x"

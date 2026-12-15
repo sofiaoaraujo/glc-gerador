@@ -21,12 +21,20 @@ from .parser import ErroGramatica, Gramatica, analisar
 VERSAO = "1.0"
 FUNDO = {"fundo": True}
 
-# Teto do tamanho dos passos no JSON, em caracteres (cerca de 50 MB). Cada
-# passo guarda a pilha, a saída e a forma sentencial inteiras, então o JSON
-# cresce com o quadrado dos passos e com o tamanho dos terminais: sem este
-# teto, um terminal de 3 mil caracteres em 2000 passos dava 2,2 GB. O
-# cordel.glc fica abaixo de 2 MB em 2000 sementes.
+# Teto do tamanho da resposta inteira (regras, passos, árvore e texto), em
+# bytes do JSON em UTF-8. Cada passo guarda a pilha, a saída e a forma
+# sentencial inteiras, então o JSON cresce com o quadrado dos passos e com o
+# tamanho dos terminais: sem teto, um terminal de 3 mil caracteres em 2000
+# passos dava 2,2 GB. O cordel.glc fica abaixo de 2 MB em 2000 sementes.
 MAX_TAMANHO = 50_000_000
+# Bytes guardados para o que só entra na resposta no fim: estatisticas, a
+# mensagem de erro e as chaves que faltam.
+_RESERVA = 2048
+
+
+def _bytes(obj) -> int:
+    """Tamanho de `obj` no JSON da resposta (json.dumps em UTF-8, como o app.py)."""
+    return len(json.dumps(obj, ensure_ascii=False).encode("utf-8"))
 
 
 def normalizar(texto: str) -> str:
@@ -96,13 +104,16 @@ def gerar(gramatica: str, semente: Optional[int] = None,
           max_tamanho: int = MAX_TAMANHO) -> dict:
     """Gera um texto a partir da gramática e devolve o objeto do contrato 1.0.
 
-    `max_tamanho` limita a soma do tamanho dos passos no JSON, em caracteres.
+    `max_tamanho` limita o tamanho da resposta em bytes do JSON (UTF-8). Um
+    passo que não cabe não é aplicado: a derivação para com TAMANHO_EXCEDIDO
+    no estado do último passo registrado.
     """
     for nome, valor in (("max_profundidade", max_profundidade), ("max_passos", max_passos),
                         ("max_tamanho", max_tamanho)):
         if isinstance(valor, bool) or not isinstance(valor, int) or valor < 1:
             raise ValueError(f"{nome} precisa ser um inteiro >= 1, veio {valor!r}")
-    parametros = {"max_profundidade": max_profundidade, "max_passos": max_passos}
+    parametros = {"max_profundidade": max_profundidade, "max_passos": max_passos,
+                  "max_tamanho": max_tamanho}
 
     try:
         g = analisar(gramatica)
@@ -127,29 +138,50 @@ def gerar(gramatica: str, semente: Optional[int] = None,
         return no
 
     raiz = novo_no({"nt": g.inicio}, 0)
-    pilha: list = []      # o topo é o FIM da lista; no JSON sai com o topo primeiro
+    pilha: list = [FUNDO, {"nt": g.inicio, "no": raiz["id"]}]  # o topo é o FIM da lista
     emitidos: list = []   # terminais já escritos, para a forma sentencial
     saida = ""
     passos: list = []
-    tamanho = 0           # caracteres que os passos ocupam no JSON
     expansoes = 0
-
-    def registra(passo: dict) -> None:
-        topo_primeiro = pilha[::-1]
-        passo["pilha"] = topo_primeiro
-        passo["saida"] = saida
-        # Invariante: forma sentencial = terminais emitidos + pilha sem o $.
-        passo["forma_sentencial"] = emitidos + [s for s in topo_primeiro if "fundo" not in s]
-        passos.append(passo)
-        nonlocal tamanho
-        tamanho += len(json.dumps(passo, ensure_ascii=False))
-
-    pilha.append(FUNDO)
-    pilha.append({"nt": g.inicio, "no": raiz["id"]})
-    registra({"n": 0, "acao": "inicio", "descricao": "empilha o fundo $ e o símbolo inicial"})
-
+    # Bytes que a resposta já ocupa: o esqueleto com as regras, a raiz da árvore
+    # e a reserva do fim. Cada passo soma o próprio tamanho e o que acrescenta à
+    # árvore e ao texto final.
+    tamanho = _bytes(res) + _bytes(raiz) + _RESERVA
     erro = None
-    while True:
+
+    def cabe(passo: dict, nova_pilha: list, nova_saida: str, novos_emitidos: list,
+             extra: int) -> bool:
+        """Monta o passo sobre o estado seguinte e o registra se couber no teto."""
+        nonlocal tamanho, erro
+        topo_primeiro = nova_pilha[::-1]
+        passo["pilha"] = topo_primeiro
+        passo["saida"] = nova_saida
+        # Invariante: forma sentencial = terminais emitidos + pilha sem o $.
+        passo["forma_sentencial"] = novos_emitidos + [s for s in topo_primeiro
+                                                      if "fundo" not in s]
+        custo = _bytes(passo) + 2 + extra  # 2: a vírgula e o espaço entre passos
+        if tamanho + custo > max_tamanho:
+            n = passo["n"]
+            erro = {
+                "codigo": "TAMANHO_EXCEDIDO",
+                "mensagem": f"A derivação ficou grande demais para mostrar passo a passo: o "
+                            f"passo {n} precisaria de {_milhar(custo)} bytes, mas a resposta "
+                            f"já tem {_milhar(tamanho)} dos {_milhar(max_tamanho)} permitidos. "
+                            "Cada passo guarda a saída e a pilha inteiras, então terminais "
+                            "muito longos ou alternativas com muitos símbolos enchem a resposta "
+                            "depressa; encurte-os ou diminua o limite de passos.",
+                "detalhes": {"limite": max_tamanho, "tamanho": tamanho, "passo": n,
+                             "tamanho_passo": custo},
+            }
+            return False
+        tamanho += custo
+        passos.append(passo)
+        return True
+
+    cabe({"n": 0, "acao": "inicio", "descricao": "empilha o fundo $ e o símbolo inicial"},
+         pilha, saida, emitidos, 0)
+
+    while erro is None:
         n = len(passos)
         if n >= max_passos:
             erro = {
@@ -160,23 +192,12 @@ def gerar(gramatica: str, semente: Optional[int] = None,
                 "detalhes": {"limite": max_passos, "passo": n},
             }
             break
-        if tamanho > max_tamanho:
-            erro = {
-                "codigo": "TAMANHO_EXCEDIDO",
-                "mensagem": f"A derivação ficou grande demais para mostrar passo a passo: no "
-                            f"passo {n}, os passos já ocupam {_milhar(tamanho)} caracteres, mais que o "
-                            f"limite de {_milhar(max_tamanho)}. Cada passo guarda a saída e a pilha "
-                            "inteiras, então terminais muito longos ou alternativas com muitos "
-                            "símbolos enchem a resposta depressa; encurte-os ou diminua o "
-                            "limite de passos.",
-                "detalhes": {"limite": max_tamanho, "tamanho": tamanho, "passo": n},
-            }
-            break
 
         topo = pilha[-1]
         if "fundo" in topo:
-            pilha.pop()
-            registra({"n": n, "acao": "fim", "descricao": "desempilha $: derivação completa"})
+            if cabe({"n": n, "acao": "fim", "descricao": "desempilha $: derivação completa"},
+                    pilha[:-1], saida, emitidos, 0):
+                pilha.pop()
             break
 
         no = nos[topo["no"]]
@@ -193,29 +214,38 @@ def gerar(gramatica: str, semente: Optional[int] = None,
                 }
                 break
             regra, probabilidade = _sorteia(g, topo["nt"], rng)
+            # Os filhos ainda não existem: o passo é montado com os ids que eles
+            # vão ter e só é aplicado se couber.
+            prof = no["profundidade"] + 1
+            simbolos = [dict(s) for s in regra["corpo"]] or [{"eps": True}]
+            filhos = [{"id": len(nos) + k, "simbolo": s, "profundidade": prof, "filhos": []}
+                      for k, s in enumerate(simbolos)]
+            novos = [{**s, "no": f["id"]} for s, f in zip(regra["corpo"], filhos)]
+            extra = (sum(_bytes(f) + 2 for f in filhos)
+                     + _bytes({"regra": regra["id"], "passo": n}))
+            if not cabe({"n": n, "acao": "expandir", "no": no["id"], "regra": regra["id"],
+                         "probabilidade": round(probabilidade, 4),
+                         "profundidade": no["profundidade"]},
+                        pilha[:-1] + novos[::-1], saida, emitidos, extra):
+                break
             pilha.pop()
-            filhos_prof = no["profundidade"] + 1
-            novos = []
-            for simbolo in regra["corpo"]:
-                filho = novo_no(dict(simbolo), filhos_prof)
-                no["filhos"].append(filho)
-                novos.append({**simbolo, "no": filho["id"]})
-            if not regra["corpo"]:
-                no["filhos"].append(novo_no({"eps": True}, filhos_prof))
+            for s in simbolos:
+                no["filhos"].append(novo_no(s, prof))
             pilha.extend(reversed(novos))
             no["regra"] = regra["id"]
             no["passo"] = n
             expansoes += 1
-            registra({"n": n, "acao": "expandir", "no": no["id"], "regra": regra["id"],
-                      "probabilidade": round(probabilidade, 4),
-                      "profundidade": no["profundidade"]})
         else:
+            # O terminal entra no passo, na saída e, no fim, no texto.
+            extra = _bytes(topo["t"]) + _bytes({"passo": n})
+            if not cabe({"n": n, "acao": "emitir", "no": no["id"], "terminal": topo["t"],
+                         "profundidade": no["profundidade"]},
+                        pilha[:-1], saida + topo["t"], emitidos + [topo], extra):
+                break
             pilha.pop()
             emitidos.append(topo)
             saida += topo["t"]
             no["passo"] = n
-            registra({"n": n, "acao": "emitir", "no": no["id"], "terminal": topo["t"],
-                      "profundidade": no["profundidade"]})
 
     res["passos"] = passos
     res["arvore"] = raiz

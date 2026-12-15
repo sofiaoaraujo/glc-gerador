@@ -49,7 +49,7 @@ resultado = gerar(texto, semente=6)
 print(resultado["texto"])
 ```
 
-`gerar(gramatica, semente=None, max_profundidade=50, max_passos=10000, max_tamanho=50_000_000)`
+`gerar(gramatica, semente=None, max_profundidade=50, max_passos=10000, max_tamanho=20_000_000)`
 devolve um dicionário com o texto, os passos da derivação, a árvore e, se
 der errado, o erro. A mesma semente gera sempre o mesmo cordel. Sem
 semente, o motor sorteia uma e devolve a que usou.
@@ -62,11 +62,14 @@ passos já sobram para o `cordel.glc`, que usa no máximo uns 240. Além disso,
 a gramática enviada pode ter até 100 mil caracteres, e o motor para com
 `TAMANHO_EXCEDIDO` antes de a resposta passar de `max_tamanho` bytes:
 
-- `max_tamanho` (padrão 50 MB) é o tamanho da **resposta inteira** em JSON
-  UTF-8: regras, passos, árvore e texto. Um passo que não cabe não é
-  aplicado, então a derivação parcial para num estado coerente;
+- `max_tamanho` (padrão 20 MB, mínimo 10 mil bytes) é o tamanho da
+  **resposta inteira** em JSON UTF-8: regras, passos, árvore, texto e erro.
+  Um passo que não cabe não é aplicado, então a derivação parcial para num
+  estado coerente. A única exceção é quando nem a resposta sem passos (com as
+  regras) cabe: aí a geração para no passo 0 e a resposta sai com esse
+  mínimo;
 - a RAM do servidor é maior que a resposta: no pior caso medido, o pico foi
-  de ~140 MiB, e de ~390 MiB com texto ASCII misturado a emoji (o Python
+  de ~100 MiB, e de ~150 MiB com texto ASCII misturado a emoji (o Python
   guarda esse texto com 4 bytes por caractere);
 - o `cordel.glc` não passa de 2 MB de resposta em 2000 sementes.
 

@@ -26,9 +26,14 @@ FUNDO = {"fundo": True}
 # sentencial inteiras, então o JSON cresce com o quadrado dos passos e com o
 # tamanho dos terminais: sem teto, um terminal de 3 mil caracteres em 2000
 # passos dava 2,2 GB. O cordel.glc fica abaixo de 2 MB em 2000 sementes.
-MAX_TAMANHO = 50_000_000
+# Com 20 MB, o pico de RAM medido no pior caso fica perto de 150 MiB (eram
+# ~390 MiB com 50 MB).
+MAX_TAMANHO = 20_000_000
+# Menor max_tamanho aceito: abaixo disso não cabe nem uma gramática pequena.
+MIN_TAMANHO = 10_000
 # Bytes guardados para o que só entra na resposta no fim: estatisticas, a
-# mensagem de erro e as chaves que faltam.
+# mensagem de erro e as chaves que faltam. O nome de um não-terminal, que a
+# mensagem de PROFUNDIDADE_EXCEDIDA repete, é somado à parte.
 _RESERVA = 2048
 
 
@@ -106,12 +111,17 @@ def gerar(gramatica: str, semente: Optional[int] = None,
 
     `max_tamanho` limita o tamanho da resposta em bytes do JSON (UTF-8). Um
     passo que não cabe não é aplicado: a derivação para com TAMANHO_EXCEDIDO
-    no estado do último passo registrado.
+    no estado do último passo registrado. Se nem a resposta sem passos (com as
+    regras da gramática) cabe, ela para no passo 0 e sai com esse mínimo, que
+    pode passar do limite. Abaixo de MIN_TAMANHO, levanta ValueError.
     """
     for nome, valor in (("max_profundidade", max_profundidade), ("max_passos", max_passos),
                         ("max_tamanho", max_tamanho)):
         if isinstance(valor, bool) or not isinstance(valor, int) or valor < 1:
             raise ValueError(f"{nome} precisa ser um inteiro >= 1, veio {valor!r}")
+    if max_tamanho < MIN_TAMANHO:
+        raise ValueError(f"max_tamanho precisa ser pelo menos {MIN_TAMANHO} bytes, "
+                         f"veio {max_tamanho}")
     parametros = {"max_profundidade": max_profundidade, "max_passos": max_passos,
                   "max_tamanho": max_tamanho}
 
@@ -146,7 +156,8 @@ def gerar(gramatica: str, semente: Optional[int] = None,
     # Bytes que a resposta já ocupa: o esqueleto com as regras, a raiz da árvore
     # e a reserva do fim. Cada passo soma o próprio tamanho e o que acrescenta à
     # árvore e ao texto final.
-    tamanho = _bytes(res) + _bytes(raiz) + _RESERVA
+    tamanho = (_bytes(res) + _bytes(raiz) + _RESERVA
+               + 2 * max(_bytes(nome) for nome in g.por_cabeca))
     erro = None
 
     def cabe(passo: dict, nova_pilha: list, nova_saida: str, novos_emitidos: list,

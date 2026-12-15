@@ -35,7 +35,7 @@ estão em `app.py`.
 ## Testes
 
 ```
-pip install pytest
+pip install pytest httpx
 python -m pytest
 ```
 
@@ -49,16 +49,19 @@ resultado = gerar(texto, semente=6)
 print(resultado["texto"])
 ```
 
-`gerar(gramatica, semente=None, max_profundidade=50, max_passos=10000)`
+`gerar(gramatica, semente=None, max_profundidade=50, max_passos=10000, max_tamanho=50_000_000)`
 devolve um dicionário com o texto, os passos da derivação, a árvore e, se
 der errado, o erro. A mesma semente gera sempre o mesmo cordel. Sem
 semente, o motor sorteia uma e devolve a que usou.
 
 Pela página (`POST /api/gerar`) os limites têm teto: `max_profundidade` vai
 até 500 e `max_passos` até 2000 (padrão 1000). Cada passo do JSON guarda a
-pilha e a forma sentencial inteiras, então o tamanho da resposta cresce com o
-quadrado do número de passos; 2000 passos já sobram para o `cordel.glc`, que
-usa no máximo uns 240.
+pilha, a saída e a forma sentencial inteiras, então o tamanho da resposta
+cresce com o quadrado do número de passos e com o tamanho dos terminais; 2000
+passos já sobram para o `cordel.glc`, que usa no máximo uns 240. Além disso,
+a gramática enviada pode ter até 100 mil caracteres, e o motor para com
+`TAMANHO_EXCEDIDO` quando os passos passam de `max_tamanho` caracteres (cerca
+de 50 MB); o `cordel.glc` não passa de 2 MB.
 
 ## Como funciona
 
@@ -73,7 +76,8 @@ A pilha começa com o fundo `$` e o símbolo inicial. Em cada passo:
 Não há recursão no código: a derivação inteira vive na pilha. Os passos
 `expandir`, em ordem, formam a derivação mais à esquerda. Uma gramática
 recursiva pode demorar para terminar, então o motor para com erro se a árvore
-passar de `max_profundidade` ou a geração passar de `max_passos`.
+passar de `max_profundidade`, se a geração passar de `max_passos` ou se os
+passos ficarem maiores que `max_tamanho`.
 
 ## Bônus: enumeração sistemática (BFS)
 
@@ -133,9 +137,9 @@ Fim      -> E aqui termina o causo. | ε
 `<Nome>` é um não-terminal, `/` quebra o verso, `//` separa estrofes,
 `{3}` dá peso 3 a uma alternativa e `ε` é a produção vazia.
 
-O FORMATO.md descreve a versão 1.1, que acrescenta `@inicio <Nome>` e `eps`.
-O parser ainda não aceita esses dois: por enquanto, o símbolo inicial é o da
-primeira regra e a produção vazia se escreve `ε`.
+O parser segue a versão 1.1 do FORMATO.md: `@inicio <Nome>` escolhe o
+símbolo inicial (sem ele, vale o da primeira regra) e `eps` é outra forma de
+escrever `ε`.
 
 ## Equipe
 

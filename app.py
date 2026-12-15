@@ -41,15 +41,18 @@ MOCKS = {
 
 
 class PedidoGerar(BaseModel):
-    gramatica: str
+    # O cordel.glc tem 12 mil caracteres; 100 mil sobram para qualquer gramática
+    # escrita à mão e mantêm a análise (linear no tamanho) instantânea.
+    gramatica: str = Field(max_length=100_000)
     # Inteiro que o JavaScript representa sem perder precisão.
     semente: Optional[int] = Field(None, ge=-(2**53 - 1), le=2**53 - 1)
     # Tetos para o servidor não ficar sem memória. Cada passo do JSON guarda a
-    # pilha e a forma sentencial inteiras, e a forma sentencial cresce a cada
-    # terminal emitido: o JSON cresce com o QUADRADO do número de passos.
-    # Medido com uma gramática larga: 5000 passos = 100 MB, 10000 = 400 MB,
-    # 20000 = 1,6 GB. Com 2000 passos o pior caso fica perto de 16 MB, e o
-    # cordel.glc usa no máximo 236 passos em 2000 sementes.
+    # pilha, a saída e a forma sentencial inteiras, então o JSON cresce com o
+    # QUADRADO do número de passos e com o tamanho dos terminais. Os passos
+    # limitam o número; o motor ainda corta a derivação com TAMANHO_EXCEDIDO
+    # quando os passos passam de ~50 MB (motor.gerador.MAX_TAMANHO), o que
+    # cobre terminais longos e alternativas largas. O cordel.glc usa no máximo
+    # 236 passos e 2 MB em 2000 sementes.
     max_profundidade: int = Field(50, ge=1, le=500)
     max_passos: int = Field(1000, ge=1, le=2000)
 

@@ -118,3 +118,95 @@ def test_sem_producao_lista_os_usos_com_coluna():
 )
 def test_normalizar(bruto, limpo):
     assert normalizar(bruto) == limpo
+
+
+# ---------- formato 1.1: @inicio e eps ----------
+
+from motor import analisar, validar  # noqa: E402
+
+
+def test_inicio_antes_das_regras_e_inalcancavel_pela_ordem():
+    r = gerar("@inicio <B>\nA -> a\nB -> b", semente=0)
+    assert r["simbolo_inicial"] == "B" and r["texto"] == "b"
+    assert [a["nao_terminal"] for a in r["avisos"]] == ["A"]
+
+
+@pytest.mark.parametrize("linha", ["@comeco <S>", "@inicio", "@inicio <1S>", "@inicio <S> x"])
+def test_diretiva_invalida(linha):
+    e = validar(f"{linha}\nS -> x")["erro"]
+    assert e["codigo"] == "GRAMATICA_INVALIDA" and e["detalhes"]["linha"] == 1
+
+
+def test_inicio_inexistente_tem_mensagem_propria():
+    e = validar("S -> <X>\n@inicio <Nada>")["erro"]
+    assert e["codigo"] == "NAO_TERMINAL_SEM_PRODUCAO"
+    assert e["detalhes"]["nao_terminal"] == "X"  # o uso que vem primeiro no arquivo
+    e = validar("S -> x\n@inicio <Nada>")["erro"]
+    assert "@inicio" in e["mensagem"] and e["detalhes"]["usos"] == [{"linha": 2, "coluna": 9}]
+
+
+def test_linha_recuada_com_seta_aponta_a_seta():
+    e = validar("S -> x\n   A -> y")["erro"]
+    assert e["codigo"] == "GRAMATICA_INVALIDA"
+    assert (e["detalhes"]["linha"], e["detalhes"]["coluna"]) == (2, 6)
+    assert "recuo" in e["mensagem"]
+
+
+@pytest.mark.parametrize("corpo, coluna", [("x eps", 8), ("ε <A>", 6), ("{2} eps eps", 10)])
+def test_vazio_misturado_aponta_a_palavra(corpo, coluna):
+    e = validar(f"S -> {corpo}\nA -> a")["erro"]
+    assert e["codigo"] == "GRAMATICA_INVALIDA"
+    assert (e["detalhes"]["linha"], e["detalhes"]["coluna"]) == (1, coluna)
+
+
+def test_eps_dentro_de_palavra_e_texto():
+    assert gerar("S -> passos | {0.0001} eps", semente=1)["texto"] == "passos"
+    assert gerar("S -> <A>eps\nA -> eps", semente=1)["texto"] == "eps"
+
+
+def test_cordel_continua_valido_no_11():
+    assert gerar(CORDEL, semente=7) == gerar(CORDEL, semente=7)
+    assert validar(CORDEL)["ok"]
+
+
+def test_analise_linear_em_gramatica_longa():
+    # Uma cadeia A0 -> <A1> -> ... era quadrática (10 s com 9 mil regras).
+    import time
+    n = 9000
+    g = "\n".join(f"A{i} -> <A{i + 1}>" for i in range(n)) + f"\nA{n} -> x"
+    t = time.perf_counter()
+    assert analisar(g).inicio == "A0"
+    assert time.perf_counter() - t < 2
+
+
+# ---------- teto de tamanho da resposta ----------
+
+def test_tamanho_excedido_para_com_derivacao_parcial():
+    r = gerar("S -> {1000} <X><S> | x\nX -> " + "a" * 500, semente=1,
+              max_passos=2000, max_tamanho=200_000)
+    assert not r["ok"] and r["parcial"]
+    assert r["erro"]["codigo"] == "TAMANHO_EXCEDIDO"
+    d = r["erro"]["detalhes"]
+    assert d["limite"] == 200_000 and d["tamanho"] > 200_000
+    assert d["passo"] == len(r["passos"]) < 2000
+
+
+def test_tamanho_cobre_alternativa_larga():
+    r = gerar("S -> " + "<A>" * 3000 + "\nA -> ε", semente=1, max_tamanho=1_000_000)
+    assert r["erro"]["codigo"] == "TAMANHO_EXCEDIDO"
+
+
+def test_tamanho_invalido():
+    with pytest.raises(ValueError):
+        gerar("S -> x", max_tamanho=0)
+
+
+def test_api_recusa_gramatica_grande_demais():
+    pytest.importorskip("httpx")  # o TestClient precisa dele
+    from fastapi.testclient import TestClient
+    from app import app
+    c = TestClient(app)
+    r = c.post("/api/gerar", json={"gramatica": "S -> " + "x" * 100_000})
+    assert r.status_code == 422
+    r = c.post("/api/gerar", json={"gramatica": "S -> x", "semente": 1})
+    assert r.status_code == 200 and r.json()["texto"] == "x"

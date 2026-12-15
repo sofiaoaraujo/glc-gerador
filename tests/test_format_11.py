@@ -15,7 +15,6 @@ def test_implicit_start_and_literal_eps_substring():
     assert warning["linha"] == 3
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="Parser ainda rejeita @inicio")
 def test_start_directive_after_rules_overrides_first_rule():
     result = gerar("A -> x\nS -> y<A>\n@inicio <S>", semente=0)
     assert result["simbolo_inicial"] == "S"
@@ -23,7 +22,6 @@ def test_start_directive_after_rules_overrides_first_rule():
     assert result["avisos"] == []
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="Falta validar o alvo de @inicio")
 def test_undefined_start_reports_directive_line():
     error = validar("@inicio <Missing>\nS -> x")["erro"]
     assert error["codigo"] == "NAO_TERMINAL_SEM_PRODUCAO"
@@ -31,19 +29,16 @@ def test_undefined_start_reports_directive_line():
     assert error["detalhes"]["usos"][0]["linha"] == 1
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="Parser rejeita já o primeiro @inicio")
 def test_duplicate_start_reports_second_directive():
     error = validar("@inicio <S>\nS -> x\n@inicio <S>")["erro"]
     assert error["codigo"] == "GRAMATICA_INVALIDA"
     assert error["detalhes"]["linha"] == 3
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="Parser ainda lê eps como texto")
 def test_eps_is_an_alias_for_empty_production():
     assert validar("S -> {2} eps")["regras"] == validar("S -> {2} ε")["regras"]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="Parser ainda aceita eps misturado")
 def test_eps_cannot_be_mixed_with_text():
     result = validar("S -> eps x")
     assert not result["ok"]

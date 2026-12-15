@@ -26,3 +26,6 @@ env/
 # Arquivos locais do grupo (não vão para o repositório público)
 CLAUDE.md
 kit-*.zip
+
+# Rascunhos locais
+rascunho/

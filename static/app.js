@@ -60,12 +60,12 @@ glc.addEventListener("input", () => {
 
 // ---------- validação dos campos ----------
 
-function inteiro(input, { vazio = false, minimo = null } = {}) {
+function inteiro(input, { vazio = false, minimo = null, maximo = null } = {}) {
   const v = input.value.trim();
   if (v === "" && vazio) return { ok: true, valor: null };
   if (!/^-?\d+$/.test(v)) return { ok: false };
   const n = Number(v);
-  if (!Number.isSafeInteger(n) || (minimo !== null && n < minimo)) return { ok: false };
+  if (!Number.isSafeInteger(n) || (minimo !== null && n < minimo) || (maximo !== null && n > maximo)) return { ok: false };
   return { ok: true, valor: n };
 }
 
@@ -79,8 +79,8 @@ function lerPedido() {
   const pedido = {
     gramatica: glc.value,
     semente: marcar(semente, inteiro(semente, { vazio: true }), "A semente precisa ser um número inteiro (ou ficar vazia)."),
-    max_profundidade: marcar(maxProf, inteiro(maxProf, { minimo: 1 }), "A profundidade máxima precisa ser um inteiro maior que zero."),
-    max_passos: marcar(maxPassos, inteiro(maxPassos, { minimo: 1 }), "Os passos máximos precisam ser um inteiro maior que zero."),
+    max_profundidade: marcar(maxProf, inteiro(maxProf, { minimo: 1, maximo: Number(maxProf.max) }), `A profundidade máxima precisa ser um inteiro de 1 a ${maxProf.max}.`),
+    max_passos: marcar(maxPassos, inteiro(maxPassos, { minimo: 1, maximo: Number(maxPassos.max) }), `Os passos máximos precisam ser um inteiro de 1 a ${maxPassos.max}.`),
   };
   if (!pedido.gramatica.trim()) erros.unshift("Cole ou carregue uma gramática antes de gerar.");
   return { pedido, erros };
@@ -130,7 +130,7 @@ const acoesErro = {
   },
   mudarLimite(nome, valor) {
     const campo = nome === "max_passos" ? maxPassos : maxProf;
-    campo.value = valor;
+    campo.value = Math.min(valor, Number(campo.max));
     campo.setAttribute("aria-invalid", "false");
     irParaGerar(campo);
   },

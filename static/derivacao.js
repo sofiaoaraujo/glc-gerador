@@ -167,6 +167,8 @@ window.Derivacao = (() => {
   function desenharPilha(alvo, p, { destaque = null, fundo = false, marcados = new Set() } = {}) {
     alvo.replaceChildren();
     const pilha = p?.pilha ?? [];
+    const altura = pilha.filter((s) => !s.fundo).length;
+    alvo.dataset.altura = !pilha.length ? "" : altura === 0 ? "só o fundo $" : `${altura} ${altura === 1 ? "símbolo" : "símbolos"} acima do $` + (marcados.size ? " · ▌ entrou agora" : "");
     if (!pilha.length) {
       const li = document.createElement("li");
       li.append(vazio("(vazia)"));

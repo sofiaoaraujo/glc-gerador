@@ -111,7 +111,8 @@ Esta lista é o contrato entre o formato, o parser (Pierre) e os testes
 **Erros** (a gramática não é carregada):
 
 - um arquivo sem nenhuma regra, só com comentários e linhas em branco
-  (`GRAMATICA_VAZIA`);
+  (`GRAMATICA_VAZIA`). Se ele tiver só um `@inicio <Nome>`, o erro é o do
+  símbolo sem regra (`NAO_TERMINAL_SEM_PRODUCAO`, abaixo);
 - uma linha sem recuo que não é `Nome -> ...`, nem `@inicio <Nome>`, nem
   comentário, nem linha em branco (`GRAMATICA_INVALIDA`);
 - uma linha com `|` ou com recuo antes de qualquer regra
@@ -121,8 +122,8 @@ Esta lista é o contrato entre o formato, o parser (Pierre) e os testes
   `<Cordel> -> ...` (`GRAMATICA_INVALIDA`);
 - uma alternativa vazia, como em `A -> x | | y` ou `A -> x |` (para vazio,
   use `ε`) (`GRAMATICA_INVALIDA`);
-- um `ε` ou `eps` misturado com texto, como em `A -> ε x`
-  (`GRAMATICA_INVALIDA`);
+- um `ε` ou `eps` misturado com texto, como em `A -> ε x` ou
+  `A -> o eps final` (`GRAMATICA_INVALIDA`);
 - um `<` sem `>`, um nome inválido dentro de `< >` ou um `>` solto
   (`GRAMATICA_INVALIDA`);
 - um escape desconhecido, como `\q` (`GRAMATICA_INVALIDA`);
@@ -162,5 +163,8 @@ dentro dele, e a recursão termina com probabilidade 1. Mesmo assim, o motor par
 - o não-terminal improdutivo ganhou código próprio,
   `NAO_TERMINAL_IMPRODUTIVO`, e o inalcançável, `NAO_TERMINAL_INALCANCAVEL`.
 
-Toda gramática 1.0 que não usa `eps` sozinho como texto nem `->` numa linha
-com recuo continua válida e gera o mesmo texto.
+Toda gramática 1.0 continua válida e gera o mesmo texto, com duas exceções:
+`eps` passou a ser palavra reservada, então uma alternativa que só tem `eps`
+vira produção vazia e `eps` como palavra solta no meio do texto (como em
+`A -> o eps final`) é erro; e uma linha com recuo não pode ter `->`. `eps`
+dentro de outra palavra (`epsilon`, `passos`) continua sendo texto.

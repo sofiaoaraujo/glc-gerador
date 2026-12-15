@@ -12,8 +12,10 @@ import json
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException, Response
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -25,6 +27,15 @@ EXEMPLOS = RAIZ / "exemplos"
 GRAMATICAS = RAIZ / "gramaticas"
 
 app = FastAPI(title="Gerador de cordel com GLC")
+
+
+@app.exception_handler(RequestValidationError)
+async def pedido_invalido(request: Request, exc: RequestValidationError) -> JSONResponse:
+    # O 422 padrão devolve, em detail[].input, o valor recusado inteiro: uma
+    # gramática grande demais voltaria toda na resposta. Fica só onde e por quê.
+    detalhes = [{k: v for k, v in e.items() if k in ("type", "loc", "msg", "ctx")}
+                for e in exc.errors()]
+    return JSONResponse(status_code=422, content={"detail": jsonable_encoder(detalhes)})
 
 
 # Saídas falsas que o mock pode devolver (?mock=<nome>). Lista fechada:
@@ -49,9 +60,11 @@ class PedidoGerar(BaseModel):
     # Tetos para o servidor não ficar sem memória. Cada passo do JSON guarda a
     # pilha, a saída e a forma sentencial inteiras, então o JSON cresce com o
     # QUADRADO do número de passos e com o tamanho dos terminais. Os passos
-    # limitam o número; o motor ainda corta a derivação com TAMANHO_EXCEDIDO
-    # quando os passos passam de ~50 MB (motor.gerador.MAX_TAMANHO), o que
-    # cobre terminais longos e alternativas largas. O cordel.glc usa no máximo
+    # limitam o número; o motor ainda para com TAMANHO_EXCEDIDO antes de a
+    # resposta inteira passar de 50 MB em UTF-8 (motor.gerador.MAX_TAMANHO),
+    # o que cobre terminais longos e alternativas largas. Pico de RAM medido
+    # no pior caso: ~140 MiB; ~390 MiB com texto ASCII misturado a emoji, que
+    # o Python guarda com 4 bytes por caractere. O cordel.glc usa no máximo
     # 236 passos e 2 MB em 2000 sementes.
     max_profundidade: int = Field(50, ge=1, le=500)
     max_passos: int = Field(1000, ge=1, le=2000)

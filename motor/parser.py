@@ -358,7 +358,9 @@ def analisar(texto: str) -> Gramatica:
     linhas = texto.split("\n")
 
     brutas, diretiva = _ler_linhas(linhas)
-    if not brutas:
+    # Só com '@inicio <S>' e nenhuma regra, o erro é o do símbolo sem regra
+    # (NAO_TERMINAL_SEM_PRODUCAO, mais abaixo), que diz o que falta.
+    if not brutas and not diretiva:
         raise ErroGramatica(
             "GRAMATICA_VAZIA",
             "A gramática não tem nenhuma regra: o texto está vazio ou só tem comentários. "

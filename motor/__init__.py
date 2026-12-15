@@ -6,6 +6,7 @@ Uso:
 """
 
 from .gerador import gerar, normalizar, validar
+from .enumerador import enumerar
 from .parser import ErroGramatica, Gramatica, analisar
 
-__all__ = ["gerar", "validar", "normalizar", "analisar", "ErroGramatica", "Gramatica"]
+__all__ = ["gerar", "enumerar", "validar", "normalizar", "analisar", "ErroGramatica", "Gramatica"]

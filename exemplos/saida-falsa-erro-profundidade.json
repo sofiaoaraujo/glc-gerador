@@ -1,0 +1,1966 @@
+{
+  "versao": "1.0",
+  "ok": false,
+  "parcial": true,
+  "semente": 13,
+  "simbolo_inicial": "Cordel",
+  "parametros": {
+    "max_profundidade": 4,
+    "max_passos": 10000
+  },
+  "texto": null,
+  "regras": [
+    {
+      "id": 0,
+      "cabeca": "Cordel",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "nt": "Titulo"
+        },
+        {
+          "t": " "
+        },
+        {
+          "nt": "Abertura"
+        },
+        {
+          "t": " \n\n "
+        },
+        {
+          "nt": "Causo"
+        },
+        {
+          "t": " \n\n "
+        },
+        {
+          "nt": "Despedida"
+        }
+      ],
+      "peso": 1,
+      "linha": 9
+    },
+    {
+      "id": 1,
+      "cabeca": "Titulo",
+      "alternativa": 0,
+      "corpo": [],
+      "peso": 2,
+      "linha": 11
+    },
+    {
+      "id": 2,
+      "cabeca": "Titulo",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n"
+        }
+      ],
+      "peso": 1,
+      "linha": 11
+    },
+    {
+      "id": 3,
+      "cabeca": "Abertura",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João."
+        }
+      ],
+      "peso": 1,
+      "linha": 13
+    },
+    {
+      "id": 4,
+      "cabeca": "Causo",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "nt": "Estrofe"
+        }
+      ],
+      "peso": 3,
+      "linha": 22
+    },
+    {
+      "id": 5,
+      "cabeca": "Causo",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "nt": "Apresenta"
+        },
+        {
+          "t": " \n « \n "
+        },
+        {
+          "nt": "Causo"
+        },
+        {
+          "t": " \n » \n "
+        },
+        {
+          "nt": "Fecho"
+        }
+      ],
+      "peso": 1,
+      "linha": 23
+    },
+    {
+      "id": 6,
+      "cabeca": "Estrofe",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "nt": "Sextilha_ÃO"
+        }
+      ],
+      "peso": 1,
+      "linha": 25
+    },
+    {
+      "id": 7,
+      "cabeca": "Estrofe",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "nt": "Sextilha_ADO"
+        }
+      ],
+      "peso": 1,
+      "linha": 25
+    },
+    {
+      "id": 8,
+      "cabeca": "Sextilha_ÃO",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "nt": "Verso_1"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Verso_ÃO_2"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Verso_3"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Verso_ÃO_4"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Verso_5"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Verso_ÃO_6"
+        }
+      ],
+      "peso": 1,
+      "linha": 28
+    },
+    {
+      "id": 9,
+      "cabeca": "Sextilha_ADO",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "nt": "Verso_1"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Verso_ADO_2"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Verso_3"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Verso_ADO_4"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Verso_5"
+        },
+        {
+          "t": " \n "
+        },
+        {
+          "nt": "Verso_ADO_6"
+        }
+      ],
+      "peso": 1,
+      "linha": 29
+    },
+    {
+      "id": 10,
+      "cabeca": "Verso_1",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "Certa vez, no fim do dia,"
+        }
+      ],
+      "peso": 1,
+      "linha": 32
+    },
+    {
+      "id": 11,
+      "cabeca": "Verso_1",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "Quando a lua apareceu,"
+        }
+      ],
+      "peso": 1,
+      "linha": 32
+    },
+    {
+      "id": 12,
+      "cabeca": "Verso_3",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "nt": "Bicho"
+        },
+        {
+          "t": " saiu da toca"
+        }
+      ],
+      "peso": 1,
+      "linha": 33
+    },
+    {
+      "id": 13,
+      "cabeca": "Verso_3",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "nt": "Bicho"
+        },
+        {
+          "t": " subiu na serra"
+        }
+      ],
+      "peso": 1,
+      "linha": 33
+    },
+    {
+      "id": 14,
+      "cabeca": "Verso_5",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "e sem medo de ninguém"
+        }
+      ],
+      "peso": 1,
+      "linha": 34
+    },
+    {
+      "id": 15,
+      "cabeca": "Verso_5",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "e correndo feito doido"
+        }
+      ],
+      "peso": 1,
+      "linha": 34
+    },
+    {
+      "id": 16,
+      "cabeca": "Bicho",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "o bode"
+        }
+      ],
+      "peso": 1,
+      "linha": 35
+    },
+    {
+      "id": 17,
+      "cabeca": "Bicho",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "o gato"
+        }
+      ],
+      "peso": 1,
+      "linha": 35
+    },
+    {
+      "id": 18,
+      "cabeca": "Bicho",
+      "alternativa": 2,
+      "corpo": [
+        {
+          "t": "o galo"
+        }
+      ],
+      "peso": 1,
+      "linha": 35
+    },
+    {
+      "id": 19,
+      "cabeca": "Bicho",
+      "alternativa": 3,
+      "corpo": [
+        {
+          "t": "o sapo"
+        }
+      ],
+      "peso": 1,
+      "linha": 35
+    },
+    {
+      "id": 20,
+      "cabeca": "Verso_ÃO_2",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "ventava forte no chão,"
+        }
+      ],
+      "peso": 1,
+      "linha": 38
+    },
+    {
+      "id": 21,
+      "cabeca": "Verso_ÃO_2",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "trovejava no sertão,"
+        }
+      ],
+      "peso": 1,
+      "linha": 38
+    },
+    {
+      "id": 22,
+      "cabeca": "Verso_ÃO_4",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "com fome de requeijão,"
+        }
+      ],
+      "peso": 1,
+      "linha": 39
+    },
+    {
+      "id": 23,
+      "cabeca": "Verso_ÃO_4",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "atrás de um pé de feijão,"
+        }
+      ],
+      "peso": 1,
+      "linha": 39
+    },
+    {
+      "id": 24,
+      "cabeca": "Verso_ÃO_6",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "foi parar no Maranhão."
+        }
+      ],
+      "peso": 1,
+      "linha": 40
+    },
+    {
+      "id": 25,
+      "cabeca": "Verso_ÃO_6",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "voltou sem nenhum tostão."
+        }
+      ],
+      "peso": 1,
+      "linha": 40
+    },
+    {
+      "id": 26,
+      "cabeca": "Verso_ADO_2",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "debaixo de um sol danado,"
+        }
+      ],
+      "peso": 1,
+      "linha": 43
+    },
+    {
+      "id": 27,
+      "cabeca": "Verso_ADO_2",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "e o céu escuro e fechado,"
+        }
+      ],
+      "peso": 1,
+      "linha": 43
+    },
+    {
+      "id": 28,
+      "cabeca": "Verso_ADO_4",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "procurando seu roçado,"
+        }
+      ],
+      "peso": 1,
+      "linha": 44
+    },
+    {
+      "id": 29,
+      "cabeca": "Verso_ADO_4",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "muito sujo e assustado,"
+        }
+      ],
+      "peso": 1,
+      "linha": 44
+    },
+    {
+      "id": 30,
+      "cabeca": "Verso_ADO_6",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "foi bater num descampado."
+        }
+      ],
+      "peso": 1,
+      "linha": 45
+    },
+    {
+      "id": 31,
+      "cabeca": "Verso_ADO_6",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "foi dormir desconsolado."
+        }
+      ],
+      "peso": 1,
+      "linha": 45
+    },
+    {
+      "id": 32,
+      "cabeca": "Apresenta",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:"
+        }
+      ],
+      "peso": 1,
+      "linha": 47
+    },
+    {
+      "id": 33,
+      "cabeca": "Fecho",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "Quando o cantador parou \n o povo bateu a mão, \n e quem estava escutando \n guardou no seu coração. \n E agora eu volto ao meu causo \n que ficou sem conclusão."
+        }
+      ],
+      "peso": 1,
+      "linha": 54
+    },
+    {
+      "id": 34,
+      "cabeca": "Despedida",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "Aqui termino os meus versos \n do jeito que foi contado: \n quem gostou, que diga amém, \n quem não gostou, perdoado. \n E a moral desta peleja: \n "
+        },
+        {
+          "nt": "Moral"
+        }
+      ],
+      "peso": 1,
+      "linha": 61
+    },
+    {
+      "id": 35,
+      "cabeca": "Moral",
+      "alternativa": 0,
+      "corpo": [
+        {
+          "t": "não perde quem tem cuidado."
+        }
+      ],
+      "peso": 1,
+      "linha": 67
+    },
+    {
+      "id": 36,
+      "cabeca": "Moral",
+      "alternativa": 1,
+      "corpo": [
+        {
+          "t": "quem corre fica cansado."
+        }
+      ],
+      "peso": 1,
+      "linha": 67
+    }
+  ],
+  "passos": [
+    {
+      "n": 0,
+      "acao": "inicio",
+      "descricao": "empilha o fundo $ e o símbolo inicial",
+      "pilha": [
+        {
+          "nt": "Cordel",
+          "no": 0
+        },
+        {
+          "fundo": true
+        }
+      ],
+      "saida": "",
+      "forma_sentencial": [
+        {
+          "nt": "Cordel",
+          "no": 0
+        }
+      ]
+    },
+    {
+      "n": 1,
+      "acao": "expandir",
+      "no": 0,
+      "regra": 0,
+      "probabilidade": 1.0,
+      "profundidade": 0,
+      "pilha": [
+        {
+          "nt": "Titulo",
+          "no": 1
+        },
+        {
+          "t": " ",
+          "no": 2
+        },
+        {
+          "nt": "Abertura",
+          "no": 3
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "nt": "Causo",
+          "no": 5
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        },
+        {
+          "fundo": true
+        }
+      ],
+      "saida": "",
+      "forma_sentencial": [
+        {
+          "nt": "Titulo",
+          "no": 1
+        },
+        {
+          "t": " ",
+          "no": 2
+        },
+        {
+          "nt": "Abertura",
+          "no": 3
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "nt": "Causo",
+          "no": 5
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "acao": "expandir",
+      "no": 1,
+      "regra": 2,
+      "probabilidade": 0.3333,
+      "profundidade": 1,
+      "pilha": [
+        {
+          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "no": 8
+        },
+        {
+          "t": " ",
+          "no": 2
+        },
+        {
+          "nt": "Abertura",
+          "no": 3
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "nt": "Causo",
+          "no": 5
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        },
+        {
+          "fundo": true
+        }
+      ],
+      "saida": "",
+      "forma_sentencial": [
+        {
+          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "no": 8
+        },
+        {
+          "t": " ",
+          "no": 2
+        },
+        {
+          "nt": "Abertura",
+          "no": 3
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "nt": "Causo",
+          "no": 5
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "acao": "emitir",
+      "no": 8,
+      "terminal": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+      "profundidade": 2,
+      "pilha": [
+        {
+          "t": " ",
+          "no": 2
+        },
+        {
+          "nt": "Abertura",
+          "no": 3
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "nt": "Causo",
+          "no": 5
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        },
+        {
+          "fundo": true
+        }
+      ],
+      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+      "forma_sentencial": [
+        {
+          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "no": 8
+        },
+        {
+          "t": " ",
+          "no": 2
+        },
+        {
+          "nt": "Abertura",
+          "no": 3
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "nt": "Causo",
+          "no": 5
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "acao": "emitir",
+      "no": 2,
+      "terminal": " ",
+      "profundidade": 1,
+      "pilha": [
+        {
+          "nt": "Abertura",
+          "no": 3
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "nt": "Causo",
+          "no": 5
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        },
+        {
+          "fundo": true
+        }
+      ],
+      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n ",
+      "forma_sentencial": [
+        {
+          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "no": 8
+        },
+        {
+          "t": " ",
+          "no": 2
+        },
+        {
+          "nt": "Abertura",
+          "no": 3
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "nt": "Causo",
+          "no": 5
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "acao": "expandir",
+      "no": 3,
+      "regra": 3,
+      "probabilidade": 1.0,
+      "profundidade": 1,
+      "pilha": [
+        {
+          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "no": 9
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "nt": "Causo",
+          "no": 5
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        },
+        {
+          "fundo": true
+        }
+      ],
+      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n ",
+      "forma_sentencial": [
+        {
+          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "no": 8
+        },
+        {
+          "t": " ",
+          "no": 2
+        },
+        {
+          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "no": 9
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "nt": "Causo",
+          "no": 5
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "acao": "emitir",
+      "no": 9,
+      "terminal": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+      "profundidade": 2,
+      "pilha": [
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "nt": "Causo",
+          "no": 5
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        },
+        {
+          "fundo": true
+        }
+      ],
+      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+      "forma_sentencial": [
+        {
+          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "no": 8
+        },
+        {
+          "t": " ",
+          "no": 2
+        },
+        {
+          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "no": 9
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "nt": "Causo",
+          "no": 5
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "acao": "emitir",
+      "no": 4,
+      "terminal": " \n\n ",
+      "profundidade": 1,
+      "pilha": [
+        {
+          "nt": "Causo",
+          "no": 5
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        },
+        {
+          "fundo": true
+        }
+      ],
+      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n ",
+      "forma_sentencial": [
+        {
+          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "no": 8
+        },
+        {
+          "t": " ",
+          "no": 2
+        },
+        {
+          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "no": 9
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "nt": "Causo",
+          "no": 5
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "acao": "expandir",
+      "no": 5,
+      "regra": 5,
+      "probabilidade": 0.25,
+      "profundidade": 1,
+      "pilha": [
+        {
+          "nt": "Apresenta",
+          "no": 10
+        },
+        {
+          "t": " \n « \n ",
+          "no": 11
+        },
+        {
+          "nt": "Causo",
+          "no": 12
+        },
+        {
+          "t": " \n » \n ",
+          "no": 13
+        },
+        {
+          "nt": "Fecho",
+          "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        },
+        {
+          "fundo": true
+        }
+      ],
+      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n ",
+      "forma_sentencial": [
+        {
+          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "no": 8
+        },
+        {
+          "t": " ",
+          "no": 2
+        },
+        {
+          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "no": 9
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "nt": "Apresenta",
+          "no": 10
+        },
+        {
+          "t": " \n « \n ",
+          "no": 11
+        },
+        {
+          "nt": "Causo",
+          "no": 12
+        },
+        {
+          "t": " \n » \n ",
+          "no": 13
+        },
+        {
+          "nt": "Fecho",
+          "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "acao": "expandir",
+      "no": 10,
+      "regra": 32,
+      "probabilidade": 1.0,
+      "profundidade": 2,
+      "pilha": [
+        {
+          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
+          "no": 15
+        },
+        {
+          "t": " \n « \n ",
+          "no": 11
+        },
+        {
+          "nt": "Causo",
+          "no": 12
+        },
+        {
+          "t": " \n » \n ",
+          "no": 13
+        },
+        {
+          "nt": "Fecho",
+          "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        },
+        {
+          "fundo": true
+        }
+      ],
+      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n ",
+      "forma_sentencial": [
+        {
+          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "no": 8
+        },
+        {
+          "t": " ",
+          "no": 2
+        },
+        {
+          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "no": 9
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
+          "no": 15
+        },
+        {
+          "t": " \n « \n ",
+          "no": 11
+        },
+        {
+          "nt": "Causo",
+          "no": 12
+        },
+        {
+          "t": " \n » \n ",
+          "no": 13
+        },
+        {
+          "nt": "Fecho",
+          "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "acao": "emitir",
+      "no": 15,
+      "terminal": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
+      "profundidade": 3,
+      "pilha": [
+        {
+          "t": " \n « \n ",
+          "no": 11
+        },
+        {
+          "nt": "Causo",
+          "no": 12
+        },
+        {
+          "t": " \n » \n ",
+          "no": 13
+        },
+        {
+          "nt": "Fecho",
+          "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        },
+        {
+          "fundo": true
+        }
+      ],
+      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
+      "forma_sentencial": [
+        {
+          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "no": 8
+        },
+        {
+          "t": " ",
+          "no": 2
+        },
+        {
+          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "no": 9
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
+          "no": 15
+        },
+        {
+          "t": " \n « \n ",
+          "no": 11
+        },
+        {
+          "nt": "Causo",
+          "no": 12
+        },
+        {
+          "t": " \n » \n ",
+          "no": 13
+        },
+        {
+          "nt": "Fecho",
+          "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "acao": "emitir",
+      "no": 11,
+      "terminal": " \n « \n ",
+      "profundidade": 2,
+      "pilha": [
+        {
+          "nt": "Causo",
+          "no": 12
+        },
+        {
+          "t": " \n » \n ",
+          "no": 13
+        },
+        {
+          "nt": "Fecho",
+          "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        },
+        {
+          "fundo": true
+        }
+      ],
+      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão: \n « \n ",
+      "forma_sentencial": [
+        {
+          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "no": 8
+        },
+        {
+          "t": " ",
+          "no": 2
+        },
+        {
+          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "no": 9
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
+          "no": 15
+        },
+        {
+          "t": " \n « \n ",
+          "no": 11
+        },
+        {
+          "nt": "Causo",
+          "no": 12
+        },
+        {
+          "t": " \n » \n ",
+          "no": 13
+        },
+        {
+          "nt": "Fecho",
+          "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "acao": "expandir",
+      "no": 12,
+      "regra": 4,
+      "probabilidade": 0.75,
+      "profundidade": 2,
+      "pilha": [
+        {
+          "nt": "Estrofe",
+          "no": 16
+        },
+        {
+          "t": " \n » \n ",
+          "no": 13
+        },
+        {
+          "nt": "Fecho",
+          "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        },
+        {
+          "fundo": true
+        }
+      ],
+      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão: \n « \n ",
+      "forma_sentencial": [
+        {
+          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "no": 8
+        },
+        {
+          "t": " ",
+          "no": 2
+        },
+        {
+          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "no": 9
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
+          "no": 15
+        },
+        {
+          "t": " \n « \n ",
+          "no": 11
+        },
+        {
+          "nt": "Estrofe",
+          "no": 16
+        },
+        {
+          "t": " \n » \n ",
+          "no": 13
+        },
+        {
+          "nt": "Fecho",
+          "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "acao": "expandir",
+      "no": 16,
+      "regra": 6,
+      "probabilidade": 0.5,
+      "profundidade": 3,
+      "pilha": [
+        {
+          "nt": "Sextilha_ÃO",
+          "no": 17
+        },
+        {
+          "t": " \n » \n ",
+          "no": 13
+        },
+        {
+          "nt": "Fecho",
+          "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        },
+        {
+          "fundo": true
+        }
+      ],
+      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão: \n « \n ",
+      "forma_sentencial": [
+        {
+          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "no": 8
+        },
+        {
+          "t": " ",
+          "no": 2
+        },
+        {
+          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "no": 9
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
+          "no": 15
+        },
+        {
+          "t": " \n « \n ",
+          "no": 11
+        },
+        {
+          "nt": "Sextilha_ÃO",
+          "no": 17
+        },
+        {
+          "t": " \n » \n ",
+          "no": 13
+        },
+        {
+          "nt": "Fecho",
+          "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "acao": "expandir",
+      "no": 17,
+      "regra": 8,
+      "probabilidade": 1.0,
+      "profundidade": 4,
+      "pilha": [
+        {
+          "nt": "Verso_1",
+          "no": 18
+        },
+        {
+          "t": " \n ",
+          "no": 19
+        },
+        {
+          "nt": "Verso_ÃO_2",
+          "no": 20
+        },
+        {
+          "t": " \n ",
+          "no": 21
+        },
+        {
+          "nt": "Verso_3",
+          "no": 22
+        },
+        {
+          "t": " \n ",
+          "no": 23
+        },
+        {
+          "nt": "Verso_ÃO_4",
+          "no": 24
+        },
+        {
+          "t": " \n ",
+          "no": 25
+        },
+        {
+          "nt": "Verso_5",
+          "no": 26
+        },
+        {
+          "t": " \n ",
+          "no": 27
+        },
+        {
+          "nt": "Verso_ÃO_6",
+          "no": 28
+        },
+        {
+          "t": " \n » \n ",
+          "no": 13
+        },
+        {
+          "nt": "Fecho",
+          "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        },
+        {
+          "fundo": true
+        }
+      ],
+      "saida": "O CAUSO DA ASSOMBRAÇÃO \n\n Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João. \n\n Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão: \n « \n ",
+      "forma_sentencial": [
+        {
+          "t": "O CAUSO DA ASSOMBRAÇÃO \n\n",
+          "no": 8
+        },
+        {
+          "t": " ",
+          "no": 2
+        },
+        {
+          "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João.",
+          "no": 9
+        },
+        {
+          "t": " \n\n ",
+          "no": 4
+        },
+        {
+          "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:",
+          "no": 15
+        },
+        {
+          "t": " \n « \n ",
+          "no": 11
+        },
+        {
+          "nt": "Verso_1",
+          "no": 18
+        },
+        {
+          "t": " \n ",
+          "no": 19
+        },
+        {
+          "nt": "Verso_ÃO_2",
+          "no": 20
+        },
+        {
+          "t": " \n ",
+          "no": 21
+        },
+        {
+          "nt": "Verso_3",
+          "no": 22
+        },
+        {
+          "t": " \n ",
+          "no": 23
+        },
+        {
+          "nt": "Verso_ÃO_4",
+          "no": 24
+        },
+        {
+          "t": " \n ",
+          "no": 25
+        },
+        {
+          "nt": "Verso_5",
+          "no": 26
+        },
+        {
+          "t": " \n ",
+          "no": 27
+        },
+        {
+          "nt": "Verso_ÃO_6",
+          "no": 28
+        },
+        {
+          "t": " \n » \n ",
+          "no": 13
+        },
+        {
+          "nt": "Fecho",
+          "no": 14
+        },
+        {
+          "t": " \n\n ",
+          "no": 6
+        },
+        {
+          "nt": "Despedida",
+          "no": 7
+        }
+      ]
+    }
+  ],
+  "arvore": {
+    "id": 0,
+    "simbolo": {
+      "nt": "Cordel"
+    },
+    "profundidade": 0,
+    "filhos": [
+      {
+        "id": 1,
+        "simbolo": {
+          "nt": "Titulo"
+        },
+        "profundidade": 1,
+        "filhos": [
+          {
+            "id": 8,
+            "simbolo": {
+              "t": "O CAUSO DA ASSOMBRAÇÃO \n\n"
+            },
+            "profundidade": 2,
+            "filhos": [],
+            "passo": 3
+          }
+        ],
+        "regra": 2,
+        "passo": 2
+      },
+      {
+        "id": 2,
+        "simbolo": {
+          "t": " "
+        },
+        "profundidade": 1,
+        "filhos": [],
+        "passo": 4
+      },
+      {
+        "id": 3,
+        "simbolo": {
+          "nt": "Abertura"
+        },
+        "profundidade": 1,
+        "filhos": [
+          {
+            "id": 9,
+            "simbolo": {
+              "t": "Peço licença ao leitor \n e ao povo lá do sertão, \n pois agora vou contar \n um causo de assombração \n que eu ouvi de um cantador \n na noite de São João."
+            },
+            "profundidade": 2,
+            "filhos": [],
+            "passo": 6
+          }
+        ],
+        "regra": 3,
+        "passo": 5
+      },
+      {
+        "id": 4,
+        "simbolo": {
+          "t": " \n\n "
+        },
+        "profundidade": 1,
+        "filhos": [],
+        "passo": 7
+      },
+      {
+        "id": 5,
+        "simbolo": {
+          "nt": "Causo"
+        },
+        "profundidade": 1,
+        "filhos": [
+          {
+            "id": 10,
+            "simbolo": {
+              "nt": "Apresenta"
+            },
+            "profundidade": 2,
+            "filhos": [
+              {
+                "id": 15,
+                "simbolo": {
+                  "t": "Foi então que um cantador \n puxou a sua canção, \n afinou sua viola \n e falou com emoção: \n Escute bem, minha gente, \n este causo do sertão:"
+                },
+                "profundidade": 3,
+                "filhos": [],
+                "passo": 10
+              }
+            ],
+            "regra": 32,
+            "passo": 9
+          },
+          {
+            "id": 11,
+            "simbolo": {
+              "t": " \n « \n "
+            },
+            "profundidade": 2,
+            "filhos": [],
+            "passo": 11
+          },
+          {
+            "id": 12,
+            "simbolo": {
+              "nt": "Causo"
+            },
+            "profundidade": 2,
+            "filhos": [
+              {
+                "id": 16,
+                "simbolo": {
+                  "nt": "Estrofe"
+                },
+                "profundidade": 3,
+                "filhos": [
+                  {
+                    "id": 17,
+                    "simbolo": {
+                      "nt": "Sextilha_ÃO"
+                    },
+                    "profundidade": 4,
+                    "filhos": [
+                      {
+                        "id": 18,
+                        "simbolo": {
+                          "nt": "Verso_1"
+                        },
+                        "profundidade": 5,
+                        "filhos": []
+                      },
+                      {
+                        "id": 19,
+                        "simbolo": {
+                          "t": " \n "
+                        },
+                        "profundidade": 5,
+                        "filhos": []
+                      },
+                      {
+                        "id": 20,
+                        "simbolo": {
+                          "nt": "Verso_ÃO_2"
+                        },
+                        "profundidade": 5,
+                        "filhos": []
+                      },
+                      {
+                        "id": 21,
+                        "simbolo": {
+                          "t": " \n "
+                        },
+                        "profundidade": 5,
+                        "filhos": []
+                      },
+                      {
+                        "id": 22,
+                        "simbolo": {
+                          "nt": "Verso_3"
+                        },
+                        "profundidade": 5,
+                        "filhos": []
+                      },
+                      {
+                        "id": 23,
+                        "simbolo": {
+                          "t": " \n "
+                        },
+                        "profundidade": 5,
+                        "filhos": []
+                      },
+                      {
+                        "id": 24,
+                        "simbolo": {
+                          "nt": "Verso_ÃO_4"
+                        },
+                        "profundidade": 5,
+                        "filhos": []
+                      },
+                      {
+                        "id": 25,
+                        "simbolo": {
+                          "t": " \n "
+                        },
+                        "profundidade": 5,
+                        "filhos": []
+                      },
+                      {
+                        "id": 26,
+                        "simbolo": {
+                          "nt": "Verso_5"
+                        },
+                        "profundidade": 5,
+                        "filhos": []
+                      },
+                      {
+                        "id": 27,
+                        "simbolo": {
+                          "t": " \n "
+                        },
+                        "profundidade": 5,
+                        "filhos": []
+                      },
+                      {
+                        "id": 28,
+                        "simbolo": {
+                          "nt": "Verso_ÃO_6"
+                        },
+                        "profundidade": 5,
+                        "filhos": []
+                      }
+                    ],
+                    "regra": 8,
+                    "passo": 14
+                  }
+                ],
+                "regra": 6,
+                "passo": 13
+              }
+            ],
+            "regra": 4,
+            "passo": 12
+          },
+          {
+            "id": 13,
+            "simbolo": {
+              "t": " \n » \n "
+            },
+            "profundidade": 2,
+            "filhos": []
+          },
+          {
+            "id": 14,
+            "simbolo": {
+              "nt": "Fecho"
+            },
+            "profundidade": 2,
+            "filhos": []
+          }
+        ],
+        "regra": 5,
+        "passo": 8
+      },
+      {
+        "id": 6,
+        "simbolo": {
+          "t": " \n\n "
+        },
+        "profundidade": 1,
+        "filhos": []
+      },
+      {
+        "id": 7,
+        "simbolo": {
+          "nt": "Despedida"
+        },
+        "profundidade": 1,
+        "filhos": []
+      }
+    ],
+    "regra": 0,
+    "passo": 1
+  },
+  "estatisticas": {
+    "passos": 15,
+    "expansoes": 8,
+    "terminais_emitidos": 6,
+    "profundidade_maxima": 5,
+    "nos": 29
+  },
+  "avisos": [],
+  "erro": {
+    "codigo": "PROFUNDIDADE_EXCEDIDA",
+    "mensagem": "A derivação passou da profundidade máxima (4) ao expandir <Verso_1>. A gramática pode ter recursão que raramente termina; tente outra semente, reduza o peso da alternativa recursiva ou aumente o limite.",
+    "detalhes": {
+      "limite": 4,
+      "nao_terminal": "Verso_1",
+      "no": 18,
+      "passo": 15
+    }
+  }
+}

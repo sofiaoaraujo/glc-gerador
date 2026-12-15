@@ -92,10 +92,29 @@ ou que ainda há textos inéditos.
 
 O campo `avisos` vem do parser. A função propaga `ErroGramatica` com o
 código e os detalhes originais, e lança `ValueError` para limites inválidos.
-O comando mostra o erro e termina com código 2. O suporte a recursos do
-[formato .glc](FORMATO.md) acompanha o parser instalado. Na base inicial
-desta contribuição, use a primeira regra como início e `ε` para vazio
-enquanto o suporte a `@inicio` e `eps` estiver pendente.
+O comando mostra o erro e termina com código 2.
+
+## Formato .glc 1.1
+
+O enumerador usa o mesmo parser do gerador e aceita o [formato .glc 1.1](FORMATO.md).
+A diretiva opcional `@inicio <Nome>` escolhe o símbolo inicial da busca.
+Ela pode aparecer uma única vez, em qualquer linha sem recuo. Sem a diretiva,
+a busca começa pelo não-terminal da primeira regra.
+
+```text
+@inicio <S>
+Letra -> a
+S -> <Letra>b | eps
+```
+
+Com `@inicio <S>`, o campo `cadeias` contém `["", "ab"]`. A alternativa `eps`
+produz a cadeia vazia na primeira expansão. Para obter `"ab"`, a busca ainda
+precisa expandir `<Letra>`. Sem a diretiva, a busca começa em `<Letra>` e
+produz apenas `"a"`.
+
+`eps` e `ε` são equivalentes e devem aparecer sozinhos na alternativa.
+Em uma linha recuada, o parser rejeita `->` sem escape. Para escrever a
+seta como texto nessa linha, use `-\>`.
 
 ## Custo e limitações
 

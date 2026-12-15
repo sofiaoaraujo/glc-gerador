@@ -3,17 +3,21 @@
 # Estrofes em sextilha: 6 versos de 7 sílabas poéticas, rimando o 2º, o 4º
 # e o 6º verso (esquema ABCBDB).
 #
-#   Cordel   -> Abertura  Historia  Despedida
-#   Historia -> Apresentacao Conflito Partida Encontro Enfrentamento Final
+#   Cordel -> Abertura  Causo  Despedida
+#   Causo  -> Apresentacao Conflito Partida Encontro Enfrentamento Final
 #
-# História dentro da história: numa das alternativas de <Encontro>, um velho
-# cantador conta um causo, que é uma <Historia> inteira. Esse causo pode ter
-# outro encontro com outro causo dentro, e assim por diante.
+# Causo dentro do causo: numa das alternativas de <Encontro>, um velho
+# cantador conta um causo, entre « », que é um <Causo> inteiro. Esse causo
+# pode ter outro encontro com outro causo dentro, e assim por diante. Os « »
+# aninhados mostram por que isto precisa de GLC e não de expressão regular.
 #
-# Por que termina: <Historia> só reaparece em 1 das 3 alternativas de
-# <Encontro>, e cada história tem um só encontro. Então cada história gera,
-# em média, 1/3 de história dentro dela (< 1), e a recursão termina com
+# Por que termina: <Causo> só reaparece em 1 das 3 alternativas de
+# <Encontro>, e cada causo tem um só encontro. Então cada causo gera, em
+# média, 1/3 de causo dentro dele (< 1), e a recursão termina com
 # probabilidade 1.
+#
+# As estrofes não terminam em //: quem junta estrofes põe // entre elas.
+# Assim o » do causo aninhado fecha logo depois do último verso.
 #
 # Rima e GLC: só se podem trocar livremente os versos que não rimam (como
 # <LugarVerso>, que é o 1º verso). Um trecho que cai em verso rimado precisa
@@ -23,11 +27,12 @@
 #
 # Limite de GLC: a gramática não "lembra" o nome sorteado na apresentação
 # (isso dependeria de contexto). Por isso, depois da primeira estrofe, quem
-# protagoniza a história é chamado de "a criatura", como se diz no sertão.
+# protagoniza o causo é chamado de "a criatura", como se diz no sertão.
 
-Cordel -> <Abertura> <Historia> <Despedida>
+Cordel -> <Abertura> // <Causo> // <Despedida>
 
-Historia -> <Apresentacao> <Conflito> <Partida> <Encontro> <Enfrentamento> <Final>
+Causo -> <Apresentacao> // <Conflito> // <Partida> // <Encontro> //
+         <Enfrentamento> // <Final>
 
 # ---------- Abertura (só no cordel de fora) ----------
 Abertura -> Peço licença ao leitor /
@@ -35,19 +40,19 @@ Abertura -> Peço licença ao leitor /
             Que eu ouvi de um cantador, /
             Guardada em minha memória; /
             Se a rima sair tortinha, /
-            Não me tirem a vitória. //
+            Não me tirem a vitória.
           | Valei-me, Santa Luzia, /
             Me empreste a sua visão, /
             Que eu quero cantar um caso /
             Das bandas do meu sertão, /
             Com rima bem amarrada /
-            E a viola em minha mão. //
+            E a viola em minha mão.
           | Quem quiser ouvir que chegue /
             E se assente no terreiro, /
             Pois o causo que hoje conto /
             Aconteceu por inteiro; /
             Quem duvidar, que pergunte /
-            Pro padre e pro boiadeiro. //
+            Pro padre e pro boiadeiro.
 
 # ---------- Apresentação ----------
 # Todos os nomes têm 3 sílabas poéticas e terminam em vogal átona, para
@@ -62,19 +67,19 @@ Apresentacao -> <LugarVerso> /
                 Por nome de <Nome>, /
                 De valentia e ternura, /
                 Que sonhava ver o mundo /
-                Atrás de grande aventura. //
+                Atrás de grande aventura.
               | Lá no alto da Borborema, /
                 Onde a seca é companheira, /
                 Vivia então <Nome>, /
                 De fala mansa e certeira, /
                 Que um belo dia jurou /
-                Sair pela terra inteira. //
+                Sair pela terra inteira.
               | Numa vila à beira-mar, /
                 Onde o vento faz cantiga, /
                 Veio ao mundo <Nome>, /
                 Sem ter medo de uma briga; /
                 Só que tinha um só defeito: /
-                O olho maior que a barriga. //
+                O olho maior que a barriga.
 
 # ---------- Conflito ----------
 Conflito -> Certo dia apareceu /
@@ -82,19 +87,19 @@ Conflito -> Certo dia apareceu /
             Que cercou o açude todo /
             E matou de sede o gado; /
             A criatura, zangada, /
-            Jurou dar fim ao malvado. //
+            Jurou dar fim ao malvado.
           | Mas numa noite sem lua /
             O Cão bateu na porteira /
             Trazendo um papel na mão /
             E uma proposta matreira: /
             Queria levar a sorte /
-            Do povo da cachoeira. //
+            Do povo da cachoeira.
           | Num domingo de manhã /
             O sol não quis acordar, /
             O galo ficou sem canto, /
             O rio parou de andar, /
             E a criatura entendeu /
-            Que alguém tinha que ajudar. //
+            Que alguém tinha que ajudar.
 
 # ---------- Partida ----------
 Partida -> Botou no bornal farinha, /
@@ -102,33 +107,33 @@ Partida -> Botou no bornal farinha, /
            Pôs na cabeça o chapéu, /
            Com Deus no seu coração, /
            E saiu de madrugada /
-           Caindo pelo sertão. //
+           Caindo pelo sertão.
          | Despediu-se da família, /
            Da cachorra e do jumento, /
            Subiu na estrada de terra /
            De cara virada ao vento, /
            Sem saber que lá adiante /
-           Ia ter muito tormento. //
+           Ia ter muito tormento.
 
 # ---------- Encontro: aqui fica a história dentro da história ----------
 Encontro -> Na encruzilhada encontrou /
             Uma velha rezadeira /
             Que lhe disse bem baixinho /
             Um conselho de primeira: /
-            <Conselho> //
+            <Conselho>
           | Encontrou mais adiante /
             Um cego na cantoria /
             Que lhe pediu um trocadinho, /
             E ganhou tudo o que havia; /
             O cego, muito contente, /
-            Cantou-lhe até meio-dia. //
+            Cantou-lhe até meio-dia.
           | Debaixo de um juazeiro /
             Cochilava um cantador, /
             Que lhe disse: — Antes de ir, /
             Escute, por seu favor, /
             Um causo que eu aprendi, /
             De verdade e de valor. //
-            <Historia>
+            «<Causo>» //
             <FimCauso>
 
 # Família de rima -eira: os dois últimos versos da estrofe da rezadeira.
@@ -141,13 +146,13 @@ FimCauso -> E quando o velho acabou /
             A criatura pensou /
             Em tudo o que ele dizia /
             E, se despedindo dele, /
-            Seguiu pela travessia. //
+            Seguiu pela travessia.
           | Quando o causo terminou, /
             O velho tinha sumido, /
             E onde ele estava sentado /
             Só ficou um som perdido; /
             A criatura benzeu-se /
-            E seguiu sem um ruído. //
+            E seguiu sem um ruído.
 
 # ---------- Enfrentamento ----------
 Enfrentamento -> Chegou no fim da jornada /
@@ -155,19 +160,19 @@ Enfrentamento -> Chegou no fim da jornada /
                  Chamou para uma peleja /
                  De verso metrificado /
                  E cantou a noite inteira /
-                 Até ser tudo acertado. //
+                 Até ser tudo acertado.
                | Usou de toda a esperteza /
                  Que aprendera pela estrada, /
                  Fez uma grande arapuca /
                  Com quatro paus e mais nada; /
                  O resto vocês já sabem: /
-                 Acabou numa risada. //
+                 Acabou numa risada.
                | Rezou para São José /
                  De terço na mão fechada, /
                  E o céu, de uma hora pra outra, /
                  Mandou chuva de enxurrada, /
                  Todo o mal que tinha a terra /
-                 Sumiu na mesma levada. //
+                 Sumiu na mesma levada.
 
 # ---------- Final ----------
 Final -> Voltou pra casa contente /
@@ -175,13 +180,13 @@ Final -> Voltou pra casa contente /
          Com sanfona, com zabumba, /
          Dançaram até a sesta, /
          E quem passa por lá hoje /
-         Ainda escuta o que resta. //
+         Ainda escuta o que resta.
        | E foi desde aquele dia /
          Que o sertão voltou a cantar, /
          E o nome da criatura /
          Virou nome de lugar, /
          E o povo jura até hoje /
-         Que a viu de noite passar. //
+         Que a viu de noite passar.
 
 # ---------- Despedida (só no cordel de fora) ----------
 # A primeira é um acróstico: as iniciais dos versos formam CORDEL.

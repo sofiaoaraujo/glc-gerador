@@ -1,0 +1,31 @@
+{
+  "versao": "1.0",
+  "ok": false,
+  "parcial": false,
+  "semente": 13,
+  "simbolo_inicial": "Cordel",
+  "parametros": {
+    "max_profundidade": 50,
+    "max_passos": 10000
+  },
+  "texto": null,
+  "regras": null,
+  "passos": [],
+  "arvore": null,
+  "estatisticas": null,
+  "avisos": [],
+  "erro": {
+    "codigo": "NAO_TERMINAL_IMPRODUTIVO",
+    "mensagem": "O não-terminal <Cordel> nunca termina: toda alternativa dele acaba voltando a um não-terminal que também não termina (recursão sem caso base). Acrescente uma alternativa só com texto ou que leve a uma que termine.",
+    "detalhes": {
+      "nao_terminal": "Cordel",
+      "linha": 9,
+      "coluna": 1,
+      "nao_terminais": [
+        "Cordel",
+        "Despedida",
+        "Moral"
+      ]
+    }
+  }
+}

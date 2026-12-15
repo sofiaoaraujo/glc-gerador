@@ -145,10 +145,13 @@ const acoesErro = {
   },
 };
 
+// Códigos de erro que apontam uma linha da gramática.
+const ERROS_COM_LINHA = new Set(["GRAMATICA_INVALIDA", "NAO_TERMINAL_SEM_PRODUCAO", "NAO_TERMINAL_IMPRODUTIVO"]);
+
 // Aviso em cima do editor quando o erro aponta uma linha da gramática.
 function marcarEditor(res) {
   const codigo = res.ok ? null : res.erro?.codigo;
-  const comLinha = codigo === "GRAMATICA_INVALIDA" || codigo === "NAO_TERMINAL_SEM_PRODUCAO";
+  const comLinha = ERROS_COM_LINHA.has(codigo);
   erroEditor.hidden = !comLinha;
   erroEditor.textContent = comLinha ? res.erro.mensagem ?? "" : "";
   if (comLinha) {
@@ -302,7 +305,7 @@ form.addEventListener("submit", async (ev) => {
     // - erro que aponta uma linha, pedido no caderno: fica no caderno, no aviso;
     // - nos outros casos: o varal (ou a tela de erro) do folheto nº 1, na banca.
     const codigo = res && !res.ok ? res.erro?.codigo : null;
-    const comLinha = codigo === "GRAMATICA_INVALIDA" || codigo === "NAO_TERMINAL_SEM_PRODUCAO";
+    const comLinha = ERROS_COM_LINHA.has(codigo);
     if (daBanca && res?.ok) { /* fica onde está */ }
     else if (!daBanca && comLinha) irPara("caderno", erroEditor, "center");
     else irPara("banca", $("resultado"));

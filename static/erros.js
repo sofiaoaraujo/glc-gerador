@@ -45,7 +45,7 @@ window.Erros = (() => {
     return dl.children.length ? dl : null;
   }
 
-  // Cada item pode ter texto e <code>: ["Crie a regra ", ["<X> -> …"], "."]
+  // Cada item pode ter texto e <code>: ["Crie a regra ", ["X -> …"], "."]
   function dicas(itens) {
     const bloco = criar("div", "dicas");
     bloco.append(criar("h4", "lab", "O que fazer"));
@@ -89,8 +89,9 @@ window.Erros = (() => {
           trecho,
           dicas([
             ["Confira se todo ", ["<"], " tem o seu ", [">"], " e se a regra tem a seta ", ["->"], "."],
-            ["Para usar ", ["< > | # ["], " como texto, escape com barra: ", ["\\<"], ", ", ["\\|"], ", ", ["\\#"], "…"],
-            ["Linha que começa com ", ["|"], " continua a regra de cima; ela precisa ter uma regra antes."],
+            ["No lado esquerdo o nome vem sem ", ["< >"], ": ", ["Cordel -> …"], ", e não ", ["<Cordel> -> …"], "."],
+            ["Para usar ", ["< > | # { /"], " como texto, escape com barra: ", ["\\<"], ", ", ["\\|"], ", ", ["\\/"], "…"],
+            ["Linha que começa com ", ["|"], " ou com recuo continua a regra de cima; ela precisa ter uma regra antes."],
           ]),
         ],
         botoes: [d.linha ? botao(`Ir para a linha ${d.linha}`, () => acoes.irParaLinha(d.linha, d.coluna)) : null],
@@ -117,11 +118,31 @@ window.Erros = (() => {
         corpo: [
           lista,
           dicas([
-            ["Crie a regra: ", [`${nome} -> …`], "."],
+            ["Crie a regra: ", [`${d.nao_terminal ?? "Nome"} -> …`], "."],
             ["Ou corrija o nome onde ele é usado: maiúsculas, acentos e ", ["_"], " contam."],
           ]),
         ],
         botoes: [],
+      };
+    },
+
+    NAO_TERMINAL_IMPRODUTIVO(res, d, acoes) {
+      const nome = nt(d.nao_terminal) ?? "Um não-terminal";
+      const outros = (Array.isArray(d.nao_terminais) ? d.nao_terminais : []).filter((n) => n !== d.nao_terminal);
+      return {
+        titulo: `${nome} nunca termina`,
+        corpo: [
+          dados([
+            ["Linha", d.linha],
+            ["Também presos", outros.length ? outros.map(nt).join(", ") : null],
+          ]),
+          dicas([
+            "Toda alternativa dele volta para um não-terminal que também não termina: é uma recursão sem caso base.",
+            ["Acrescente uma alternativa só com texto, como ", [`${d.nao_terminal ?? "Nome"} -> … | fim do verso`], ", ou uma que leve a um não-terminal que termina."],
+            "O problema costuma estar no último da cadeia: confira os outros não-terminais listados acima.",
+          ]),
+        ],
+        botoes: [d.linha ? botao(`Ir para a linha ${d.linha}`, () => acoes.irParaLinha(d.linha, d.coluna)) : null],
       };
     },
 
@@ -130,7 +151,7 @@ window.Erros = (() => {
         titulo: "A gramática está vazia",
         corpo: [
           dicas([
-            ["Escreva pelo menos uma regra, como ", ["<Inicio> -> Era uma vez"], "."],
+            ["Escreva pelo menos uma regra, como ", ["Inicio -> Era uma vez"], "."],
             ["Linhas que começam com ", ["#"], " são comentários e não contam como regra."],
           ]),
         ],
@@ -151,7 +172,7 @@ window.Erros = (() => {
           ]),
           dicas([
             "Tente outra semente: com outro sorteio a recursão pode acabar antes.",
-            ["Diminua o peso da alternativa recursiva, por exemplo ", ["[1]"], " em vez de ", ["[3]"], "."],
+            ["Diminua o peso da alternativa recursiva, por exemplo ", ["{1}"], " em vez de ", ["{3}"], "."],
             "Ou aumente a profundidade máxima.",
           ]),
         ],

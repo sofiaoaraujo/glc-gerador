@@ -182,9 +182,16 @@ Fim      -> E aqui termina o causo. | eps
 regra. Uma linha com recuo continua a regra de cima, e `#` começa um
 comentário.
 
+## Como trabalhamos
+
+A equipe definiu em conjunto as funcionalidades, a forma de implementar e como
+aplicar os conceitos da disciplina. Usamos ferramentas de IA para encontrar erros e criar testes; a equipe revisou e validou
+tudo.
+
 ## Equipe
 
 - Sofia: gramática principal, formato do arquivo, revisão e integração.
 - Pierre: motor (parser e gerador com pilha).
 - Luciana: interface.
 - Gustavo: testes, segunda gramática e enumeração.
+

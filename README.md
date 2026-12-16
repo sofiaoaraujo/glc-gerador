@@ -3,6 +3,8 @@
 Projeto 2 de Linguagens Formais e Computabilidade: geração de texto com
 gramáticas livres de contexto (seção 2.6 do enunciado).
 
+*Link do vídeo:* [Apresentação](https://drive.google.com/file/d/1tp-YjpwtBZdmZGJ0wBXEuN-3I_cpfDv1/view?usp=sharing)
+
 O programa lê uma gramática num arquivo `.glc` e sorteia um texto a partir
 dela. A gramática principal escreve cordel: sextilhas de 7 sílabas, rimando
 os versos 2, 4 e 6. No meio da história, um cantador pode contar outro causo,
